@@ -59,7 +59,7 @@
 <tr><td>Content you give Focus</td><td>You</td><td>Instructions, tasks, notes and files you share with it</td></tr>
 </tbody></table></div>
 <p>Focus keeps an audit record of each request an AI agent makes through Focus: who asked, which tool and action, when, whether it worked, any error, and a short summary of the request details, such as item ids, a search term or a recipient's address. Focus leaves message text, email bodies, tokens and passwords out of the audit record. Focus also stores the public key of each passkey you register, never the private key, which stays on your device.</p>
-<p>If you connect Gmail, Focus checks your inbox every few minutes for new emails from people, leaving out promotions, social and update emails. It sends each new email's sender, subject and text to Anthropic's Claude model to decide whether it needs something from you, such as a reply. When Focus works on such an email for you, it stores the task's title, the email content it read for that task, and the reply drafts you approve or decline, so it can show you the task and keep proof of what you approved.</p>
+<p>If you connect Gmail, Focus checks your inbox every few minutes for new emails from people, leaving out promotions, social and update emails. It sends each new email's sender, subject and text to Anthropic's Claude model to decide whether it needs something from you, such as a reply. <mark class="tbc">When Focus works on such an email for you, it stores the task's title, the email content it read for that task, and the reply drafts you approve or decline, so it can show you the task and keep proof of what you approved. (To confirm: this matches the code today, but you said Focus stores no email content.)</mark></p>
 <p>Google access is requested one permission at a time, only when a feature needs it. The permissions Focus can request are: read Gmail, compose drafts, send email, see and download Drive files, manage files Focus creates in Drive, edit Sheets and Docs, manage your YouTube account and read YouTube analytics, and see your email address.</p>
 
 <h2 id="use">How Focus uses your data</h2>
@@ -98,11 +98,11 @@
 <div class="legal-table"><table>
 <thead><tr><th>Provider</th><th>What it does for Focus</th><th>Data it handles</th></tr></thead>
 <tbody>
-<tr><td>Google Cloud</td><td>Hosting, database and file storage</td><td>All Focus data</td></tr>
+<tr><td>Amazon Web Services</td><td>Hosting, database and file storage, in Mumbai, India</td><td>All Focus data</td></tr>
 <tr><td>Anthropic</td><td>AI model processing</td><td>The parts of your data a task needs</td></tr>
-<tr><td>Amazon Web Services</td><td>Storage and infrastructure <mark class="tbc">(to confirm)</mark></td><td><mark class="tbc">To confirm</mark></td></tr>
+<tr><td>Google Cloud</td><td>Notifications that new Gmail mail has arrived <mark class="tbc">(to confirm whether still used)</mark></td><td>Your Gmail address and a marker for the change, not the email itself</td></tr>
 </tbody></table></div>
-<p>Focus servers and databases are hosted on Google Cloud in London, United Kingdom <mark class="tbc">(to confirm)</mark>. If you are outside the UK, your data is transferred there and to the AI provider's servers, with safeguards required by law.</p>
+<p>Focus servers and databases are hosted on Amazon Web Services in Mumbai, India. If you are outside India, your data is transferred there and to the AI provider's servers, with safeguards required by law.</p>
 <p>Focus may also disclose data where the law requires it, to protect people's safety, or to a buyer as part of a merger or sale of the business, with notice to you.</p>
 
 <h2 id="retention">Retention, deletion and security</h2>
@@ -129,7 +129,7 @@
 <p>Focus is not for anyone under 18 <mark class="tbc">(age to confirm)</mark>. India's Digital Personal Data Protection Act, 2023 requires a parent's verifiable consent before a child's data is processed, so we do not knowingly let anyone under 18 open an account. If we learn that a child has, we close the account and delete its data.</p>
 
 <h2 id="contact">Contact and changes</h2>
-<p>For privacy questions, requests or complaints, write to our Grievance Officer, <mark class="tbc">[name to confirm]</mark>, at <mark class="tbc">[contact email to confirm]</mark>. We answer within 30 days.</p>
+<p>For privacy questions, requests or complaints, write to our Grievance Officer, Lalit Nankani, at <a class="link" href="mailto:lit@withfocus.io">lit@withfocus.io</a>. We answer within 30 days.</p>
 <p>We will post changes to this policy on this page with a new date, and tell you by email or in Focus before a material change takes effect.</p>
 <p>See also our <a class="link" href="/terms.html">Terms of Service</a>.</p>
 </article>
