@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Terms of Service · Focus</title>
+<meta name="description" content="The terms for using Focus: its web app, command-line tool, MCP server, Slack app and APIs.">
+<!-- Draft: remove this noindex line once the open questions are answered and the text is final. -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1C2B1E">
+</head><body>
+<script src="/diwali.js"></script>
+<!-- Icons. The Focus mark itself is inlined from focus-brand geometry so its focus pull can be driven. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ant-s" viewBox="-2 -2 32 44"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12.6 16.7 l-5.6 -3.4"/><path d="M12.6 17.6 l-6.4 0.4"/><path d="M12.6 18.5 l-5.6 3.8"/><path d="M15.4 16.7 l5.6 -3.4"/><path d="M15.4 17.6 l6.4 0.4"/><path d="M15.4 18.5 l5.6 3.8"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><g ><path d="M12.6 6.6 Q11.2 3.4 9.2 2.6"/><circle cx="9.2" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g><g ><path d="M15.4 6.6 Q16.8 3.4 18.8 2.6"/><circle cx="18.8" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g></g><g fill="currentColor"><circle cx="14" cy="26.4" r="5.4"/><circle cx="14" cy="17.8" r="2.3"/><circle cx="14" cy="10.6" r="4.7"/></g><circle cx="12.2" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/><circle cx="15.8" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/></symbol><symbol id="ant-c" viewBox="-2 -2 32 44"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12.6 16.7 l-5.6 -3.4"/><path d="M12.6 17.6 l-6.4 0.4"/><path d="M12.6 18.5 l-5.6 3.8"/><path d="M15.4 16.7 l5.6 -3.4"/><path d="M15.4 17.6 l6.4 0.4"/><path d="M15.4 18.5 l5.6 3.8"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><g ><path d="M12.6 6.6 Q11.2 3.4 9.2 2.6"/><circle cx="9.2" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g><g ><path d="M15.4 6.6 Q16.8 3.4 18.8 2.6"/><circle cx="18.8" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g></g><g fill="currentColor"><circle cx="14" cy="26.4" r="5.4"/><circle cx="14" cy="17.8" r="2.3"/><circle cx="14" cy="10.6" r="4.7"/></g><circle cx="12.2" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/><circle cx="15.8" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/><circle cx="14" cy="1.4" r="2.3" class="crumb-f"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="10" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  <symbol id="i-gmail" viewBox="0 0 24 24"><path fill="#4285F4" d="M2 6.9V18.5c0 .8.7 1.5 1.5 1.5h3V10.3z"/><path fill="#34A853" d="M17.5 20h3c.8 0 1.5-.7 1.5-1.5V6.9l-4.5 3.4z"/><path fill="#EA4335" d="M6.5 10.3V5.5L12 9.6l5.5-4.1v4.8L12 14.4z"/><path fill="#FBBC04" d="M17.5 5.5v4.8L22 6.9V5.6c0-1.7-1.9-2.6-3.2-1.6z"/><path fill="#C5221F" d="M2 5.6v1.3l4.5 3.4V5.5L5.2 4C3.9 3 2 3.9 2 5.6z"/></symbol>
+</svg>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Focus home" ><svg class="mk-svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g class="mk" transform="translate(-1.98 -1.68) scale(1.4856)"><rect class="fr" x="1.990" y="6.360" width="2.950" height="2.950" rx="0.660" style="--r:1.475px"/><rect class="fr" x="2.530" y="13.490" width="1.880" height="1.880" rx="0.390" style="--r:0.940px"/><rect class="fr" x="2.870" y="20.440" width="1.190" height="1.190" rx="0.220" style="--r:0.595px"/><rect class="fr" x="15.190" y="19.560" width="2.950" height="2.950" rx="0.660" style="--r:1.475px"/><circle class="fd s0" cx="10.065" cy="21.03" r="1.235"/><circle class="fd s1" cx="10.065" cy="14.43" r="1.835"/><circle class="fd s2" cx="10.07" cy="7.83" r="2.55"/><circle class="fd s3" cx="16.67" cy="14.43" r="2.55"/><circle class="pk" cx="19.37" cy="4.13" r="3.0"/></g></svg><svg class="wordmark" viewBox="1.1 -11.2 41.7 11.36" width="51.4" height="14.0" aria-hidden="true"><path fill="currentColor" d="M1.1 0V-11.2H8.28V-9.5H3.13V-6.46H7.79V-4.76H3.13V0ZM12.8 0.16Q11.57 0.16 10.67 -0.38Q9.77 -0.92 9.27 -1.89Q8.78 -2.87 8.78 -4.17Q8.78 -5.47 9.27 -6.45Q9.77 -7.43 10.67 -7.97Q11.57 -8.51 12.8 -8.51Q14.03 -8.51 14.94 -7.97Q15.84 -7.43 16.33 -6.45Q16.83 -5.47 16.83 -4.17Q16.83 -2.87 16.33 -1.89Q15.84 -0.92 14.94 -0.38Q14.03 0.16 12.8 0.16ZM12.81 -1.42Q13.48 -1.42 13.93 -1.79Q14.38 -2.16 14.6 -2.78Q14.82 -3.41 14.82 -4.17Q14.82 -4.94 14.6 -5.57Q14.38 -6.2 13.93 -6.57Q13.48 -6.94 12.81 -6.94Q12.13 -6.94 11.68 -6.57Q11.23 -6.2 11.01 -5.57Q10.79 -4.94 10.79 -4.17Q10.79 -3.41 11.01 -2.78Q11.23 -2.16 11.68 -1.79Q12.13 -1.42 12.81 -1.42ZM21.83 0.16Q20.57 0.16 19.67 -0.39Q18.77 -0.94 18.29 -1.92Q17.8 -2.89 17.8 -4.17Q17.8 -5.45 18.3 -6.43Q18.79 -7.41 19.69 -7.96Q20.59 -8.51 21.82 -8.51Q22.84 -8.51 23.63 -8.13Q24.42 -7.76 24.89 -7.08Q25.36 -6.4 25.43 -5.49H23.54Q23.42 -6.1 22.99 -6.51Q22.56 -6.91 21.85 -6.91Q21.24 -6.91 20.78 -6.59Q20.32 -6.26 20.07 -5.65Q19.81 -5.05 19.81 -4.2Q19.81 -3.34 20.06 -2.73Q20.31 -2.11 20.77 -1.78Q21.23 -1.45 21.85 -1.45Q22.28 -1.45 22.63 -1.62Q22.98 -1.78 23.21 -2.1Q23.45 -2.42 23.54 -2.87H25.43Q25.36 -1.98 24.9 -1.29Q24.45 -0.61 23.67 -0.22Q22.89 0.16 21.83 0.16ZM32.19 -3.53V-8.4H34.17V0H32.25V-1.49H32.16Q31.88 -0.79 31.23 -0.34Q30.58 0.11 29.63 0.11Q28.81 0.11 28.18 -0.26Q27.54 -0.63 27.19 -1.34Q26.83 -2.05 26.83 -3.05V-8.4H28.81V-3.36Q28.81 -2.56 29.25 -2.09Q29.69 -1.62 30.4 -1.62Q30.84 -1.62 31.25 -1.83Q31.66 -2.05 31.92 -2.47Q32.19 -2.89 32.19 -3.53ZM42.62 -6.18 40.81 -5.98Q40.74 -6.26 40.55 -6.5Q40.36 -6.74 40.04 -6.89Q39.72 -7.03 39.26 -7.03Q38.65 -7.03 38.23 -6.76Q37.81 -6.5 37.82 -6.07Q37.81 -5.7 38.09 -5.47Q38.36 -5.24 39 -5.1L40.43 -4.79Q41.63 -4.53 42.21 -3.98Q42.79 -3.42 42.8 -2.52Q42.79 -1.72 42.34 -1.12Q41.88 -0.51 41.07 -0.17Q40.26 0.16 39.21 0.16Q37.67 0.16 36.73 -0.48Q35.79 -1.13 35.61 -2.29L37.54 -2.48Q37.67 -1.91 38.09 -1.62Q38.52 -1.33 39.2 -1.33Q39.91 -1.33 40.34 -1.62Q40.77 -1.91 40.77 -2.34Q40.77 -2.7 40.49 -2.93Q40.22 -3.17 39.64 -3.29L38.2 -3.59Q36.99 -3.84 36.42 -4.44Q35.84 -5.04 35.84 -5.96Q35.84 -6.74 36.26 -7.31Q36.69 -7.88 37.46 -8.19Q38.23 -8.51 39.24 -8.51Q40.71 -8.51 41.56 -7.88Q42.41 -7.25 42.62 -6.18Z"/></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-prod" id="m-btn">Product<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="menu-pop" id="m-prod" role="menu" hidden><a href="/product.html#discover" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 7.5a6.4 6.4 0 0 1 0 9M15.6 4.6a10.6 10.6 0 0 1 0 14.8"/></svg><span><b>Discover</b><small>learns what your best one knows</small></span></a><a href="/product.html#relay" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.6"/><circle cx="18.5" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M9 10.2h6m-1.6-1.6 1.6 1.6-1.6 1.6M15 13.8H9m1.6-1.6L9 13.8l1.6 1.6"/></svg><span><b>Relay</b><small>knows who knows</small></span></a><a href="/product.html#autopilot" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/></svg><span><b>Autopilot</b><small>only what needs you</small></span></a><a href="/product.html#communications" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.5l-4.5 3.5v-3.5h-2a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Communications</b><small>nothing slips</small></span></a><a href="/product.html#outpost" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="6" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span><b>Outpost</b><small>and your data stays yours</small></span></a><a href="/product.html#admins" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6a3 3 0 0 1 0 5.4M17.5 19a5.5 5.5 0 0 0-2.4-4.5"/></svg><span><b>For admins</b><small>rolls out to the whole team</small></span></a><span class="m-only"><a href="/#faq" role="menuitem">FAQ</a></span></div></div>
+      <a href="/#faq" class="nl">FAQ</a>
+      <a href="/#early-access" class="btn btn-primary btn-sm" aria-label="Shape Focus with us"><span class="lbl-long">Shape Focus with us</span><span class="lbl-short" aria-hidden="true">Join early</span></a>
+    </nav>
+  </div>
+</header>
+<main><section class="page-hero"><div class="wrap">
+  <h1>Terms of Service</h1>
+  <p class="legal-meta">Last updated: <mark class="tbc">[date to set on publish]</mark></p>
+  <p class="legal-draft">Draft. Text marked like <mark class="tbc">this</mark> is still to be confirmed.</p>
+</div></section>
+<section class="legal-body"><div class="wrap">
+<article class="legal">
+<h2 id="agreement">Agreement</h2>
+<p>These terms are an agreement between you and Lalit Nankani Software Solution OPC Private Limited, a company registered in India ("Focus", "we", "us"), for your use of Focus at withfocus.io, including its web app, command-line tool, MCP server, Slack app and APIs (the "Service"). By using the Service you accept these terms. If you use it for an organization, you confirm you can accept them for that organization.</p>
+<p>Our <a class="link" href="/privacy.html">Privacy Policy</a> explains how we handle your data and is part of these terms.</p>
+
+<h2 id="service">The Service and your account</h2>
+<p>Focus is a secure layer between AI agents and the tools you connect, for individuals and businesses. Agents reach your tools through Focus; a read needs your consent, a critical action such as sending an email needs your signature with a passkey on your device, and Focus keeps an audit record of each request and its outcome. Other AI agents can use your Focus only if you allow them.</p>
+<ul>
+<li>You sign in with a passkey. Keep your devices and passkeys secure, and tell us at once if you think someone else has used your account.</li>
+<li>You are responsible for what happens under your account, including requests you consent to or sign.</li>
+<li>You must be at least 18 years old to use Focus <mark class="tbc">(age to confirm)</mark>.</li>
+<li>We may change or improve the Service. We will tell you before we remove a feature you rely on.</li>
+</ul>
+
+<h2 id="connected">Connected services and your data</h2>
+<p>You can connect services such as Google, Slack, Zoho, GitHub and Microsoft. When you do, you let Focus access them on your behalf, within the permissions you grant.</p>
+<ul>
+<li>Your data stays yours. You give Focus permission to use it only to run the Service for you, as the <a class="link" href="/privacy.html">Privacy Policy</a> describes.</li>
+<li>Your use of each connected service is also governed by that provider's own terms. Focus is not responsible for those services or their outages.</li>
+<li>You can disconnect a service at any time. Focus then stops accessing it.</li>
+<li>Focus's use of data from Google APIs follows the <a class="link" href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</li>
+</ul>
+
+<h2 id="acceptable-use">Acceptable use and actions by AI agents</h2>
+<p>You decide what AI agents may do through Focus, and you are responsible for the actions you consent to or sign.</p>
+<ul>
+<li><strong>Your approval is your instruction.</strong> When you consent to a read or sign a write, such as sending an email or Slack message, Focus treats it as your own instruction to the connected service. Check what an agent asks to do before you approve it.</li>
+<li><strong>Agents you allow.</strong> You are responsible for the AI agents you let use your Focus, and for removing their access when you no longer want it.</li>
+<li><strong>AI output can be wrong.</strong> Drafts, summaries and suggestions made by AI may be inaccurate or incomplete. Review them before you rely on them or send them.</li>
+<li><strong>Do not use Focus to:</strong> break any law; send spam or unsolicited bulk messages; access accounts or data you are not allowed to; harass, deceive or impersonate anyone; spread malware; overload or probe the Service's security; or breach a connected service's terms.</li>
+<li>We may suspend access that breaks these rules or puts others at risk, and will tell you why unless the law or safety prevents it.</li>
+</ul>
+
+<h2 id="fees">Fees, ending your use, and changes</h2>
+<ul>
+<li><strong>Fees:</strong> Focus is currently free during early access. If we introduce paid plans, we will show the price and terms before you are charged, and you can choose not to continue.</li>
+<li><strong>Ending your use:</strong> you can stop using Focus and delete your account at any time. We may suspend or end your access for a serious or repeated breach of these terms, or if the law requires it, with notice where we can give it.</li>
+<li><strong>After it ends:</strong> we stop accessing your connected services and delete your data as the <a class="link" href="/privacy.html">Privacy Policy</a> describes. Sections on liability, indemnity and governing law continue to apply.</li>
+<li><strong>Changes to these terms:</strong> we will post changes on this page with a new date and tell you at least 15 days before a material change takes effect. If you keep using Focus after that, the new terms apply; if you do not agree, you can stop using it.</li>
+</ul>
+
+<h2 id="disclaimers">Disclaimers</h2>
+<p>To the extent the law allows, the Service is provided "as is" and "as available". We do not promise that it will be uninterrupted or error-free, that AI output will be accurate, or that connected services will stay available. Nothing in these terms removes rights you have under law that cannot be excluded, such as under the Consumer Protection Act, 2019.</p>
+
+<h2 id="liability">Limitation of liability</h2>
+<p>To the extent the law allows:</p>
+<ul>
+<li>Focus is not liable for indirect, incidental, special or consequential losses, or for lost profits, revenue, data or goodwill.</li>
+<li>Focus is not liable for the results of actions you consented to or signed, for the acts of AI agents you allowed, or for the acts or outages of connected services.</li>
+<li>Focus's total liability for all claims about the Service is limited to the greater of the fees you paid Focus in the 12 months before the claim, or <mark class="tbc">INR 5,000 (amount to confirm)</mark>.</li>
+</ul>
+<p>These limits do not apply to liability that cannot be limited by law, such as for fraud, or for death or personal injury caused by our negligence.</p>
+
+<h2 id="indemnity">Indemnity</h2>
+<p>If you use Focus for a business, you agree to compensate Focus for third-party claims and reasonable costs arising from your breach of these terms, your misuse of the Service, or content and actions you approved, except where the claim is caused by Focus. If you use Focus as an individual, this indemnity does not apply, and your responsibility is what the law sets.</p>
+
+<h2 id="law">Governing law and disputes</h2>
+<p>These terms are governed by the laws of India, including the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023. The courts at Jaipur, Rajasthan, India have exclusive jurisdiction, subject to any right you have as a consumer to bring a claim where you live. We will first try to settle any dispute by talking with you in good faith for 30 days.</p>
+
+<h2 id="grievance">Grievance officer and contact</h2>
+<p>Under the Information Technology Act, 2000 and its rules, our Grievance Officer is <mark class="tbc">[name to confirm]</mark>, reachable at <mark class="tbc">[contact email to confirm]</mark>. We acknowledge complaints within 24 hours and resolve them within 15 days.</p>
+<p>Lalit Nankani Software Solution OPC Private Limited, CIN <mark class="tbc">[to confirm]</mark>, registered office at <mark class="tbc">[address to confirm]</mark>, India.</p>
+</article>
+</div></section></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Focus.</span>
+    <nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:lit@withfocus.io?subject=Security">Security</a><span>Contact: lit@withfocus.io</span></nav>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var btn = document.getElementById('m-btn'), pop = document.getElementById('m-prod');
+  if (!btn) return;
+  function set(open) { btn.setAttribute('aria-expanded', String(open)); pop.hidden = !open; if (open) { var f = pop.querySelector('a'); f && f.focus(); } }
+  btn.addEventListener('click', function () { set(pop.hidden); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('.menu')) set(false); });
+  pop.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+})();
+</script>
+<script src="/hit.js" defer></script>
+</body></html>
