@@ -117,6 +117,96 @@ button{font:inherit;color:inherit}
 .note{margin-top:14px;text-align:center;font-size:13px;color:var(--mute)}
 @media (max-width:900px){.app-body{grid-template-columns:1fr}.side{display:none}.queue{grid-template-columns:1fr}.item:nth-child(n+3){display:none}}
 
+/* alive: live inbox, demo passkey, the dot that leads the way, the chat, the passkey ring, the queue ticket (alive.js) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.item .row button.go{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border:0;border-radius:8px;font:600 12.5px var(--body);background:var(--green);color:#fff;cursor:pointer}
+.item .row button.go:hover{background:var(--green-deep)}
+.item .row button.go[disabled]{background:var(--green-tint);color:var(--green-deep);cursor:default}
+.item .row button.go small{font:500 10.5px var(--mono);opacity:.8}
+.chip.work{background:var(--bg-2);color:var(--mute)}
+.chip.work i{animation:a-pulse 1.2s ease-in-out infinite}
+.chip svg{width:11px;height:11px}
+.chip.demo{background:var(--green);color:#fff}
+.item.enter{animation:a-in .5s var(--ease) both}
+.item.leave{transition:opacity .3s ease,transform .3s ease;opacity:0;transform:scale(.97)}
+.chip.pop svg{animation:a-pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes a-in{from{opacity:0;transform:translateY(-10px)}}
+@keyframes a-pop{from{transform:scale(0)}}
+@keyframes a-pulse{50%{opacity:.3}}
+.pk{position:absolute;inset:40px 0 0;display:grid;place-items:center;background:rgba(247,245,240,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:3}
+.pk[hidden]{display:none}
+.pk-card{display:grid;justify-items:center;gap:8px;width:min(320px,90%);padding:20px 20px 12px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-lg);text-align:center}
+.pk-tag{font:500 11px var(--mono);color:#8A5A12;background:var(--amber-tint);border-radius:999px;padding:3px 9px}
+.pk-card h4{font:600 16px var(--body);margin-top:2px}
+.pk-card p{font-size:13px;color:var(--ink-2)}
+.pk-btn{position:relative;display:grid;place-items:center;width:64px;height:64px;margin-top:6px;border:0;border-radius:50%;background:var(--green-tint);color:var(--green-deep);cursor:pointer;transition:background .3s,color .3s}
+.pk-btn>svg{grid-area:1/1}
+.pk-ring{position:absolute;inset:0;width:64px;height:64px;transform:rotate(-90deg)}
+.pk-ring circle{fill:none;stroke-width:3}
+.pk-ring .trk{stroke:var(--green-tint-2)}
+.pk-ring .arc{stroke:var(--green);stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
+.pk-ico,.pk-ok{width:26px;height:26px}
+.pk-ok{opacity:0}
+.pk.go .arc{transition:stroke-dashoffset .7s var(--ease);stroke-dashoffset:0}
+.pk.is-done .pk-ico{opacity:0}.pk.is-done .pk-ok{opacity:1}.pk.is-done .pk-btn{background:var(--green);color:#fff}
+.pk-hint{font-size:12.5px;color:var(--mute)}
+.pk-x{border:0;background:none;font:500 13px var(--body);color:var(--ink-2);padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.burst{position:absolute;inset:0;pointer-events:none;z-index:4}
+.burst i{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.burst i:nth-child(3n){background:var(--sage)}
+.thread{position:fixed;top:96px;bottom:40px;right:max(10px,calc((100vw - 1120px)/2 - 34px));width:2px;z-index:14;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.thread.on{opacity:1}
+.thread::before{content:"";position:absolute;inset:0;background:var(--line-2);border-radius:2px}
+.thread .fill{position:absolute;inset:0;background:var(--green);border-radius:2px;transform-origin:top;transform:scaleY(0)}
+.thread .tick{position:absolute;left:-3px;top:0;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line-2);transition:background .3s,box-shadow .3s}
+.thread .tick.on{background:var(--green-tint);box-shadow:inset 0 0 0 1.5px var(--green)}
+.thread .dot{position:absolute;left:-4px;top:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#40765A;box-shadow:0 0 0 3px rgba(64,118,90,.16);will-change:transform}
+@media (prefers-reduced-motion:reduce){.thread,.thread .tick{transition:none}}
+.ask-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center}
+@media (max-width:860px){.ask-grid{grid-template-columns:1fr}}
+.chat{border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow);overflow:hidden}
+.chat-bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;background:#FBFAF7}
+.chat-bar img{border-radius:5px}
+.chat-body{display:grid;gap:10px;padding:18px;align-content:start}
+.msg{max-width:84%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.msg.me{justify-self:end;background:var(--green);color:#fff;border-bottom-right-radius:5px}
+.msg.bot{justify-self:start;background:var(--bg-2);border-bottom-left-radius:5px}
+.dots{display:none;justify-self:start;gap:4px;padding:13px 14px;border-radius:14px;background:var(--bg-2)}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:a-pulse 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.handoff{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--green-tint);box-shadow:inset 0 0 0 1px var(--green-tint-2)}
+.handoff>svg{width:26px;height:26px;color:var(--green);flex:none}
+.handoff b{display:block;font-size:14px;font-weight:600}
+.hs{font:500 12px var(--mono);color:var(--green-deep)}
+.hs-w{display:none}
+.chat.js .msg,.chat.js .handoff{display:none}
+.chat.js .msg.show{display:block}
+.chat.js .handoff.show{display:flex;animation:a-in .45s var(--ease) both}
+.chat.js .dots.show{display:inline-flex}
+.chat.js .handoff:not(.ready) .hs-w{display:inline}.chat.js .handoff:not(.ready) .hs-d{display:none}
+.pkr{display:flex;align-items:center;gap:16px;margin-top:32px;padding:16px 18px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--green-tint-2);max-width:340px}
+.pkr-ring{position:relative;width:64px;height:64px;flex:none}
+.pkr-ring>svg{width:64px;height:64px;transform:rotate(-90deg)}
+.pkr-ring circle{fill:none;stroke-width:7}
+.pkr .trk{stroke:var(--green-tint)}
+.pkr .arc{stroke:var(--green);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--off,0)}
+.pkr-in{position:absolute;inset:0;display:grid;place-items:center;color:var(--green)}
+.pkr-in svg{grid-area:1/1;width:24px;height:24px;transition:opacity .3s,transform .3s}
+.pkr-ok{opacity:0;transform:scale(.6)}
+.pkr.is-done .pkr-key{opacity:0}.pkr.is-done .pkr-ok{opacity:1;transform:none}
+.pkr-txt{display:grid;gap:2px}
+.pkr-txt b{font-size:15px;font-weight:600}
+.pkr-txt span{font-size:12.5px;color:var(--mute)}
+.pkr-w{display:none}
+.pkr:not(.is-done) .pkr-w{display:block}.pkr:not(.is-done) .pkr-d{display:none}
+.qt{display:grid;gap:3px;margin-top:34px;padding:14px 16px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);max-width:330px}
+.qt-dots{display:flex;gap:6px;margin-bottom:7px}
+.qt-dots i{width:10px;height:10px;border-radius:50%;background:var(--green);transition:background .3s ease}
+.qt b{font-size:15px;font-weight:600;transition:opacity .4s ease}
+.qt>span:last-child{font-size:12.5px;color:var(--mute)}
+.qt.js .qt-dots i:not(.on){background:var(--line-2)}
+.qt.js:not(.is-done) b{opacity:0}
+
 /* sections */
 .band{padding:clamp(80px,10vw,128px) 0 0}
 .kicker{font:500 13px var(--body);letter-spacing:.02em;color:var(--green)}
@@ -284,10 +374,10 @@ footer nav a:hover{color:var(--ink)}
 
       <div class="stage">
 
-        <div class="app" role="img" aria-label="The Focus approvals inbox: three items waiting, two of them handled by agents, one that needs your OK">
+        <div class="app" role="region" aria-label="Example Focus approvals inbox" id="app">
           <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">api.withfocus.io</span></div>
-          <div class="app-body" aria-hidden="true">
-            <div class="side">
+          <div class="app-body">
+            <div class="side" aria-hidden="true">
               <div class="brand"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt="">Focus</div>
               <a class="on"><svg><use href="#i-inbox"/></svg>Inbox<span class="count">1</span></a>
               <a><svg><use href="#i-agent"/></svg>Agents</a>
@@ -299,12 +389,12 @@ footer nav a:hover{color:var(--ink)}
             <div class="main">
               <div class="main-h"><h3>Needs you</h3><span>The rest is handled</span></div>
               <div class="queue">
-                <div class="item focus">
-                  <span class="who"><svg><use href="#i-pr"/></svg>Payments agent · PR 418</span>
-                  <b>Switch billing to annual plans?</b>
-                  <p>Billing is a major change, so it's waiting for your OK.</p>
-                  <span class="chip wait"><i></i>Waiting for your OK</span>
-                  <div class="row"><span class="go">Review</span><span>Not now</span></div>
+                <div class="item focus" id="needs">
+                  <span class="who"><svg aria-hidden="true"><use href="#i-mail"/></svg>Sales agent · Gmail</span>
+                  <b>Send the pricing reply as you?</b>
+                  <p>The draft is ready. Sending as you needs your OK and your passkey.</p>
+                  <span class="chip wait" id="needs-chip"><i></i><span>Waiting for your OK</span></span>
+                  <div class="row"><button type="button" class="go" id="try-approve" aria-haspopup="dialog">Approve <small>demo</small></button><span aria-hidden="true">Not now</span></div>
                 </div>
                 <div class="item">
                   <span class="who"><svg><use href="#i-pr"/></svg>Payments agent · PR 412</span>
@@ -319,11 +409,26 @@ footer nav a:hover{color:var(--ink)}
                   <span class="chip ok"><i></i>Handled</span>
                 </div>
               </div>
-              <div class="app-foot"><svg><use href="#i-check"/></svg>Code jobs work in their own branch. Nothing is sent without your OK.</div>
+              <div class="app-foot"><svg aria-hidden="true"><use href="#i-check"/></svg>Code jobs work in their own branch. Nothing is sent without your OK.</div>
             </div>
           </div>
+          <div class="pk" id="pk" role="dialog" aria-modal="false" aria-labelledby="pk-h" hidden>
+            <div class="pk-card">
+              <span class="pk-tag">Demo · nothing is sent</span>
+              <h4 id="pk-h">Approve with your passkey</h4>
+              <p>In Focus, your passkey confirms this exact action. Here it's only a demo.</p>
+              <button type="button" class="pk-btn" id="pk-tap" aria-label="Tap to approve, demo">
+                <svg class="pk-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="trk"/><circle cx="32" cy="32" r="29" class="arc" pathLength="1"/></svg>
+                <svg class="pk-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>
+                <svg class="pk-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+              </button>
+              <span class="pk-hint">Tap to approve (demo)</span>
+              <button type="button" class="pk-x" id="pk-x">Cancel</button>
+            </div>
+          </div>
+          <div class="burst" id="burst" aria-hidden="true"></div>
         </div>
-        <p class="note">Example agents and messages, for illustration.</p>
+        <p class="note">Example agents and messages, for illustration. The approve button is a demo: nothing is sent.</p>
       </div>
     </div>
   </section>
@@ -387,6 +492,28 @@ footer nav a:hover{color:var(--ink)}
     </div>
   </section>
 
+  <section class="band" id="ask" aria-labelledby="ask-h">
+    <div class="wrap ask-grid">
+      <div>
+        <p class="kicker">One agent to talk to</p>
+        <h2 class="h2" id="ask-h">Ask Focus. It hands the work to the right agent.</h2>
+        <p class="sub">Write to Focus in the app or in Slack. It answers you itself, or passes the work to the agent that owns it. Anything that goes out still waits for your OK.</p>
+      </div>
+      <div>
+        <div class="chat" id="chat">
+          <div class="chat-bar" aria-hidden="true"><img src="/assets/focus-app-icon-64.png" width="18" height="18" alt="">Focus</div>
+          <div class="chat-body">
+            <div class="msg me"><span class="sr-only">You: </span><span class="t">A customer asked about annual pricing. Can you take it?</span></div>
+            <div class="msg bot"><span class="sr-only">Focus: </span><span class="t">The Sales agent has our pricing, so I've handed it over. The reply will wait for your OK.</span></div>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="handoff"><svg aria-hidden="true"><use href="#i-agent"/></svg><div><b>Asked Sales to draft the reply</b><span class="hs"><span class="hs-w">Sales agent · drafting</span><span class="hs-d">Draft ready for your OK</span></span></div></div>
+          </div>
+        </div>
+        <p class="note">Example conversation, for illustration.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="trust" id="security" aria-labelledby="sec-h">
     <div class="wrap trust-grid">
       <div>
@@ -394,6 +521,11 @@ footer nav a:hover{color:var(--ink)}
         <h2 class="h2" id="sec-h">Your data stays yours.</h2>
         <p class="sub">Plain facts about how Focus works today.</p>
         <a class="link more" href="mailto:lit@withfocus.io?subject=Security">Security questions? Write to us</a>
+        <div class="pkr is-done" id="pkr" aria-hidden="true">
+          <div class="pkr-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="trk"/><circle cx="60" cy="60" r="54" class="arc" pathLength="1"/></svg>
+            <span class="pkr-in"><svg class="pkr-key" viewBox="0 0 24 24"><use href="#i-key"/></svg><svg class="pkr-ok" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></div>
+          <div class="pkr-txt"><b class="pkr-w">Waiting for your passkey</b><b class="pkr-d">Approved with your passkey</b><span>Example: sending as you</span></div>
+        </div>
       </div>
       <div class="facts">
         <div class="fact"><svg aria-hidden="true"><use href="#i-key"/></svg><b>Your passkey approves sensitive actions</b><p>Sending as you, sharing a file or deleting your account needs your passkey. The approval covers that exact action, and an agent can't approve for you.</p></div>
@@ -433,6 +565,11 @@ footer nav a:hover{color:var(--ink)}
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own workspace when we let you in</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>A say in what we build next</li>
         </ul>
+        <div class="qt" id="qt" aria-hidden="true">
+          <span class="qt-dots"><i></i><i></i><i></i><i></i><i></i></span>
+          <b>You're in the queue.</b>
+          <span>What you'll see after you sign up. We'll let you in soon.</span>
+        </div>
       </div>
       <div class="signup" id="access" data-state="new" aria-live="polite">
         <form class="form" id="su" data-view="new" action="https://api.withfocus.io/v1/beta/waitlist" method="POST">
@@ -478,6 +615,8 @@ footer nav a:hover{color:var(--ink)}
 </script>
 <script src="/access.js" defer></script>
 <script src="/hit.js" defer></script>
+<script src="/alive.js" defer></script>
+<script src="/anty-look.js" defer></script>
 <script src="/anty.js" defer></script>
 </body>
 </html>
