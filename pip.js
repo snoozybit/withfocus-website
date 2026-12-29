@@ -25,10 +25,10 @@
     { sel: '.stage .app', fx: .07, look: 1, pose: 'peek', hold: 3400 },                  // peeks over the inbox's edge
     { sel: '#autopilot', fx: .08, look: 1, pose: 'curious' },
     { sel: '#discover', fx: .08, look: 1, pose: 'hug', hold: 3000 },                     // hugs the green dot
-    { sel: '#ask-h', fx: 0, fy: .5, dx: -30, look: 1, pose: 'curious', narrow: { sel: '#ask', fx: .05, fy: 0, dx: 0 } },
-    { sel: '#pkr', fx: 0, fy: .5, dx: -30, look: 1, pose: 'joy', narrow: { sel: '#pkr', fx: .92, fy: 0, dx: 0 } },
-    { sel: '#faq .faq', fx: 0, dx: -26, look: 1, pose: 'sip', hold: 2600 },
-    { sel: '#qt', fx: 0, fy: .5, dx: -30, look: 1, pose: 'wave', narrow: { sel: '#qt', fx: .9, fy: 0, dx: 0 } },   // waves at sign-up
+    { sel: '#ask-h', fx: 0, fy: .5, dx: -24, look: 1, pose: 'curious', narrow: { sel: '#ask', fx: .05, fy: 0, dx: 0 } },
+    { sel: '#pkr', fx: 0, fy: .5, dx: -24, look: 1, pose: 'joy', narrow: { sel: '#pkr', fx: .92, fy: 0, dx: 0 } },
+    { sel: '#faq .faq', fx: 0, dx: -21, look: 1, pose: 'sip', hold: 2600 },
+    { sel: '#qt', fx: 0, fy: .5, dx: -24, look: 1, pose: 'wave', narrow: { sel: '#qt', fx: .9, fy: 0, dx: 0 } },   // waves at sign-up
   ];
 
   const css = `
@@ -37,7 +37,7 @@
 .pip-clip,.pip-in,.pip-sq,.pip-f{position:absolute;left:0;top:0;width:100%;height:100%}
 .pip-clip.peeking{clip-path:inset(-80px -80px ${SZ - FY}px -80px)}
 .pip-in{transition:transform ${PEEK_MS}ms cubic-bezier(.3,.7,.3,1)}
-.pip-in,.pip-sq{transform-origin:${FX}px ${FY}px}
+.pip-in,.pip-sq,.pip-f{transform-origin:${FX}px ${FY}px}
 .pip-f{background:url(${L.src}) 0 0/${SZ * L.count}px ${SZ}px no-repeat;opacity:0}
 @media (prefers-reduced-motion:reduce){.pip-in{transition:none}}
 .pip-toggle{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
@@ -62,7 +62,7 @@
     if (slot) slot.appendChild(btn);
 
     let stops = [], gutter = null, idx = -1, route = [], ax = 0, ay = 0;
-    let dir = 'side', face = 1, walking = false, walkDist = 0, pose = 'idle', lift = 0, frame = -1, frameWalk = false, fadeMs = FADE, holdUntil = 0, walkStart = 0;
+    let dir = 'side', face = 1, walking = false, walkTime = 0, pose = 'idle', lift = 0, frame = -1, mirrored = false, frameDir = '', frameWalk = false, fadeMs = FADE, holdUntil = 0, walkStart = 0;
     let poseT = 0, momentT = 0, sleepT = 0, lastMoment = '', lastScroll = -1e9, running = false, last = 0, vel = 0, lastY = scrollY;
     const vw = () => document.documentElement.clientWidth;
 
@@ -88,23 +88,23 @@
     }
     function render() {
       let f, mirror;
-      if (walking) { const c = L.walk[dir]; f = c[Math.floor(walkDist / L.stride) % c.length]; mirror = dir === 'side' && face !== L.sideFaces; }
+      if (walking) { const c = L.walk[dir]; f = c[Math.floor(walkTime * L.fps) % c.length]; mirror = dir === 'side' && face !== L.sideFaces; }
       else { f = P[pose] != null ? P[pose] : P.idle; mirror = face !== L.poseFaces; }
-      if (f !== frame) {
-        const hard = walking && frameWalk;                                 // inside the walk cycle frames simply follow each other
-        frame = f; frameWalk = walking;
-        if (hard) fr[top].style.backgroundPosition = `${-f * SZ}px 0`; else swap(f, walking ? 160 : fadeMs);
+      if (f !== frame || mirror !== mirrored) {                          // each frame layer carries its own mirroring,
+        const hard = walking && frameWalk && mirror === mirrored && dir === frameDir;        // so a turn crossfades instead of flipping;
+        frame = f; frameWalk = walking; mirrored = mirror; frameDir = dir;               // inside the walk cycle frames simply follow each other
+        if (hard) fr[top].style.backgroundPosition = `${-f * SZ}px 0`; else swap(f, walking ? 160 : fadeMs, mirror);
         if (!hard && !walking && pose !== 'asleep' && pose !== 'peek') settle();
         fadeMs = FADE;
       }
-      pip.style.transform = `translate3d(${(ax - FX).toFixed(1)}px,${(ay - FY - lift).toFixed(1)}px,0)${mirror ? ' scaleX(-1)' : ''}`;
+      pip.style.transform = `translate3d(${(ax - FX).toFixed(1)}px,${(ay - FY - lift).toFixed(1)}px,0)`;
     }
-    function swap(f, ms) {                                                 // crossfade the new frame in over the old one
-      const pos = `${-f * SZ}px 0`, old = fr[top], nw = fr[1 - top];
-      if (!ms || still.matches) { fr.forEach(d => d.getAnimations().forEach(a => a.cancel())); old.style.backgroundPosition = pos; old.style.opacity = 1; nw.style.opacity = 0; return; }
+    function swap(f, ms, mirror) {                                         // crossfade the new frame in over the old one
+      const pos = `${-f * SZ}px 0`, old = fr[top], nw = fr[1 - top], flip = mirror ? 'scaleX(-1)' : '';
+      if (!ms || still.matches) { fr.forEach(d => d.getAnimations().forEach(a => a.cancel())); old.style.backgroundPosition = pos; old.style.transform = flip; old.style.opacity = 1; nw.style.opacity = 0; return; }
       fr.forEach(d => d.getAnimations().forEach(a => a.cancel()));
       old.style.opacity = 1; old.style.zIndex = 1; nw.style.zIndex = 2;
-      nw.style.backgroundPosition = pos; nw.style.opacity = 1;
+      nw.style.backgroundPosition = pos; nw.style.transform = flip; nw.style.opacity = 1;
       nw.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' }).onfinish = () => { if (fr[top] === nw) old.style.opacity = 0; };
       top = 1 - top;
     }
@@ -130,7 +130,7 @@
     }
     function hop() {
       if (still.matches) return;
-      const t0 = performance.now(), step = now => { const t = (now - t0) / 650; lift = t < 1 ? Math.sin(t * Math.PI) * 10 : 0; render(); if (t < 1) requestAnimationFrame(step); };
+      const t0 = performance.now(), step = now => { const t = (now - t0) / 650; lift = t < 1 ? Math.sin(t * Math.PI) * 8 : 0; render(); if (t < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }
     function moments() {                                                    // a random cute moment every few seconds
@@ -190,10 +190,11 @@
           const ease = walking ? .35 + .65 * Math.min(1, (now - walkStart) / 280) : .35;   // eases into the walk
           const step = (scrolling ? clamp(Math.min(rem * 2, 90 + vel * 1.4), 60, 1100) : clamp(rem * 3, 170, 420)) * dt * ease;
           if (!walking) walkStart = now;
+          walkTime += dt;
           walking = true;
-          if (d > .5) { if (Math.abs(dy) > Math.abs(dx)) dir = dy < 0 ? 'up' : 'down'; else { dir = 'side'; face = dx > 0 ? 1 : -1; } }
-          if (d <= step || d < .01) { ax = p.x; ay = p.y; walkDist += d; route.shift(); if (!route.length) arrive(t); }
-          else { ax += dx / d * step; ay += dy / d * step; walkDist += step; }
+          if (d > .5) { if (Math.abs(dy) > Math.abs(dx)) dir = dy < 0 ? 'up' : 'down'; else { dir = 'side'; if (Math.abs(dx) > 4) face = dx > 0 ? 1 : -1; } }   // turns only when it really heads the other way
+          if (d <= step || d < .01) { ax = p.x; ay = p.y;  route.shift(); if (!route.length) arrive(t); }
+          else { ax += dx / d * step; ay += dy / d * step;  }
           render();
         }
       } else if (walking) { walking = false; render(); }

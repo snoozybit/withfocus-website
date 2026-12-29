@@ -7,9 +7,12 @@ import sys, statistics
 from PIL import Image, ImageDraw, ImageFilter
 SRC = '/Users/lit/withfocus/focus/docs/brand/mascot/'
 OUT = sys.argv[1]
-BOX = 112          # frame size at 2x (56px on screen)
-SCALE = .66        # sheet px -> 2x px (Pip is about 120px tall on the sheets -> about 40px on screen)
-FEET = 100         # where the feet stand in a frame (2x px from the top)
+BOX = 88           # frame size at 2x (44px on screen)
+SCALE = .515       # sheet px -> 2x px (Pip is about 120px tall on the sheets -> about 31px on screen)
+FEET = 79          # where the feet stand in a frame (2x px from the top)
+# Walk frames kept per direction: Flow drew each frame a little differently, so the ones whose head and body
+# are far off the first frame are left out (down3 and down4 turn the head; side1 was drawn facing left).
+KEEP = ['up1', 'up2', 'up3', 'up4', 'down1', 'down2', 'side2', 'side3', 'side4']
 XS = [155, 385, 617, 851]
 def cells(sheet, rows, names):
     im = Image.open(SRC + sheet).convert('RGB')
@@ -40,12 +43,33 @@ def cutout(c):
 def body(o):        # the thick part of Pip (legs, antennae and small props eroded away)
     m = o.getchannel('A').point(lambda v: 255 if v > 200 else 0).filter(ImageFilter.MinFilter(11))
     return m.getbbox(), o.getchannel('A').point(lambda v: 255 if v > 90 else 0).getbbox()
-frames = walk + idle
+from PIL import ImageChops, ImageStat
+def feat(o):        # Pip's shading on black, for matching
+    bg = Image.new('RGBA', o.size, (0, 0, 0, 255)); bg.alpha_composite(o); return bg.convert('L')
+def shift(o, s, dx, dy, cx, cy):   # scale by s about (cx, cy), then move by (dx, dy)
+    r = o.resize((round(o.width * s), round(o.height * s)), Image.BICUBIC)
+    out = Image.new('RGBA', o.size); out.paste(r, (round(cx - cx * s + dx), round(cy - cy * s + dy)), r); return out
+def steady(fs):     # lines every walk frame up with the first on the head and thorax, so only legs and antennae move
+    ref = fs[0][1]; b = body(ref)[0]; hb = (b[0] - 4, b[1] - 4, b[2] + 4, b[1] + int((b[3] - b[1]) * .5))
+    rf = feat(ref).crop(hb); cx = (hb[0] + hb[2]) / 2; cy = (hb[1] + hb[3]) / 2
+    err = lambda o, s, dx, dy: ImageStat.Stat(ImageChops.difference(feat(shift(o, s, dx, dy, cx, cy)).crop(hb), rf)).mean[0]
+    out = [fs[0]]
+    for n, o in fs[1:]:
+        best = min((err(o, s, dx, dy), s, dx, dy) for s in [.9 + .02 * i for i in range(11)] for dx in range(-14, 15, 2) for dy in range(-14, 15, 2))
+        _, s, x0, y0 = best = min((err(o, best[1], dx, dy), best[1], dx, dy) for dx in range(best[2] - 2, best[2] + 3) for dy in range(best[3] - 2, best[3] + 3))
+        print(f'  {n}: scale {s:.2f}, moved {x0},{y0}')
+        out.append((n, shift(o, s, x0, y0, cx, cy)))
+    return out
+cut = {}
+for d in ('up', 'down', 'side'):
+    fs = [(n, cutout(c)) for n, c in walk if n.startswith(d) and n in KEEP]
+    for i, (n, o) in enumerate(steady(fs)): cut[n] = (o, fs[0][1])   # placed like the direction's first frame
+for n, c in idle: o = cutout(c); cut[n] = (o, o)
+frames = [(n, None) for n in KEEP] + idle
 sheet = Image.new('RGBA', (BOX * len(frames), BOX))
-for k, (n, c) in enumerate(frames):
-    o = cutout(c)
-    if n == 'side1': o = o.transpose(Image.FLIP_LEFT_RIGHT)   # side1 faces left on the sheet; side2-4 face right
-    (b, full) = body(o)
+for k, (n, _) in enumerate(frames):
+    o, anchor = cut[n]
+    (b, full) = body(anchor)
     o = o.resize((round(o.width * SCALE), round(o.height * SCALE)), Image.LANCZOS)
     cx = (b[0] + b[2]) / 2 * SCALE; fy = full[3] * SCALE         # centred on the body, standing on its lowest point
     fr = Image.new('RGBA', (BOX, BOX)); fr.paste(o, (round(BOX / 2 - cx), round(FEET - fy)), o)

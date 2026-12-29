@@ -11,16 +11,17 @@
      poseFaces  1 if the poses face right, -1 if left
      poses      frame of each pose: idle, blink, wave, curious, yawn, cleaning, sip, joy, peek, hop, hug, asleep
      moments    the random moments when Pip has stopped: [pose, weight, how long in ms]
-     stride     px travelled per walk frame
+     fps        walk frames per second (calm, not tied to speed)
+     peekDepth  px Pip sinks behind a card edge to peek
    } */
 window.FocusPipLook = {
   src: '/assets/pip/pip-sprite.webp',
-  size: 56, count: 24, feet: [28, 50],
-  walk: { up: [0, 1, 2, 3], down: [4, 5, 6, 7], side: [8, 9, 10, 11] },
+  size: 44, count: 21, feet: [22, 39.5],
+  walk: { up: [0, 1, 2, 3], down: [4, 5], side: [6, 7, 8] },
   sideFaces: 1, poseFaces: -1,
-  poses: { idle: 12, blink: 13, wave: 14, curious: 15, yawn: 16, cleaning: 17, sip: 18, joy: 19, peek: 20, hop: 21, hug: 22, asleep: 23 },
+  poses: { idle: 9, blink: 10, wave: 11, curious: 12, yawn: 13, cleaning: 14, sip: 15, joy: 16, peek: 17, hop: 18, hug: 19, asleep: 20 },
   moments: [['blink', 5, 260], ['idle', 4, 2400], ['curious', 2, 1900], ['cleaning', 1.2, 2100], ['yawn', 1, 1800],
             ['sip', 1, 2300], ['joy', .8, 1600], ['wave', .8, 1500], ['hop', .8, 700]],
-  peekDepth: 12.5,   // px Pip sinks so the peek frame's own card hides behind a real card edge
-  stride: 7,
+  peekDepth: 10,     // px Pip sinks so the peek frame's own card hides behind a real card edge
+  fps: 7,            // walk cycle speed, frames per second, whatever the walking speed
 };
