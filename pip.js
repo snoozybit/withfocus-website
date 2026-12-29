@@ -6,7 +6,7 @@
    - Stopped, it plays a random cute moment every few seconds (blink and idle most often, never the same twice in
      a row) and curls up asleep after a long quiet spell.
    - Hidden below 760px. With prefers-reduced-motion it stands still by the sign-up card.
-   - "Hide Pip" is remembered in localStorage (focus.pipHidden). No dependencies.
+   - "Hide Pip" sits in the footer links and is remembered in localStorage (focus.pipHidden). No dependencies.
    - Other scripts can ask it to wave: document.dispatchEvent(new CustomEvent('focus:pip-wave')). */
 (() => {
   'use strict';
@@ -32,10 +32,10 @@
 .pip-layer{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:15}
 .pip{position:absolute;left:0;top:0;width:${SZ}px;height:${SZ}px;transform-origin:${FX}px ${FY}px;will-change:transform;
   background:url(${L.src}) 0 0/${SZ * L.count}px ${SZ}px no-repeat}
-.pip-toggle{position:fixed;left:14px;bottom:14px;z-index:41;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px 0 4px;border:0;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1px rgba(28,43,30,.12);font:500 12px/1 inherit;color:#5B665E;cursor:pointer;opacity:.6;transition:opacity .2s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pip-toggle:hover,.pip-toggle:focus-visible{opacity:1}
-.pip-toggle:focus-visible{outline:2px solid #3D7154;outline-offset:2px}
-.pip-toggle i{width:24px;height:24px;background:url(${L.src}) ${-P.idle * 24}px 0/${24 * L.count}px 24px no-repeat}
+.pip-toggle{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.pip-toggle:hover{color:var(--ink,#1C2B1E)}
+.pip-toggle:focus-visible{outline:2px solid #3D7154;outline-offset:3px;border-radius:4px}
+.pip-toggle i{width:20px;height:20px;margin:-4px 0;background:url(${L.src}) ${-P.idle * 20}px 0/${20 * L.count}px 20px no-repeat}
 @media (max-width:759px){.pip-layer,.pip-toggle{display:none!important}}`;
 
   function init() {
@@ -44,7 +44,8 @@
     const pip = document.createElement('div'); pip.className = 'pip';
     layer.append(pip); document.body.appendChild(layer);
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pip-toggle';
-    document.body.appendChild(btn);
+    const slot = document.querySelector('footer nav');                  // lives in the footer's links, never over content
+    if (slot) slot.appendChild(btn);
 
     let stops = [], gutter = null, idx = -1, route = [], ax = 0, ay = 0;
     let dir = 'side', face = 1, walking = false, walkDist = 0, pose = 'idle', lift = 0, frame = -1;
