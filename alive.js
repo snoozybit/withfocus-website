@@ -4,7 +4,7 @@
    3. One dot leads the way: a thin line on the right with the focus dot, linking the sections as you scroll.
    4. A chat that types itself, then hands the work to an agent.
    5. A passkey ring that fills as you scroll through the security section.
-   6. The queue ticket on the sign-up card fills in, and the ant waves (no queue number: there is none to show).
+   6. The queue ticket on the sign-up card fills in, and Pip waves (no queue number: there is none to show).
    Animations run only while on screen. With prefers-reduced-motion, everything shows in its final state. */
 (() => {
   'use strict';
@@ -167,7 +167,7 @@
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
   }
 
-  /* 6: the queue ticket, and the ant waves */
+  /* 6: the queue ticket, and Pip waves */
   const qt = $('#qt');
   if (qt && !still) {
     qt.classList.add('js');
@@ -177,7 +177,7 @@
       if (!v || done) return; done = true;
       for (const d of ds) { await sleep(260); d.classList.add('on'); }
       await sleep(200); qt.classList.add('is-done');
-      document.dispatchEvent(new CustomEvent('focus:ant-wave'));
+      document.dispatchEvent(new CustomEvent('focus:pip-wave'));
     }, .6);
   }
 })();
