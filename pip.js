@@ -3,6 +3,8 @@
    - Moves only while the reader scrolls (and may finish its last few steps). It walks along the page margin and
      along element edges, never across text, with the walk cycle for its direction (up, down or sideways), so its
      face stays upright. Its soft contact shadow is painted in the Flow frames. At each stop it does a small thing that fits the section.
+   - Every change between poses is soft: the new Flow frame crossfades in and lands with a small settle; to peek,
+     Pip slides down behind the card's edge and rises back up before walking off. Only the walk cycle swaps frames.
    - Stopped, it plays a random cute moment every few seconds (blink and idle most often, never the same twice in
      a row) and curls up asleep after a long quiet spell.
    - Hidden below 760px. With prefers-reduced-motion it stands still by the sign-up card.
@@ -13,6 +15,7 @@
   const L = window.FocusPipLook; if (!L) return;
   const KEY = 'focus.pipHidden', SZ = L.size, P = L.poses, [FX, FY] = L.feet;
   const wide = matchMedia('(min-width: 760px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const FADE = 220, SLEEP_FADE = 800, PEEK_MS = 340, PEEK = L.peekDepth || 12;   // soft changes between poses, in ms; how far Pip sinks to peek, px
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   let hidden = false; try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
@@ -30,8 +33,13 @@
 
   const css = `
 .pip-layer{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:15}
-.pip{position:absolute;left:0;top:0;width:${SZ}px;height:${SZ}px;transform-origin:${FX}px ${FY}px;will-change:transform;
-  background:url(${L.src}) 0 0/${SZ * L.count}px ${SZ}px no-repeat}
+.pip{position:absolute;left:0;top:0;width:${SZ}px;height:${SZ}px;transform-origin:${FX}px ${FY}px;will-change:transform}
+.pip-clip,.pip-in,.pip-sq,.pip-f{position:absolute;left:0;top:0;width:100%;height:100%}
+.pip-clip.peeking{clip-path:inset(-80px -80px ${SZ - FY}px -80px)}
+.pip-in{transition:transform ${PEEK_MS}ms cubic-bezier(.3,.7,.3,1)}
+.pip-in,.pip-sq{transform-origin:${FX}px ${FY}px}
+.pip-f{background:url(${L.src}) 0 0/${SZ * L.count}px ${SZ}px no-repeat;opacity:0}
+@media (prefers-reduced-motion:reduce){.pip-in{transition:none}}
 .pip-toggle{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
 .pip-toggle:hover{color:var(--ink,#1C2B1E)}
 .pip-toggle:focus-visible{outline:2px solid #3D7154;outline-offset:3px;border-radius:4px}
@@ -42,13 +50,19 @@
     const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
     const layer = document.createElement('div'); layer.className = 'pip-layer'; layer.setAttribute('aria-hidden', 'true');
     const pip = document.createElement('div'); pip.className = 'pip';
+    const clip = document.createElement('div'); clip.className = 'pip-clip';           // cuts Pip off at a card's edge when it peeks
+    const inner = document.createElement('div'); inner.className = 'pip-in';           // slides down behind the edge and back up
+    const sq = document.createElement('div'); sq.className = 'pip-sq';                 // the small settle when a pose lands
+    const fr = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'pip-f'; sq.appendChild(d); return d; });
+    inner.appendChild(sq); clip.appendChild(inner); pip.appendChild(clip);
+    let top = 0; fr[0].style.opacity = 1;
     layer.append(pip); document.body.appendChild(layer);
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pip-toggle';
     const slot = document.querySelector('footer nav');                  // lives in the footer's links, never over content
     if (slot) slot.appendChild(btn);
 
     let stops = [], gutter = null, idx = -1, route = [], ax = 0, ay = 0;
-    let dir = 'side', face = 1, walking = false, walkDist = 0, pose = 'idle', lift = 0, frame = -1;
+    let dir = 'side', face = 1, walking = false, walkDist = 0, pose = 'idle', lift = 0, frame = -1, frameWalk = false, fadeMs = FADE, holdUntil = 0, walkStart = 0;
     let poseT = 0, momentT = 0, sleepT = 0, lastMoment = '', lastScroll = -1e9, running = false, last = 0, vel = 0, lastY = scrollY;
     const vw = () => document.documentElement.clientWidth;
 
@@ -76,17 +90,47 @@
       let f, mirror;
       if (walking) { const c = L.walk[dir]; f = c[Math.floor(walkDist / L.stride) % c.length]; mirror = dir === 'side' && face !== L.sideFaces; }
       else { f = P[pose] != null ? P[pose] : P.idle; mirror = face !== L.poseFaces; }
-      if (f !== frame) { frame = f; pip.style.backgroundPosition = `${-f * SZ}px 0`; }
+      if (f !== frame) {
+        const hard = walking && frameWalk;                                 // inside the walk cycle frames simply follow each other
+        frame = f; frameWalk = walking;
+        if (hard) fr[top].style.backgroundPosition = `${-f * SZ}px 0`; else swap(f, walking ? 160 : fadeMs);
+        if (!hard && !walking && pose !== 'asleep' && pose !== 'peek') settle();
+        fadeMs = FADE;
+      }
       pip.style.transform = `translate3d(${(ax - FX).toFixed(1)}px,${(ay - FY - lift).toFixed(1)}px,0)${mirror ? ' scaleX(-1)' : ''}`;
     }
+    function swap(f, ms) {                                                 // crossfade the new frame in over the old one
+      const pos = `${-f * SZ}px 0`, old = fr[top], nw = fr[1 - top];
+      if (!ms || still.matches) { fr.forEach(d => d.getAnimations().forEach(a => a.cancel())); old.style.backgroundPosition = pos; old.style.opacity = 1; nw.style.opacity = 0; return; }
+      fr.forEach(d => d.getAnimations().forEach(a => a.cancel()));
+      old.style.opacity = 1; old.style.zIndex = 1; nw.style.zIndex = 2;
+      nw.style.backgroundPosition = pos; nw.style.opacity = 1;
+      nw.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' }).onfinish = () => { if (fr[top] === nw) old.style.opacity = 0; };
+      top = 1 - top;
+    }
+    function settle() {                                                    // a pose lands instead of appearing
+      if (still.matches) return;
+      sq.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    }
+    function changePose(p, fade) {
+      const prev = pose; if (p === prev) return;
+      pose = p; fadeMs = fade || (prev === 'asleep' ? 420 : p === 'peek' ? PEEK_MS - 40 : FADE);
+      if (prev === 'peek') {                                               // rises back up from behind the edge
+        inner.style.transform = '';
+        holdUntil = performance.now() + (still.matches ? 0 : PEEK_MS);
+        setTimeout(() => { if (pose !== 'peek') clip.classList.remove('peeking'); }, still.matches ? 0 : PEEK_MS);
+      }
+      if (p === 'peek' && !still.matches) { clip.classList.add('peeking'); inner.style.transform = `translateY(${PEEK}px)`; }   // slides down behind it
+      render();
+    }
     function setPose(p, ms, then) {                                         // show a pose, for ms (then back to idle)
-      clearTimeout(poseT); pose = p; render();
+      clearTimeout(poseT); changePose(p);
       if (p === 'hop') hop();
-      if (ms) poseT = setTimeout(() => { pose = 'idle'; render(); then && then(); }, ms);
+      if (ms) poseT = setTimeout(() => { changePose('idle'); then && then(); }, ms);
     }
     function hop() {
       if (still.matches) return;
-      const t0 = performance.now(), step = now => { const t = (now - t0) / 650; lift = t < 1 ? Math.sin(t * Math.PI) * 7 : 0; render(); if (t < 1) requestAnimationFrame(step); };
+      const t0 = performance.now(), step = now => { const t = (now - t0) / 650; lift = t < 1 ? Math.sin(t * Math.PI) * 10 : 0; render(); if (t < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }
     function moments() {                                                    // a random cute moment every few seconds
@@ -103,7 +147,7 @@
     }
     function dozeLater() {
       clearTimeout(sleepT);
-      sleepT = setTimeout(() => { if (!route.length && !walking) { clearTimeout(momentT); clearTimeout(poseT); pose = 'asleep'; render(); } }, 25000);
+      sleepT = setTimeout(() => { if (!route.length && !walking) { clearTimeout(momentT); clearTimeout(poseT); changePose('asleep', SLEEP_FADE); } }, 25000);
     }
     function arrive(s) {
       walking = false; face = s.look || 1;
@@ -111,7 +155,7 @@
       dozeLater();
     }
     function plan(t) {
-      clearTimeout(sleepT); clearTimeout(momentT); clearTimeout(poseT); pose = 'idle';
+      clearTimeout(sleepT); clearTimeout(momentT); clearTimeout(poseT); changePose('idle');
       const pts = [];
       if (Math.abs(ay - t.y) < 3) pts.push({ x: t.x, y: t.y });
       else if (gutter != null) { if (Math.abs(ax - gutter) > 2) pts.push({ x: gutter, y: ay }); pts.push({ x: gutter, y: t.y }, { x: t.x, y: t.y }); }
@@ -133,7 +177,8 @@
         if (vy < -30 || vy > innerHeight + 30 || ax < -30 || ax > vw() + 30) { const t = stops[idx]; route = []; ax = t.x; ay = t.y; arrive(t); }
       }
       // after the reader stops, Pip may finish its last few steps, so it is never left in the middle of the margin
-      const left = route.length ? remaining() : 0, finishing = !scrolling && since < 2200 && route.length > 0 && left < 520;
+      const left = route.length ? remaining() : 0, finishing = !scrolling && since < 2200 && route.length > 0 && left < 800;
+      if (now < holdUntil) { requestAnimationFrame(tick); return; }      // let Pip rise from a peek before it walks off
       if ((scrolling || finishing) && route.length) {
         const t = stops[idx], vh = innerHeight, sy = scrollY, edge = x => (x < vw() / 2 ? -40 : vw() + 40);
         if (ay - sy < -40 && t.y > ay) { if (gutter != null) { ax = gutter; ay = sy - 40; route = [{ x: gutter, y: t.y }, { x: t.x, y: t.y }]; } else route = [{ x: edge(t.x), y: t.y, jump: true }, { x: t.x, y: t.y }]; }
@@ -142,7 +187,9 @@
         if (p.jump) { ax = p.x; ay = p.y; route.shift(); p = route[0]; }
         if (p) {
           const rem = remaining(), dx = p.x - ax, dy = p.y - ay, d = Math.hypot(dx, dy);
-          const step = (scrolling ? clamp(Math.min(rem * 2, 90 + vel * 1.4), 60, 1100) : clamp(rem * 3, 170, 420)) * dt;
+          const ease = walking ? .35 + .65 * Math.min(1, (now - walkStart) / 280) : .35;   // eases into the walk
+          const step = (scrolling ? clamp(Math.min(rem * 2, 90 + vel * 1.4), 60, 1100) : clamp(rem * 3, 170, 420)) * dt * ease;
+          if (!walking) walkStart = now;
           walking = true;
           if (d > .5) { if (Math.abs(dy) > Math.abs(dx)) dir = dy < 0 ? 'up' : 'down'; else { dir = 'side'; face = dx > 0 ? 1 : -1; } }
           if (d <= step || d < .01) { ax = p.x; ay = p.y; walkDist += d; route.shift(); if (!route.length) arrive(t); }
@@ -164,7 +211,7 @@
       idx = still.matches ? stops.length - 1 : pick();
       const s = stops[idx]; if (!s) return;
       route = []; ax = s.x; ay = s.y; walking = false; face = s.look || 1;
-      if (still.matches) { clearTimeout(momentT); clearTimeout(poseT); clearTimeout(sleepT); pose = 'idle'; render(); return; }
+      if (still.matches) { clearTimeout(momentT); clearTimeout(poseT); clearTimeout(sleepT); changePose('idle'); render(); return; }
       arrive(s);
     }
     function show() {

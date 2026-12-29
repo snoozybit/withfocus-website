@@ -21,5 +21,6 @@ window.FocusPipLook = {
   poses: { idle: 12, blink: 13, wave: 14, curious: 15, yawn: 16, cleaning: 17, sip: 18, joy: 19, peek: 20, hop: 21, hug: 22, asleep: 23 },
   moments: [['blink', 5, 260], ['idle', 4, 2400], ['curious', 2, 1900], ['cleaning', 1.2, 2100], ['yawn', 1, 1800],
             ['sip', 1, 2300], ['joy', .8, 1600], ['wave', .8, 1500], ['hop', .8, 700]],
+  peekDepth: 12.5,   // px Pip sinks so the peek frame's own card hides behind a real card edge
   stride: 7,
 };
