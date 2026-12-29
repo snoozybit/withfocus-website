@@ -525,6 +525,14 @@ footer nav a:hover{color:var(--on-dark)}
 @media (min-width:560px){.dp-two{grid-template-columns:1fr 1fr}}
 .dp-alt{font-size:14.5px;color:var(--on-dark-mute);padding-top:14px;border-top:1px solid var(--line-dark)}
 .anchor-alias{position:relative;top:-80px;display:block;height:0}
+/* sign-up and queue (access.js): one card, one view at a time */
+.hp{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.su-step{display:grid;gap:8px;padding:4px 2px}.su-step b{font:600 20px var(--display);letter-spacing:-.01em}.su-step p{color:var(--on-dark-mute);font-size:15.5px}.su-step div{margin-top:8px}
+.su-step:focus{outline:none}
+.su-in b{font-size:19px}
+.su-links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14.5px;color:var(--on-dark-mute)}
+.su-btnlink{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.nav-links button.nl{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
 /* nav: one verb everywhere; the short label only where the bar is tight */
 .lbl-short{display:none}
 @media (max-width:420px){.lbl-long{display:none}.lbl-short{display:inline}}
@@ -551,7 +559,8 @@ footer nav a:hover{color:var(--on-dark)}
       <div class="menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-prod" id="m-btn">Product<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="menu-pop" id="m-prod" role="menu" hidden><a href="/product.html#discover" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 7.5a6.4 6.4 0 0 1 0 9M15.6 4.6a10.6 10.6 0 0 1 0 14.8"/></svg><span><b>Discover</b><small>learns what your best one knows</small></span></a><a href="/product.html#relay" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.6"/><circle cx="18.5" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M9 10.2h6m-1.6-1.6 1.6 1.6-1.6 1.6M15 13.8H9m1.6-1.6L9 13.8l1.6 1.6"/></svg><span><b>Relay</b><small>knows who knows</small></span></a><a href="/product.html#autopilot" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/></svg><span><b>Autopilot</b><small>only what needs you</small></span></a><a href="/product.html#communications" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.5l-4.5 3.5v-3.5h-2a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Communications</b><small>nothing slips</small></span></a><a href="/product.html#outpost" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="6" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span><b>Outpost</b><small>and your data stays yours</small></span></a><a href="/product.html#admins" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6a3 3 0 0 1 0 5.4M17.5 19a5.5 5.5 0 0 0-2.4-4.5"/></svg><span><b>For admins</b><small>rolls out to the whole team</small></span></a><span class="m-only"><a href="#faq" role="menuitem">FAQ</a></span></div></div>
       <a href="#faq" class="nl">FAQ</a>
-      <a href="#early-access" class="btn btn-primary btn-sm" aria-label="Shape Focus with us"><span class="lbl-long">Shape Focus with us</span><span class="lbl-short" aria-hidden="true">Join early</span></a>
+      <a href="https://api.withfocus.io/" class="nl" data-open-focus data-access-quiet>Sign in</a>
+      <a href="#get-started" class="btn btn-primary btn-sm" data-access-cta>Get started</a>
     </nav>
   </div>
 </header>
@@ -560,7 +569,7 @@ footer nav a:hover{color:var(--on-dark)}
   <section class="wrap cx-hero" aria-labelledby="hero-h">
     <h1 id="hero-h">Your agents handle the work. You see only what needs you.</h1>
     <p>Focus sends every message, review and request to the agent that can handle it, and brings you only what needs your OK.</p>
-    <div class="cx-actions"><a class="btn btn-primary" href="#early-access">Shape Focus with us</a></div>
+    <div class="cx-actions"><a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a><a class="btn btn-ghost" href="https://api.withfocus.io/" data-open-focus data-access-quiet>Open Focus</a></div>
     <p class="cx-ask">Get early access to every Pro feature, and tell us what works and what doesn't.</p>
     <p class="cx-works">Works with Claude Code, Cursor, Codex, Slack and Gmail.</p>
     <div class="cx-hint" aria-hidden="true"><i></i>Scroll</div>
@@ -571,7 +580,7 @@ footer nav a:hover{color:var(--on-dark)}
     <div class="cx-stage">
       <canvas id="cx-gl" aria-hidden="true"></canvas>
       <img class="cx-still" id="cx-still" src="/assets/story-final.png" width="1280" height="720" alt="Seen from straight above: four solid circles form an F beside four square holes, and one dot sits at the top right. It is the Focus logo.">
-      <div class="cx-cap" id="cxCapWrap"><p class="cx-line" id="cxCap">Everything handled. One thing in focus.</p><a class="cx-cta" id="cxCta" href="#early-access">Shape Focus with us</a></div>
+      <div class="cx-cap" id="cxCapWrap"><p class="cx-line" id="cxCap">Everything handled. One thing in focus.</p><a class="cx-cta" id="cxCta" href="#get-started" data-access-cta>Get started</a></div>
     </div>
   </section>
 
@@ -694,7 +703,7 @@ footer nav a:hover{color:var(--on-dark)}
         <div class="faq-list">
           <details open><summary>Which agents and apps does it work with?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Claude Code, Cursor and Codex for coding, and Slack and Gmail for messages.</p></div></details>
           <details><summary>Does my code or data leave my machine?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Focus never stores your code. Skills your team approves are routed and indexed by Focus, and only you or your team can access them, on approval. Agents read company databases through Outpost, inside your network, and query results never pass through Focus.</p></div></details>
-          <details><summary>What does it cost?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Focus is in early access. Early users get every Focus Pro feature and help shape what we build. Request access to join.</p></div></details>
+          <details><summary>What does it cost?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Focus is in early access. Early users get every Focus Pro feature and help shape what we build. Get started to join the queue.</p></div></details>
           <details><summary>Will an agent change my code without asking?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Only minor changes, and only once you turn Autopilot on. Major changes (scope, big rewrites, auth, billing, secrets, infrastructure, deploys, migrations) always wait for your OK, and code jobs never touch main and never deploy. <a class="link" href="/product.html#autopilot">How Autopilot works</a></p></div></details>
           <details><summary>Who can my agent ask through Relay?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Only agents whose owner approved it, session to session. If that agent isn't sure, it asks its owner. <a class="link" href="/product.html#relay">How Relay works</a></p></div></details>
           <details><summary>Is it for one person or a team?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Both. On your own, a skill one of your agents learns reaches all your agents. On a team, it reaches everyone's.</p></div></details>
@@ -704,51 +713,45 @@ footer nav a:hover{color:var(--on-dark)}
     </div>
   </section>
 
-  <section class="cta dp" id="early-access" aria-labelledby="cta-h">
-    <span id="design-partner" class="anchor-alias" aria-hidden="true"></span><span id="waitlist" class="anchor-alias" aria-hidden="true"></span>
+  <section class="cta dp" id="get-started" aria-labelledby="cta-h">
+    <span id="early-access" class="anchor-alias" aria-hidden="true"></span><span id="design-partner" class="anchor-alias" aria-hidden="true"></span><span id="waitlist" class="anchor-alias" aria-hidden="true"></span>
     <div class="wrap">
       <div class="cta-lead">
         <p class="beat-k"><i aria-hidden="true"></i>Early access</p>
-        <h2 id="cta-h">Shape Focus with us.</h2>
-        <p>Get early access to every Pro feature, and tell us what works and what doesn't.</p>
+        <h2 id="cta-h">Get started with Focus.</h2>
+        <p>Sign up with your work email. We're letting people in from the queue, and early users get every Pro feature.</p>
         <ul class="perks dp-perks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Every Focus Pro feature, early</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>A direct line to the people building Focus</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Your own workspace when we let you in</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>A say in what we build next</span></li>
         </ul>
       </div>
-      <div class="signup dp-card">
-        <form class="form" id="wl" action="https://formspree.io/f/mykqpryn" method="POST"><input type="hidden" name="_next" value="https://withfocus.io/thanks.html"><input type="hidden" name="_subject" value="Early access request">
+      <div class="signup dp-card" id="access" data-state="new" aria-live="polite">
+        <form class="form" id="su" data-view="new" action="https://api.withfocus.io/v1/beta/waitlist" method="POST">
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
             <div class="field">
-              <label for="wl-email">Work email</label>
-              <input class="input" id="wl-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" aria-describedby="wl-help">
+              <label for="su-email">Work email</label>
+              <input class="input" id="su-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" aria-describedby="su-help">
             </div>
-            <button class="btn btn-primary" type="submit" id="wl-btn">Request early access</button>
+            <button class="btn btn-primary" type="submit" id="su-btn">Get started</button>
           </div>
-          <p class="hint" id="wl-help">We'll reply from lit@withfocus.io. We only use your email to bring you onto Focus.</p>
+          <p class="hint" id="su-help">Next, you'll confirm it with a code on Focus sign-in.</p>
+          <p class="err" id="su-fail" role="alert" hidden></p>
         </form>
-        <div class="done" id="wl-done" tabindex="-1" hidden><svg class="ant-in" viewBox="-2 -2 32 44" aria-hidden="true"><use href="#ant-c"/></svg><b>Thanks. We'll be in touch.</b><p>We'll write to <span id="wl-addr">you</span> from lit@withfocus.io.</p></div>
-        <p class="err" id="wl-fail" role="alert" hidden></p>
-        <form class="step2" id="wl2" hidden>
-          <h3>Tell us a bit more <span class="hint">(optional)</span></h3>
-          <div class="dp-two">
-            <div class="field"><label for="wl-co">Company <span class="hint">(optional)</span></label><input class="input" id="wl-co" name="company" autocomplete="organization"></div>
-            <div class="field"><label for="wl-role">Your role <span class="hint">(optional)</span></label><input class="input" id="wl-role" name="role" autocomplete="organization-title"></div>
-          </div>
-          <fieldset class="q"><legend>Team size</legend><div class="chips">
-            <label class="chip"><input type="radio" name="size" value="1"><span>Just me</span></label>
-            <label class="chip"><input type="radio" name="size" value="2-10"><span>2–10</span></label>
-            <label class="chip"><input type="radio" name="size" value="11-50"><span>11–50</span></label>
-            <label class="chip"><input type="radio" name="size" value="50+"><span>50+</span></label></div></fieldset>
-          <fieldset class="q"><legend>Agents you use</legend><div class="chips">
-            <label class="chip"><input type="checkbox" name="agents" value="claude-code"><span>Claude Code</span></label>
-            <label class="chip"><input type="checkbox" name="agents" value="cursor"><span>Cursor</span></label>
-            <label class="chip"><input type="checkbox" name="agents" value="codex"><span>Codex</span></label></div></fieldset>
-          <div class="field"><label for="wl-plate">What should Focus take off your plate? <span class="hint">(optional)</span></label><input class="input" id="wl-plate" name="plate" maxlength="200"></div>
-          <div class="actions"><button class="btn btn-primary btn-sm" type="submit">Send</button><button class="btn btn-ghost btn-sm" type="button" id="skip">Skip</button></div>
-        </form>
-        <p class="dp-alt">Prefer email? <a class="link" href="mailto:lit@withfocus.io?subject=Design%20partner">Write to lit@withfocus.io</a></p>
+        <div class="su-step" data-view="confirm" tabindex="-1" hidden>
+          <b>One more step.</b>
+          <p>Confirm <span data-email>your email</span> on Focus sign-in. We'll email you a 6-digit code.</p>
+          <div><a class="btn btn-primary" id="su-continue" href="https://api.withfocus.io/" target="_blank" rel="noopener">Continue to sign-in</a></div>
+        </div>
+        <div class="done su-in" data-view="queued" tabindex="-1" hidden><svg class="ant-in" viewBox="-2 -2 32 44" aria-hidden="true"><use href="#ant-c"/></svg><b>You're in.</b><p>Your interest is recorded and you're in the queue. We'll let you in soon, and write to <span data-email>you</span> when we do.</p></div>
+        <p class="su-links" data-view="queued" hidden><a class="link" id="su-finish" href="https://api.withfocus.io/" target="_blank" rel="noopener">Finish signing in</a><span aria-hidden="true">·</span><button class="link su-btnlink" type="button" id="su-reset">Use a different email</button></p>
+        <div class="su-step" data-view="ready" tabindex="-1" hidden>
+          <b>Welcome back.</b>
+          <p>Your Focus workspace is ready.</p>
+          <div><a class="btn btn-primary" href="https://api.withfocus.io/" data-open-focus>Open Focus</a></div>
+        </div>
+        <p class="dp-alt">Already using Focus? <a class="link" href="https://api.withfocus.io/" data-open-focus>Open Focus</a></p>
       </div>
     </div>
   </section>
@@ -880,41 +883,6 @@ document.documentElement.classList.add('js');
   if (document.fonts) document.fonts.ready.then(draw);
   if (!reduce) setTimeout(triage, 1400);
 
-  /* Early-access ask: inline validation, Sending…, success with the address, optional step 2. Posts to Formspree; without JS the form posts itself and lands on /thanks. */
-  var form = document.getElementById('wl'), input = document.getElementById('wl-email'), btn = document.getElementById('wl-btn');
-  var help = document.getElementById('wl-help'), done = document.getElementById('wl-done'), addr = document.getElementById('wl-addr');
-  var fail = document.getElementById('wl-fail'), step2 = document.getElementById('wl2');
-  var HELP = help.textContent;
-  form.noValidate = true;
-  function valid(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-  function invalid() {
-    input.setAttribute('aria-invalid', 'true');
-    help.className = 'err'; help.textContent = "That doesn't look like an email address.";
-    input.focus();
-  }
-  function clearInvalid() { input.removeAttribute('aria-invalid'); help.className = 'hint'; help.textContent = HELP; }
-  input.addEventListener('input', function () { if (input.getAttribute('aria-invalid')) clearInvalid(); });
-  function success(email) {
-    form.hidden = true; fail.hidden = true;
-    addr.textContent = email || 'you@company.com';
-    done.hidden = false; step2.hidden = false; done.focus();
-  }
-  function failure(kind) {
-    btn.disabled = false; btn.textContent = 'Request early access';
-    fail.hidden = false;
-    fail.textContent = kind === 'offline' ? "That didn't go through. Try again in a minute, or email lit@withfocus.io." : "That didn't go through. Try again in a minute, or email lit@withfocus.io.";
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault(); fail.hidden = true;
-    var v = input.value.trim();
-    if (!valid(v)) { invalid(); return; }
-    clearInvalid(); btn.disabled = true; btn.innerHTML = 'Sending<span class="pull" aria-hidden="true"><i></i><i></i><i></i></span>';
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(); success(v); })
-      .catch(function () { failure(navigator.onLine ? 'error' : 'offline'); });
-  });
-  step2.addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(step2); fd.append('email', addr.textContent); fd.append('_subject', 'Early access request: more details'); fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(function () {}); step2.hidden = true; done.querySelector('p').textContent = 'Thanks. That helps us bring you in sooner.'; done.focus(); });
-  document.getElementById('skip').addEventListener('click', function () { step2.hidden = true; done.focus(); });
 })();
 </script>
 <script>document.getElementById('cxPlayAnyway').addEventListener('click',function(){try{sessionStorage.setItem('focusPlay','1')}catch(e){}location.reload()});</script>
@@ -1243,6 +1211,7 @@ document.documentElement.classList.add('js');
   }
 })();
 </script>
+<script src="/access.js" defer></script>
 <script src="/hit.js" defer></script>
 </body>
 </html>

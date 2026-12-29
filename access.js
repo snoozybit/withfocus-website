@@ -1,0 +1,158 @@
+/* Sign-up and "Open Focus" for withfocus.io.
+   - New visitors: work email → interest recorded (POST /v1/beta/waitlist) → the Focus web sign-in confirms the email
+     with a code → "You're in" (queued).
+   - Registered people: "Open Focus" → the Mac app (focus://) when it's there, the web app, or Download for Mac.
+   The site can't see the Focus session (it lives on api.withfocus.io), so it keeps its own small note in localStorage:
+   focus.access = {state: 'queued' | 'ready', email}. The Focus app can also send people back with #in=queued or #in=ready
+   (see focus/docs/design/signup-queue.md); both set the note. No cookies. */
+(function () {
+  var APP = 'https://api.withfocus.io/';
+  var JOIN = 'https://api.withfocus.io/v1/beta/waitlist';
+  var MAC_SCHEME = 'focus://home';
+  var MAC_DOWNLOAD = 'https://api.withfocus.io/download/mac';   /* not served yet: see signup-queue.md */
+  var KEY = 'focus.access', MAC_KEY = 'focus.macApp';
+
+  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  var isMac = /Macintosh|Mac OS X/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+  function signInURL(email) { return APP + (email ? '?email=' + encodeURIComponent(email) : ''); }
+
+  /* A return from the Focus app: #in=queued or #in=ready (optionally &email=). */
+  function fromHash() {
+    var m = /(?:^#|&)in=(queued|ready)\b/.exec(location.hash || '');
+    if (!m) return false;
+    var em = /(?:^#|&)email=([^&]+)/.exec(location.hash);
+    var cur = read();
+    write({ state: m[1], email: em ? decodeURIComponent(em[1]) : cur.email || '' });
+    try { history.replaceState(null, '', location.pathname + location.search + (document.getElementById('access') ? '#get-started' : '')); } catch (e) {}
+    return true;
+  }
+  fromHash();
+
+  /* ── the Open Focus chooser ── */
+  var css = '.of-dlg{border:0;padding:0;border-radius:20px;background:#22332A;color:#F0F4EF;width:min(380px,calc(100vw - 32px));box-shadow:0 0 0 1px rgba(240,244,239,.12),0 30px 60px -20px rgba(0,0,0,.6);font:400 15px/1.5 Geist,system-ui,sans-serif}' +
+    '.of-dlg::backdrop{background:rgba(10,16,12,.55);backdrop-filter:blur(2px)}' +
+    '.of-in{display:grid;gap:14px;padding:22px}' +
+    '.of-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.of-hd b{font:600 19px "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.01em}' +
+    '.of-x{background:none;border:0;color:inherit;opacity:.7;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;border-radius:8px}.of-x:hover{opacity:1}' +
+    '.of-list{display:grid;gap:8px}' +
+    '.of-opt{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:0;cursor:pointer;background:rgba(240,244,239,.06);box-shadow:inset 0 0 0 1px rgba(240,244,239,.12);color:inherit;font:inherit;text-decoration:none}' +
+    '.of-opt:hover{background:rgba(240,244,239,.1)}.of-opt:focus-visible{outline:2px solid #C8D9C4;outline-offset:2px}' +
+    '.of-opt svg{grid-row:span 2;width:22px;height:22px;color:#C8D9C4}.of-opt b{font-weight:600}.of-opt small{font-size:13px;color:rgba(240,244,239,.62)}' +
+    '.of-opt.first{background:#C8D9C4;color:#152017;box-shadow:none}.of-opt.first svg{color:#152017}.of-opt.first small{color:rgba(21,32,23,.7)}.of-opt.first:hover{background:#D9E6D6}' +
+    '.of-note{font-size:14px;color:rgba(240,244,239,.72);margin:0}.of-note a{color:#C8D9C4}';
+  var dlg = null, note = null;
+  function icon(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  function build() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    dlg = document.createElement('dialog'); dlg.className = 'of-dlg'; dlg.setAttribute('aria-labelledby', 'of-title');
+    var mac = '<button type="button" class="of-opt" data-of="mac">' + icon('<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>') + '<b>Open in the Mac app</b><small>Focus for Mac</small></button>';
+    var web = '<a class="of-opt" data-of="web" href="' + APP + '" target="_blank" rel="noopener">' + icon('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5S9.6 6.1 12 3.5z"/>') + '<b>Open in your browser</b><small>api.withfocus.io</small></a>';
+    var dl = '<a class="of-opt" data-of="dl" href="' + MAC_DOWNLOAD + '">' + icon('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>') + '<b>Download for Mac</b><small>macOS 13 or later</small></a>';
+    dlg.innerHTML = '<div class="of-in"><div class="of-hd"><b id="of-title">Open Focus</b><button type="button" class="of-x" aria-label="Close">×</button></div>' +
+      '<div class="of-list">' + (isMac ? mac + web + dl : web + dl) + '</div><p class="of-note" role="status" hidden></p></div>';
+    document.body.appendChild(dlg);
+    note = dlg.querySelector('.of-note');
+    dlg.querySelector('.of-x').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    var macBtn = dlg.querySelector('[data-of="mac"]');
+    if (macBtn) macBtn.addEventListener('click', tryMac);
+    dlg.querySelector('[data-of="web"]').addEventListener('click', function () { setTimeout(function () { dlg.close(); }, 50); });
+  }
+  function order() {   /* the likeliest way in goes first */
+    var list = dlg.querySelector('.of-list'), mac = list.querySelector('[data-of="mac"]'), web = list.querySelector('[data-of="web"]');
+    var first = mac && localStorage.getItem(MAC_KEY) !== '0' ? mac : web;
+    list.querySelectorAll('.of-opt').forEach(function (o) { o.classList.remove('first'); });
+    first.classList.add('first'); list.insertBefore(first, list.firstChild);
+  }
+  /* Try the app's URL scheme. If the page loses focus soon after, the app took it; otherwise it's probably not installed. */
+  function tryMac() {
+    var left = false, done = false;
+    function gone() { left = true; }
+    addEventListener('blur', gone, { once: true });
+    document.addEventListener('visibilitychange', gone, { once: true });
+    note.hidden = false; note.textContent = 'Opening the Mac app…';
+    location.href = MAC_SCHEME;
+    setTimeout(function () {
+      if (done) return; done = true;
+      removeEventListener('blur', gone); document.removeEventListener('visibilitychange', gone);
+      if (left) { try { localStorage.setItem(MAC_KEY, '1'); } catch (e) {} note.hidden = true; dlg.close(); return; }
+      try { localStorage.setItem(MAC_KEY, '0'); } catch (e) {}
+      note.innerHTML = "It didn't open, so the Mac app may not be installed yet. <a href=\"" + MAC_DOWNLOAD + '">Download for Mac</a> or open Focus in your browser.';
+      order();
+    }, 2200);
+  }
+  function openFocus(e) {
+    if (e) e.preventDefault();
+    if (!dlg) build();
+    note.hidden = true; order();
+    if (dlg.showModal) dlg.showModal(); else location.href = APP;
+    var f = dlg.querySelector('.of-opt.first'); if (f) f.focus();
+  }
+  document.addEventListener('click', function (e) { var t = e.target.closest('[data-open-focus]'); if (t) openFocus(e); });
+
+  /* ── the calls to action: "Get started" for new visitors, "Open Focus" once registered ── */
+  function paint() {
+    var s = read().state;
+    document.querySelectorAll('[data-access-cta]').forEach(function (a) {
+      if (!a.dataset.label) a.dataset.label = a.textContent;
+      if (s === 'ready') { a.textContent = 'Open Focus'; a.setAttribute('data-open-focus', ''); a.removeAttribute('aria-label'); }
+      else { a.textContent = a.dataset.label; a.removeAttribute('data-open-focus'); }
+    });
+    document.querySelectorAll('[data-access-quiet]').forEach(function (a) { a.hidden = s === 'ready'; });
+    var card = document.getElementById('access');
+    if (card) show(s === 'ready' ? 'ready' : s === 'queued' ? 'queued' : 'new');
+  }
+
+  /* ── the sign-up card (home page only) ── */
+  var card = document.getElementById('access');
+  function show(view) {
+    if (!card) return;
+    card.dataset.state = view;
+    var em = read().email || '';
+    card.querySelectorAll('[data-email]').forEach(function (n) { n.textContent = em || 'you'; });
+    card.querySelectorAll('[data-view]').forEach(function (n) { n.hidden = n.getAttribute('data-view') !== view; });
+    var fin = document.getElementById('su-finish'); if (fin) fin.href = signInURL(em);
+    var go = document.getElementById('su-continue'); if (go) go.href = signInURL(em);
+  }
+  if (card) {
+    var form = document.getElementById('su'), input = document.getElementById('su-email'), btn = document.getElementById('su-btn');
+    var help = document.getElementById('su-help'), fail = document.getElementById('su-fail'), HELP = help.textContent;
+    form.noValidate = true;
+    function valid(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function clearInvalid() { input.removeAttribute('aria-invalid'); help.className = 'hint'; help.textContent = HELP; }
+    input.addEventListener('input', function () { if (input.getAttribute('aria-invalid')) clearInvalid(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); fail.hidden = true;
+      var v = input.value.trim();
+      if (!valid(v)) { input.setAttribute('aria-invalid', 'true'); help.className = 'err'; help.textContent = "That doesn't look like an email address."; input.focus(); return; }
+      clearInvalid(); btn.disabled = true; btn.innerHTML = 'Getting started<span class="pull" aria-hidden="true"><i></i><i></i><i></i></span>';
+      var body = { email: v, _gotcha: form.elements._gotcha.value };
+      fetch(JOIN, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var er = new Error(d.error || ''); er.status = r.status; throw er; } }); })
+        .then(function () {
+          write({ state: 'new', email: v });
+          btn.disabled = false; btn.textContent = 'Get started';
+          show('confirm'); var c = document.getElementById('su-continue'); if (c) c.focus();
+        })
+        .catch(function (err) {
+          btn.disabled = false; btn.textContent = 'Get started'; fail.hidden = false;
+          fail.textContent = err && err.status === 400 ? 'Enter a valid email address.'
+            : err && err.status === 429 ? 'Too many tries from here. Try again in an hour.'
+            : "That didn't go through. Try again in a minute.";
+        });
+    });
+    /* Off to the Focus sign-in (new tab): from here on, this page shows "You're in". */
+    document.getElementById('su-continue').addEventListener('click', function () {
+      var cur = read(); write({ state: 'queued', email: cur.email || '' });
+      setTimeout(function () { show('queued'); var q = card.querySelector('[data-view="queued"]'); if (q) q.focus(); }, 60);
+    });
+    document.getElementById('su-reset').addEventListener('click', function () { clear(); show('new'); input.value = ''; input.focus(); });
+  }
+
+  paint();
+  addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
+  addEventListener('hashchange', function () { if (fromHash()) { paint(); var c = document.getElementById('get-started'); if (c) c.scrollIntoView(); } });
+  window.FocusAccess = { open: openFocus, state: function () { return read().state || 'new'; } };
+})();
