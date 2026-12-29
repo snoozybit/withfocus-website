@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="cx-stills">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Focus: your agents handle the work, you see only what needs you</title>
-<meta name="description" content="Focus turns what works into skills for every coding agent on your team (Claude Code, Cursor, Codex), lets agents ask each other, and takes the work around the work off your plate, so only what needs you reaches you.">
+<meta name="description" content="Focus sends every message, review and request to the agent that can handle it, and brings you only what needs your OK. Works with Claude Code, Cursor, Codex, Slack and Gmail.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://withfocus.io/">
 <meta property="og:title" content="Your agents handle the work. You see only what needs you.">
@@ -16,733 +16,489 @@
 <link rel="icon" href="/assets/focus-app-icon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="theme-color" content="#1C2B1E">
-<script>/* decide before paint: animate unless the viewer prefers reduced motion and hasn't asked to play it */
-(function(){var play=false;try{play=sessionStorage.getItem('focusPlay')==='1'}catch(e){}window.FOCUS_LIVE=!!window.WebGLRenderingContext&&(play||!matchMedia('(prefers-reduced-motion: reduce)').matches);var h=document.documentElement;h.classList.toggle('cx-stills',!window.FOCUS_LIVE);if(!window.FOCUS_LIVE&&window.WebGLRenderingContext)h.classList.add('cx-rm')})();</script>
+<meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: forest hero split (promise left, live skill loop right) → the concrete skill story → mist band routing demo
-   → trust on forest → mist band FAQ → early-access ask on deep forest. One committed brand look, colours explicit. */
+/* Direction B (Google Flow board, picked 29 Dec 2026): product-led, calm, Focus green on warm off-white.
+   One page, one ground; depth comes from soft white surfaces, not colour bands. */
 :root{
-  /* Final green ramp, from the approved Focus logo (focus-brand/LOGO.md). */
-  --deep:#152017;       /* CTA + footer ground */
-  --forest:#1C2B1E;     /* page ground (brand Forest) */
-  --forest-2:#22332A;   /* raised surface on forest */
-  --forest-3:#2A3E30;   /* inner surface */
-  --focus:#6FA585;      /* Focus Green: the mark + in-focus graphics on dark (5.2:1 on forest); never body text */
-  --green-deep:#3D7154; /* Green Deep: the mark + green graphics and text on light (5.1:1 on mist) */
-  --sage-light:#C8D9C4; /* action + active on dark (forest text on it: 10:1) */
-  --mist:#F0F4EF;       /* light band ground + text on dark (brand Mist) */
-  --ink:#1C2B1E; --ink-mid:#4A5E4C;
-  --on-dark:#F0F4EF; --on-dark-mute:#AFC0AE;
-  --line-dark:rgba(200,217,196,.14); --line-light:rgba(28,43,30,.12);
-  --bad:#F2A097; --bad-ink:#A3372C;
-  --display:"Bricolage Grotesque","Geist",system-ui,sans-serif;
-  --body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.2,0,0,1);
-  color-scheme:dark;
+  --bg:#F7F5F0; --bg-2:#F1EEE6; --surface:#FFFFFF; --ink:#141C17; --ink-2:#3E4A42; --mute:#6A756D;
+  --line:#E5E1D7; --line-2:#D9D4C8; --green:#3D7154; --green-deep:#2E5A42; --green-tint:#E8F0EA; --green-tint-2:#D7E6DB;
+  --sage:#6FA585; --amber:#B7791F; --amber-tint:#FBF1DE; --bad:#B4432F;
+  --forest:#1C2B1E; --mist:#F0F4EF;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 0 rgba(20,28,23,.04),0 12px 32px -18px rgba(20,28,23,.22);
+  --shadow-lg:0 1px 0 rgba(20,28,23,.05),0 40px 80px -40px rgba(20,28,23,.35);
+  --body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-padding-top:16px;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--forest);color:var(--on-dark);font:16px/1.6 var(--body)}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
-code,kbd{font-family:var(--mono)}
-::selection{background:rgba(200,217,196,.3)}
-:focus-visible{outline:2px solid var(--sage-light);outline-offset:3px;border-radius:6px}
-.light :focus-visible{outline-color:var(--green-deep)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.needs{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--body);color:#7A5A12;background:#FBEFC9;border-radius:999px;padding:4px 9px;white-space:nowrap}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Buttons: tactile press, no hover lift */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px var(--body);border:0;cursor:pointer;
-  transition-property:background-color,box-shadow,scale;transition-duration:150ms;transition-timing-function:var(--ease)}
-.btn:active{scale:.97}
-.btn[disabled]{opacity:.6;cursor:default;scale:1}
-.btn-primary{background:var(--sage-light);color:var(--forest)}
-.btn-primary:hover{background:#D9E6D6}
-.btn-ghost{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1px rgba(240,244,239,.26)}
-.btn-ghost:hover{box-shadow:inset 0 0 0 1px rgba(240,244,239,.55)}
-.btn-sm{min-height:38px;padding:0 16px;font-size:14px}
-.btn{white-space:nowrap}
-@media (max-width:400px){.nav-links .btn-sm{padding:0 12px}.nav-links .btn{margin-left:4px}.menu-btn{padding:8px 6px}}
-.link{color:var(--sage-light);text-decoration:underline;text-decoration-color:rgba(200,217,196,.45);text-underline-offset:.22em}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;font:600 15px var(--body);border:0;cursor:pointer;white-space:nowrap;transition:background .15s var(--ease),box-shadow .15s var(--ease),transform .1s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.btn-primary{background:var(--green);color:#fff;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15),0 1px 2px rgba(20,28,23,.18)}
+.btn-primary:hover{background:var(--green-deep)}
+.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2),0 1px 2px rgba(20,28,23,.05)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px #BDB7A9,0 1px 2px rgba(20,28,23,.06)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.link{color:var(--green-deep);text-decoration:underline;text-decoration-color:rgba(61,113,84,.35);text-underline-offset:.2em}
 .link:hover{text-decoration-color:currentColor}
-.light .link{color:var(--green-deep);text-decoration-color:rgba(61,107,69,.4)}
 
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:600 19px var(--body);letter-spacing:-.02em}
+.logo img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links .nl{padding:8px 12px;border-radius:8px;font-size:15px;color:var(--ink-2);background:none;border:0;cursor:pointer}
+.nav-links .nl:hover{color:var(--ink);background:rgba(20,28,23,.04)}
+.nav-links .btn{margin-left:8px}
+@media (max-width:760px){.nav-links .nl.opt{display:none}}
 
+/* hero */
+.hero{padding:clamp(56px,9vw,104px) 0 0;text-align:center}
+.hero h1{font:700 clamp(40px,6.4vw,72px)/1.02 var(--body);letter-spacing:-.045em;max-width:19ch;margin-inline:auto;text-wrap:balance}
+.hero .lead{margin:22px auto 0;max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.hero .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.hero .actions .btn{min-height:48px;padding:0 24px;font-size:16px}
+.works{margin-top:28px;font-size:14.5px;color:var(--mute)}
+.works b{font-weight:500;color:var(--ink-2)}
 
-/* Nav */
-.nav{padding-block:18px}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:inline-flex;align-items:center;gap:9px;font:600 19px var(--body);letter-spacing:-.02em;color:var(--on-dark);border-radius:8px}
-.nav-links{display:flex;gap:2px;align-items:center;font-size:14px;color:var(--on-dark-mute)}
-.nav-links a:not(.btn){padding:8px 11px;border-radius:8px;transition:color 150ms var(--ease)}
-.nav-links a:not(.btn):hover{color:var(--on-dark)}
-.nav-links .btn{margin-left:10px}
-@media (max-width:860px){.nav-links .nl{display:none}}
+/* the app window */
+.stage{position:relative;margin:clamp(48px,7vw,72px) auto 0;max-width:1040px}
+.app{position:relative;background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-lg);overflow:hidden;text-align:left}
+.app-bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.app-bar i{width:11px;height:11px;border-radius:50%;background:#E4DFD4}
+.app-bar .url{margin-left:14px;font:500 12.5px var(--mono);color:var(--mute)}
+.app-body{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{padding:16px 12px;border-right:1px solid var(--line);background:#FBFAF7;display:grid;gap:2px;align-content:start}
+.side .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:4px 8px 14px}
+.side .brand img{width:22px;height:22px;border-radius:6px}
+.side a{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;font-size:13.5px;color:var(--ink-2)}
+.side a svg{width:16px;height:16px;color:var(--mute)}
+.side a.on{background:var(--green-tint);color:var(--green-deep);font-weight:500}
+.side a.on svg{color:var(--green)}
+.side .count{margin-left:auto;font:500 11.5px var(--mono);background:var(--green);color:#fff;border-radius:999px;padding:1px 7px}
+.main{padding:22px 24px 18px;min-width:0}
+.main-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.main-h h3{font:600 18px var(--body);letter-spacing:-.01em}
+.main-h span{font-size:13px;color:var(--mute)}
+.queue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.item{display:grid;gap:8px;align-content:start;padding:14px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(20,28,23,.04)}
+.item.focus{box-shadow:inset 0 0 0 1.5px var(--green),0 10px 24px -16px rgba(61,113,84,.6)}
+.item .who{display:flex;align-items:center;gap:7px;font:500 12px var(--mono);color:var(--mute)}
+.item .who svg{width:14px;height:14px}
+.item b{font-weight:600;font-size:14.5px;line-height:1.35;letter-spacing:-.005em}
+.item p{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.chip{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--body);border-radius:999px;padding:3px 9px}
+.chip.wait{background:var(--amber-tint);color:#8A5A12}
+.chip.ok{background:var(--green-tint);color:var(--green-deep)}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.item .row{display:flex;gap:6px;margin-top:4px}
+.item .row span{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line-2)}
+.item .row span.go{background:var(--green);color:#fff;box-shadow:none}
+.app-foot{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.app-foot svg{width:15px;height:15px;color:var(--green)}
+.note{margin-top:14px;text-align:center;font-size:13px;color:var(--mute)}
+@media (max-width:900px){.app-body{grid-template-columns:1fr}.side{display:none}.queue{grid-template-columns:1fr}.item:nth-child(n+3){display:none}}
 
-/* Hero */
-.hero{padding-block:36px 64px}
-.hero .wrap{display:grid;gap:40px;align-items:center}
-@media (min-width:1080px){.hero{padding-block:44px 80px}.hero .wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px}}
-.hero-copy{display:grid;gap:20px;max-width:600px}
-.for{font-size:15px;color:var(--on-dark-mute)}
-.for b{color:var(--on-dark);font-weight:500}
-.hero h1{font:700 clamp(38px,4.6vw,60px)/1.02 var(--display);letter-spacing:-.035em}
-.lede{font-size:clamp(17px,1.45vw,18.5px);line-height:1.55;color:var(--on-dark-mute);max-width:54ch}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-.works{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line-dark);font-size:14px;color:var(--on-dark-mute)}
-.works ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.works li{color:var(--on-dark);font-weight:500;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-dark)}
+/* Anty, on the window's top edge (on-model: docs/drafts/antlight-characters.md, design A, flat 2D) */
+.anty{position:absolute;right:clamp(18px,7%,76px);top:-76px;width:146px;height:auto;z-index:2;pointer-events:none}
+.anty .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.anty .ant-l{animation:ant 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.anty .ant-r{animation:ant 3.2s ease-in-out .25s infinite;transform-box:fill-box;transform-origin:50% 100%}
+.anty .glow{animation:glow 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.anty .lids{transform-box:fill-box;transform-origin:50% 0;animation:blink 6s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes ant{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@keyframes glow{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(0)}48%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.anty *{animation:none!important}}
+@media (max-width:600px){.anty{width:92px;top:-49px;right:16px}}
 
-/* Demo frame (both demos): pause control top-right */
-.stage{position:relative;background:var(--forest-2);border-radius:24px;padding:20px;display:grid;gap:12px;box-shadow:inset 0 0 0 1px var(--line-dark),0 30px 60px -30px rgba(0,0,0,.55);min-width:0}
-.stage svg.loop{width:100%;height:auto;display:block}
-.stage svg.loop-tall{display:none}
-@media (max-width:600px){.stage{padding:14px;border-radius:20px}.stage svg.loop-wide{display:none}.stage svg.loop-tall{display:block}}
-.pause{position:absolute;top:12px;right:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:0;cursor:pointer;font:500 13px var(--body);
-  background:rgba(28,43,30,.85);color:var(--on-dark);box-shadow:inset 0 0 0 1px var(--line-dark);transition:box-shadow 150ms,scale 150ms var(--ease)}
-.pause:hover{box-shadow:inset 0 0 0 1px rgba(200,217,196,.45)}
-.pause:active{scale:.96}
-.pause svg{width:14px;height:14px}
-.pause .i-play{display:none}.pause[aria-pressed="true"] .i-play{display:block}.pause[aria-pressed="true"] .i-pause{display:none}
-.light .pause{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line-light),0 1px 2px rgba(28,43,30,.08)}
-@media (prefers-reduced-motion:reduce){.pause{display:none}}
-.steps-live{display:flex;justify-content:center;gap:8px;font-size:13.5px;color:var(--on-dark-mute)}
-.step-live{padding:5px 12px;border-radius:999px;transition-property:background-color,color;transition-duration:300ms}
-.step-live.on{background:rgba(200,217,196,.12);color:var(--on-dark)}
+/* sections */
+.band{padding:clamp(80px,10vw,128px) 0 0}
+.kicker{font:500 13px var(--body);letter-spacing:.02em;color:var(--green)}
+.h2{font:650 clamp(30px,4vw,44px)/1.08 var(--body);font-weight:650;letter-spacing:-.035em;margin-top:8px;text-wrap:balance}
+.sub{margin-top:14px;font-size:17px;color:var(--ink-2);max-width:52ch}
+.head{margin-bottom:clamp(32px,4vw,48px)}
+.head.center{text-align:center}.head.center .sub{margin-inline:auto}
 
-/* The Focus mark, inline, so its focus pull can be driven by events (LOGO.md, Motion).
-   Rest = everything soft; .dim = the soft state; removing .dim = the F lights up, frames square off, the picked dot lifts out. */
-.mk{fill:var(--focus)}
-.mk .fr{fill:none;stroke:var(--focus);stroke-width:.32px;transform-box:fill-box;transform-origin:center;transition:rx .5s cubic-bezier(.3,0,.2,1),transform .5s cubic-bezier(.3,0,.2,1)}
-.mk .fd,.mk .pk{transform-box:fill-box;transform-origin:center}
-.mk .fd{transition:transform .5s cubic-bezier(.34,1.45,.64,1),opacity .4s}
-.mk .fd.s1{transition-delay:.12s}.mk .fd.s2{transition-delay:.24s}.mk .fd.s3{transition-delay:.36s}
-.mk .pk{transition:transform .55s cubic-bezier(.34,1.45,.64,1) .55s,opacity .4s .55s}
-.mk.dim .fr{rx:var(--r);transform:scale(1.12)}
-.mk.dim .fd{transform:scale(.6);opacity:.35;transition-duration:.3s;transition-delay:0s}
-.mk.dim .pk{transform:translate(-2.2px,3px) scale(.6);opacity:.3;transition-duration:.3s;transition-delay:0s}
-.light .mk{fill:var(--green-deep)}.light .mk .fr{stroke:var(--green-deep)}
-.logo .wordmark{display:block;color:var(--on-dark)}
-.logo .mk-svg{width:32px;height:32px;display:block;overflow:visible;position:relative;top:1px}
+/* features: 2×2, each with its own small illustration */
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.feats{grid-template-columns:1fr}}
+.feat{display:grid;gap:6px;align-content:start;padding:28px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.feat .kicker{display:flex;align-items:center;gap:8px}
+.feat .kicker svg{width:18px;height:18px}
+.feat h3{font:600 24px/1.2 var(--body);letter-spacing:-.025em}
+.feat p{color:var(--ink-2);font-size:15.5px;max-width:46ch}
+.feat .more{margin-top:6px;font-size:14.5px;font-weight:500;color:var(--green-deep)}
+.feat .more:hover{text-decoration:underline;text-underline-offset:.2em}
+.ill{margin-top:18px;padding:18px;border-radius:var(--r-md);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);min-height:168px;display:grid;align-content:center}
+.mono{font-family:var(--mono)}
 
-/* Hero loop SVG */
-.agent-box{fill:var(--forest);stroke:rgba(200,217,196,.2);stroke-width:1.25}
-.agent-name{fill:var(--on-dark);font:600 17px var(--body)}
-.agent-who{fill:var(--on-dark-mute);font:500 12.5px var(--mono)}
-/* Pips: a skill an agent has. Out of focus = hairline square frame; in focus = solid circle (the mark's own grammar). */
-.pip{fill:transparent;stroke:rgba(200,217,196,.45);stroke-width:1.25;rx:2.5px;transition:rx .45s cubic-bezier(.3,0,.2,1),fill .45s,stroke .45s}
-.pip.on{fill:var(--focus);stroke:var(--focus);rx:50%}
-.wire{fill:none;stroke:rgba(200,217,196,.2);stroke-width:1.5}
-.loop .core,.loop [data-agent]{transition:opacity .5s}
-.loop .hide{opacity:0}
-.loop > g{transition:opacity .6s}
-.loop.fade > g{opacity:0}
-.dot{fill:var(--focus)}
-.dot.share{fill:var(--sage-light)}
-.dot.picked{fill:var(--focus)}
-.skill{opacity:0;transform:translateX(-10px);transition:opacity .45s,transform .45s}
-.skill.on{opacity:1;transform:none}
-.skill-box{fill:var(--forest-3);stroke:rgba(200,217,196,.28);stroke-width:1.25}
-.skill-box.hl{stroke:var(--focus);stroke-width:1.75}
-.skill-dot{fill:var(--focus)}
-.skill-name{fill:var(--on-dark);font:600 14.5px var(--mono)}
-.skill-from{fill:var(--on-dark-mute);font:500 12px var(--body)}
-.core-label{fill:var(--on-dark-mute);font:600 12px var(--body)}
-.got{fill:var(--sage-light);font:600 12px var(--mono);opacity:0;transition:opacity .3s}
-.got.on{opacity:1}
+.ill-auto{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ill-auto .stack{display:grid;gap:6px}
+.ill-auto .pill{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;color:var(--ink-2)}
+.ill-auto .pill svg{width:13px;height:13px;color:var(--green);flex:none}
+.ill-auto .arrow{width:34px;height:2px;background:linear-gradient(90deg,var(--line-2),var(--green));border-radius:2px;position:relative}
+.ill-auto .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--green);border-right:0}
+@media (max-width:560px){.ill-auto{grid-template-columns:1fr;justify-items:stretch}.ill-auto .arrow{justify-self:center;transform:rotate(90deg);margin:6px 0}}
+.ill-auto .you{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--green)}
+.ill-auto .you small{font:500 11px var(--mono);color:var(--mute)}
+.ill-auto .you b{font-size:13px;font-weight:600}
 
+.ill-comms{display:grid;gap:7px}
+.ill-comms .m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px}
+.ill-comms .m svg{width:15px;height:15px;color:var(--mute)}
+.ill-comms .m span{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ill-comms .m em{font-style:normal;font:500 11px var(--mono);color:var(--green-deep);background:var(--green-tint);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.ill-comms .m em.you{background:var(--amber-tint);color:#8A5A12}
 
-/* Scroll story: Outpost → Relay → You → the F. A sticky stage whose picture is scrubbed by scroll position (no scroll-jacking).
-   Phones, reduced motion and no-JS get one still per beat instead. */
-.scrolly{padding-top:96px;border-top:1px solid var(--line-dark)}
-.story-head{display:grid;gap:12px;margin-bottom:24px}
-.story-head h2{font:700 clamp(30px,3.8vw,46px)/1.06 var(--display);letter-spacing:-.03em}
-.story-head p{font-size:18px;color:var(--on-dark-mute)}
-.story-grid{display:grid;gap:32px;align-items:center}
-.story-fig svg{width:100%;height:auto;display:block}
-.beat-k{display:flex;align-items:center;gap:8px;font:600 14px var(--body);color:var(--focus)}
-.beat-k i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.light .beat-k{color:var(--green-deep)}
+.ill-skill{display:grid;gap:8px}
+.ill-skill .card{padding:12px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.ill-skill .card b{font:500 13px var(--mono)}
+.ill-skill .card p{font-size:12.5px;margin-top:4px;color:var(--ink-2)}
+.ill-skill .meta{display:flex;flex-wrap:wrap;gap:6px}
+.ill-skill .meta span{font-size:11.5px;color:var(--mute);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:2px 9px}
+.ill-skill .meta span.ok{color:var(--green-deep);background:var(--green-tint);box-shadow:none}
 
-.beat-k + .trust{margin-top:16px}
-.skip{justify-self:start;font-size:15px}
-.story-head .problem{margin-top:6px}
-.beat-cta{margin-top:20px}
-.field-still .cell{fill:var(--focus);stroke:var(--focus);stroke-width:1.25}
-.field-still .agent-t{fill:var(--on-dark);font:600 12.5px var(--body);text-anchor:middle}
-.still-mark .mk{fill:var(--focus)}
-.beat-txt h3{font:700 clamp(26px,3vw,38px)/1.08 var(--display);letter-spacing:-.025em;margin:10px 0 12px}
-.beat-txt > p:not(.beat-k){font-size:17.5px;color:var(--on-dark-mute);max-width:44ch}
-.rail{display:none}
-/* field */
-.bound{fill:rgba(200,217,196,.03);stroke:var(--focus);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
-.bound-lbl rect{fill:var(--forest)}
-.bound-lbl text{fill:var(--focus);font:600 12px var(--body)}
-.agents-lbl text{fill:var(--on-dark);font:600 12.5px var(--body);text-anchor:middle}
-.relay-dot{fill:var(--sage-light)}
-.you-lbl text{fill:var(--on-dark);font:600 15px var(--display)}
-.you-lbl path{fill:none;stroke:var(--sage-light);stroke-width:1.25}
-.nojs-mark .mk{fill:var(--focus)}
-.js .nojs-mark{display:none}
-/* Stills (default: phones, reduced motion, no JS) */
-.story-track{padding-bottom:72px}
-.story-fig{display:none}
-.beats{display:grid;gap:56px}
-.beat-still{margin:20px 0 0;max-width:520px}
-.beat-still svg{width:100%;height:auto;display:block}
-/* Scrubbed stage (wide screens with motion and JS) */
-@media (min-width:960px) and (prefers-reduced-motion:no-preference){
-  .js .story-track{height:450vh;padding-bottom:0}
-  .js .story-stage{position:sticky;top:0;height:100vh;display:grid;align-items:center}
-  .js .story-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;width:100%}
-  .js .story-fig{display:block}
-  .js .beat-still{display:none}
-  .js .beats{display:grid;gap:0}
-  .js .beat-txt{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .35s cubic-bezier(.2,0,0,1),transform .35s cubic-bezier(.2,0,0,1);pointer-events:none}
-  .js .beat-txt.on{opacity:1;transform:none;pointer-events:auto}
-  .js .story-copy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
-  .js .rail{display:grid;gap:14px;list-style:none;margin:0;padding:0}
-  .js .rail li{width:12px;height:12px;border:1.25px solid var(--focus);border-radius:3px;opacity:.6;transition:border-radius .4s cubic-bezier(.3,0,.2,1),background-color .4s,opacity .4s}
-  .js .rail li.on{border-radius:50%;background:var(--focus);opacity:1}
-}
+.ill-relay{display:grid;gap:7px}
+.ill-relay .b{max-width:82%;padding:9px 11px;border-radius:12px;font-size:12.5px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.ill-relay .b small{display:block;font:500 10.5px var(--mono);color:var(--mute);margin-bottom:2px}
+.ill-relay .b.them{justify-self:end;background:var(--green-tint);box-shadow:none}
+.ill-relay .b.them small{color:var(--green-deep)}
 
+/* the security band */
+.trust{margin-top:clamp(80px,10vw,128px);padding:clamp(56px,7vw,88px) 0;background:var(--green-tint);border-block:1px solid var(--green-tint-2)}
+.trust-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:start}
+@media (max-width:860px){.trust-grid{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:560px){.facts{grid-template-columns:1fr}}
+.fact{display:grid;gap:6px;align-content:start;padding:20px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--green-tint-2)}
+.fact svg{width:22px;height:22px;color:var(--green);margin-bottom:4px}
+.fact b{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.fact p{font-size:14.5px;color:var(--ink-2)}
+.trust .more{display:inline-block;margin-top:18px}
 
-/* Product menu */
-.menu{position:relative}
-.menu-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border:0;border-radius:8px;background:transparent;color:var(--on-dark-mute);font:inherit;cursor:pointer;transition:color 150ms var(--ease)}
-.menu-btn:hover,.menu-btn[aria-expanded="true"]{color:var(--on-dark)}
-.menu-btn svg{width:14px;height:14px;transition:rotate 200ms var(--ease)}
-.menu-btn[aria-expanded="true"] svg{rotate:180deg}
-.menu-pop{position:absolute;top:calc(100% + 8px);left:-8px;z-index:20;width:340px;padding:8px;border-radius:16px;background:var(--forest-2);box-shadow:inset 0 0 0 1px var(--line-dark),0 24px 48px -16px rgba(0,0,0,.6);display:grid;gap:2px}
-.menu-pop a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--on-dark)}
-.menu-pop a:hover,.menu-pop a:focus-visible{background:rgba(200,217,196,.08)}
-.menu-pop b{display:block;font-weight:600;font-size:14.5px}
-.menu-pop small{display:block;font-size:13px;color:var(--on-dark-mute)}
-.mi{width:22px;height:22px;color:var(--focus)}
-.m-only{display:none}
-@media (max-width:860px){
-  .nav{position:relative;z-index:30}
-  .menu{position:static}
-  .menu-pop{position:absolute;top:100%;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;margin-top:-6px}
-  .menu-pop:not([hidden]){display:grid}
-  .m-only{display:grid;grid-column:1/-1;border-top:1px solid var(--line-dark);margin-top:4px;padding-top:4px}
-  .m-only a{grid-template-columns:1fr}
-}
-/* Pro badge */
-.pro{display:inline-flex;align-items:center;font:600 11.5px/1 var(--body);color:var(--forest);background:var(--focus);border-radius:999px;padding:4px 8px;letter-spacing:.01em}
-/* What's in Focus */
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.fcard{display:grid;grid-template-rows:auto auto auto 1fr auto;gap:8px;padding:20px;border-radius:18px;background:var(--forest-2);box-shadow:inset 0 0 0 1px var(--line-dark);transition:box-shadow 150ms var(--ease)}
-.fcard:hover{box-shadow:inset 0 0 0 1px rgba(200,217,196,.4)}
-.fcard:active{scale:.99}
-.fi{width:26px;height:26px;color:var(--focus);margin-bottom:6px}
-.f-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.f-top b{font:600 18px var(--display);letter-spacing:-.01em}
-.f-eye{font-size:13.5px;color:var(--focus);font-weight:500}
-.f-txt{font-size:15px;color:var(--on-dark-mute)}
-.f-more{font-size:14px;font-weight:500;color:var(--sage-light);margin-top:6px}
-.admin-strip{margin-top:14px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:16px 20px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line-dark);transition:box-shadow 150ms var(--ease)}
-.admin-strip:hover{box-shadow:inset 0 0 0 1px rgba(200,217,196,.4)}
-.admin-strip .fi{margin:0}
-.admin-strip b{font-weight:600}
-.a-list{font-size:14px;color:var(--on-dark-mute)}
-@media (max-width:860px){.admin-strip{grid-template-columns:auto minmax(0,1fr)}.admin-strip .a-list,.admin-strip .f-more{grid-column:1/-1}}
-/* Relay proof */
-.relay-wrap{display:grid;gap:32px;align-items:center}
-@media (min-width:980px){.relay-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
-.xchg{display:grid;gap:12px}
-.msgx{border-radius:16px;padding:14px 16px;display:grid;gap:6px;max-width:440px;box-shadow:inset 0 0 0 1px var(--line-dark)}
-.msgx.you{background:var(--forest-2)}
-.msgx.them{background:var(--forest-3);justify-self:end}
-.msgx .who{font:500 12.5px var(--mono);color:var(--on-dark-mute)}
-.msgx p{font-size:15.5px}
-.okchip{justify-self:start;display:inline-flex;gap:6px;align-items:center;font:600 12.5px var(--body);color:var(--forest);background:var(--sage-light);border-radius:999px;padding:4px 10px 4px 8px}
-.okchip svg{width:14px;height:14px}
-.price-line{font-size:15px}
-/* Story field extras */
-.ag-t{fill:var(--on-dark);font:600 12.5px var(--body);text-anchor:middle}
-.ring{fill:none;stroke:var(--focus);stroke-width:1.25;opacity:.6}
-.chip rect{fill:var(--forest-3);stroke:rgba(200,217,196,.3)}
-.chip text{fill:var(--on-dark);font:600 12px var(--mono);text-anchor:middle}
-.chip-ok rect{fill:var(--sage-light);stroke:none}
-.chip-ok text{fill:var(--forest);font:600 12px var(--body)}
-.field .cell,.field-still .cell{fill:var(--focus);stroke:var(--focus)}
-.ant-u{color:var(--focus)}
-.crumb-f{fill:var(--sage-light)}
-.trail{fill:none;stroke:var(--focus);stroke-width:1.5;stroke-dasharray:1.5 6;stroke-linecap:round;opacity:.8}
-.msgx .who{display:inline-flex;align-items:center;gap:6px}
-.antg{width:11px;height:15px;color:var(--focus);flex:none}
-.light .antg{color:var(--green-deep)}
-.wires .tok{color:var(--green-deep)}
-.done .ant-in{width:26px;height:36px;color:var(--focus);grid-row:span 2;animation:ant-in 1.4s cubic-bezier(.2,0,0,1) both}
-@keyframes ant-in{from{transform:translateX(-46px) rotate(90deg);opacity:0}70%{transform:translateX(0) rotate(90deg);opacity:1}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.done .ant-in{animation:none}}
-/* The ant: wanders the empty side margins like a real ant (tripod gait, pauses, sniffing, quick turns), and now and then
-   picks up the dot and drops it somewhere else. Never over content; pointer-events none. Placeholder art from the mark's dots. */
-.ant-lane{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;transition:opacity .4s}
-.ant{position:absolute;left:0;top:0;width:28px;height:40px;will-change:transform}
-.ant svg{width:28px;height:40px;display:block;overflow:visible}
-.ant .body{fill:var(--focus)}
-.ant .leg{stroke:var(--focus);stroke-width:1.6;stroke-linecap:round;fill:none}
-.ant .ante path{stroke:var(--focus);stroke-width:1.2;stroke-linecap:round;fill:none}
-.ant .tip{fill:var(--focus)}
-.ant .eye{fill:var(--forest)}
-.ant .ante{transform-box:view-box}
-.ant .ante-l{transform-origin:12.6px 6.6px}.ant .ante-r{transform-origin:15.4px 6.6px}
-.ant .crumb{fill:var(--sage-light);transition:opacity .2s}
-.ant:not(.carry) .crumb{opacity:0}
-.ant .lg{transform-box:view-box;transform-origin:14px 17.8px}
-.ant-dot{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--sage-light);opacity:.85;transition:opacity .2s}
-@media (min-width:1300px) and (prefers-reduced-motion:no-preference){.js .ant-lane{display:block}}
+/* FAQ */
+.faq{max-width:760px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 2px;font:500 17px var(--body);letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:18px;height:18px;color:var(--mute);flex:none;transition:transform .2s var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq .a{padding:0 2px 20px;color:var(--ink-2);max-width:62ch}
 
-/* Sections */
-section{scroll-margin-top:8px}
-.band{padding-block:96px}
-.band.tight{padding-top:24px}
-.light{background:var(--mist);color:var(--ink)}
-.section-head{display:grid;gap:14px;max-width:720px;margin-bottom:44px}
-.section-head h2{font:700 clamp(30px,3.8vw,46px)/1.06 var(--display);letter-spacing:-.03em}
-.section-head p{font-size:18px;max-width:58ch;color:var(--on-dark-mute)}
-.light .section-head p{color:var(--ink-mid)}
-.problem{font:600 clamp(20px,2.2vw,26px)/1.35 var(--display);letter-spacing:-.015em;color:var(--on-dark-mute);max-width:34ch}
-.problem b{color:var(--on-dark);font-weight:600}
-
-/* How it learns: one real skill, start to finish */
-.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.beat{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-width:0}
-.beat-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.beat-head b{font:600 18px var(--display);letter-spacing:-.01em}
-.beat-head span{font-size:14px;color:var(--on-dark-mute)}
-.pane{background:var(--forest-2);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line-dark);padding:16px;display:grid;gap:10px;align-content:start;min-width:0;font-size:14.5px}
-.pane .meta{font:500 12.5px var(--mono);color:var(--on-dark-mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.say{display:grid;gap:2px}
-.say small{font-size:12.5px;color:var(--on-dark-mute)}
-.say p{line-height:1.45}
-.say.agent p{color:var(--on-dark-mute)}
-.say code{font-size:13px;background:rgba(200,217,196,.1);color:var(--sage-light);padding:1px 5px;border-radius:5px}
-.skillcard{background:var(--forest-3);border-radius:12px;padding:14px;display:grid;gap:8px;box-shadow:inset 0 0 0 1px rgba(200,217,196,.32)}
-.skillcard h4{margin:0;font:600 15px var(--mono);color:var(--on-dark)}
-.skillcard p{font-size:14px;line-height:1.5;color:var(--on-dark)}
-.skillcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:12.5px}
-.skillcard dt{color:var(--on-dark-mute)}.skillcard dd{margin:0;color:var(--on-dark)}
-.diff{margin:0;font:13px/1.65 var(--mono);background:var(--deep);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre}
-.diff .del{color:var(--bad)}.diff .add{color:var(--sage-light)}.diff .ctx{color:var(--on-dark-mute)}
-.beat-foot{font-size:14px;color:var(--on-dark-mute)}
-.beat-foot b{color:var(--on-dark);font-weight:500}
-.also{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--on-dark-mute)}
-
-.arrow{display:none}
-@media (min-width:981px){.beat{position:relative}.beat + .beat::before{content:"";position:absolute;left:-13px;top:52px;width:10px;height:10px;border-top:1.5px solid var(--focus);border-right:1.5px solid var(--focus);transform:rotate(45deg)}}
-@media (max-width:980px){.story{grid-template-columns:1fr}}
-
-/* Handles the overhead: routing demo (light band) */
-.flow-frame{position:relative;padding-top:8px}
-.flow-frame .pause{top:-52px;right:0}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);position:relative}
-.flow-col{display:grid;gap:12px;grid-template-rows:auto repeat(4,1fr);min-width:0}
-.col-title{font:600 14px var(--body);color:var(--ink-mid);margin-bottom:2px}
-.flow-hub{display:grid;place-items:center;position:relative;z-index:3}
-.hub{width:84px;height:84px;display:grid;place-items:center;border-radius:50%;background:var(--mist)}
-.hub svg{width:72px;height:72px;overflow:visible}
-.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
-.wires path{fill:none;stroke-linecap:round}
-.wires .spoke{stroke:rgba(28,43,30,.14);stroke-width:1.25}
-.wires .lit{stroke:var(--green-deep);stroke-width:2.5;transition:opacity .6s}
-.wires.fade .lit{opacity:0}
-.wires circle{fill:var(--green-deep)}
-.wires circle.picked{fill:var(--green-deep)}
-.card{position:relative;z-index:2;min-height:74px;border-radius:14px;background:#fff;padding:12px 16px;
-  box-shadow:0 0 0 1px rgba(28,43,30,.07),0 1px 2px -1px rgba(28,43,30,.08),0 2px 4px rgba(28,43,30,.04);transition:box-shadow .3s}
-.card.on{box-shadow:0 0 0 2px var(--green-deep),0 6px 16px -6px rgba(28,43,30,.2)}
-.msg{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
-.msg .src{display:flex;grid-row:span 2}.msg .src svg{width:20px;height:20px}
-.msg .where{font:500 12.5px var(--body);color:var(--ink-mid)}
-.msg .txt{font-size:14.5px;line-height:1.4;color:var(--ink)}
-.dest{display:grid;align-content:center;gap:2px}
-.dest-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.dest-name{font-weight:600;font-size:15px;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
-.you-dot{width:12px;height:12px;border-radius:50%;background:var(--green-deep);display:inline-block;transform:scale(.5);opacity:.35;transition:transform .5s cubic-bezier(.34,1.45,.64,1),opacity .3s}
-.dest-you.filled .you-dot{transform:none;opacity:1}
-.dest-power{font:500 12.5px var(--mono);color:var(--ink-mid)}
-.badge{font:600 12px/1 var(--body);color:var(--green-deep);background:rgba(90,138,94,.13);border-radius:999px;padding:5px 9px;white-space:nowrap;opacity:0;transform:translateY(3px);transition:opacity .35s,transform .35s}
-.dest.filled .badge{opacity:1;transform:none}
-.dest-you{background:#F7FAF6}
-.dest-you .badge{background:var(--forest);color:var(--mist)}
-.triage-foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--ink-mid);font-size:14px}
-.triage-foot b{color:var(--ink);font-weight:600}
-@media (max-width:760px){.flow-frame{padding-top:0}.flow-frame .pause{position:static;justify-self:start;margin-bottom:14px}.flow-frame{display:grid}.flow{grid-template-columns:1fr;grid-template-rows:auto 108px auto}.flow-col{grid-template-rows:none;gap:10px}.flow-in{padding-left:26px}.flow-out{padding-right:26px}.card{min-height:0;padding:12px 14px}.dest-top{flex-wrap:wrap;gap:6px}.badge{white-space:normal}.hub{width:64px;height:64px}.hub svg{width:56px;height:56px}}
-
-/* How it works: a real sequence on one track, plus the real terminal lines */
-
-/* Trust */
-.trust{margin-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line-dark);padding-top:40px}
-.trust div{display:grid;gap:6px;align-content:start}
-.trust h3{font:600 17px var(--body)}
-.trust p{font-size:15px;color:var(--on-dark-mute)}
-.trust-foot{margin-top:28px;font-size:15px;color:var(--on-dark-mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-@media (max-width:820px){.trust{grid-template-columns:1fr;gap:24px}}
-
-/* Proof + FAQ (light band) */
-.status-1{grid-template-columns:minmax(0,1fr)!important;max-width:720px}
-.status{display:grid;gap:24px;margin-bottom:80px}
-@media (min-width:900px){.status{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}}
-.status h2{font:700 clamp(28px,3.2vw,40px)/1.08 var(--display);letter-spacing:-.03em}
-.status-lead{display:grid;gap:14px}
-.status-lead p{font-size:18px;color:var(--ink-mid)}
-.live-dot{display:inline-flex;gap:8px;align-items:center;font:500 14px var(--body);color:var(--green-deep)}
-.live-dot i{width:8px;height:8px;border-radius:50%;background:var(--green-deep)}
-.ph{border:1.5px dashed rgba(122,90,18,.45);border-radius:14px;padding:16px;display:grid;gap:8px;background:#FFFBEF}
-.ph p{color:var(--ink-mid);font-size:15px}
-.ph blockquote{margin:0;font:600 19px/1.4 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.ph cite{font-style:normal;font-size:14px;color:var(--ink-mid)}
-.perks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.perks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px}
-.perks svg{width:18px;height:18px;color:var(--green-deep);margin-top:3px}
-.faq h2{font:700 clamp(28px,3.2vw,40px)/1.08 var(--display);letter-spacing:-.03em;margin-bottom:24px}
-.faq-list{display:grid;border-top:1px solid var(--line-light)}
-details{border-bottom:1px solid var(--line-light)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;font:600 17px var(--body);border-radius:6px}
-summary::-webkit-details-marker{display:none}
-summary svg{width:18px;height:18px;flex:none;color:var(--ink-mid);transition:rotate 200ms var(--ease)}
-details[open] summary svg{rotate:45deg}
-details .a{padding:0 4px 20px;max-width:68ch;color:var(--ink-mid);font-size:16px;display:grid;gap:10px;justify-items:start}
-
-/* CTA */
-.cta{background:var(--deep);padding-block:96px;border-top:1px solid var(--line-dark)}
-.cta .wrap{display:grid;gap:40px}
-@media (min-width:980px){.cta .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:64px}}
-.cta h2{font:700 clamp(30px,4vw,48px)/1.06 var(--display);letter-spacing:-.03em;max-width:16ch}
-.cta-lead{display:grid;gap:16px}
-.cta-lead p{font-size:18px;color:var(--on-dark-mute);max-width:46ch}
-.signup{background:var(--forest);border-radius:20px;padding:24px;box-shadow:inset 0 0 0 1px var(--line-dark);display:grid;gap:16px;min-width:0}
-.form{display:grid;gap:12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
-.field{flex:1 1 240px;display:grid;gap:6px;min-width:0}
-.field label,.q legend{font:500 14px var(--body);color:var(--on-dark)}
-.input{width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid #5A6E5C;background:var(--deep);color:var(--on-dark);font:16px var(--body);transition:border-color 150ms}
-.input::placeholder{color:#8FA08E}
-.input:focus-visible{outline:2px solid var(--sage-light);outline-offset:2px;border-color:var(--sage-light)}
-.input[aria-invalid="true"]{border-color:var(--bad)}
-.row .btn{margin-top:26px}
-.pull{display:inline-flex;gap:3px;align-items:center;margin-left:2px}
-.pull i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35;transform:scale(.6);animation:pull 1.2s cubic-bezier(.3,0,.2,1) infinite}
-.pull i:nth-child(2){animation-delay:.12s}.pull i:nth-child(3){animation-delay:.24s}
-@keyframes pull{30%,55%{opacity:1;transform:scale(1)}}
-.done{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
-
-.err{font-size:14px;color:var(--bad);display:flex;gap:6px;align-items:center}
-.hint{font-size:14px;color:var(--on-dark-mute)}
-.done{display:grid;gap:6px;padding:14px 16px;border-radius:14px;background:rgba(200,217,196,.1);box-shadow:inset 0 0 0 1px rgba(200,217,196,.35)}
-.done b{font:600 17px var(--display)}
-.done p{font-size:15px;color:var(--on-dark-mute)}
-.done:focus{outline:none}.done:focus-visible{outline:2px solid var(--sage-light);outline-offset:3px}
-.step2{display:grid;gap:16px;border-top:1px solid var(--line-dark);padding-top:16px}
-.step2 h3{font:600 16px var(--body)}
-.q{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--on-dark);box-shadow:inset 0 0 0 1px rgba(200,217,196,.3);transition:background-color 150ms,box-shadow 150ms}
-.chip input:checked + span{background:var(--sage-light);color:var(--forest);box-shadow:none}
-.chip input:focus-visible + span{outline:2px solid var(--sage-light);outline-offset:2px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-footer{background:var(--deep);padding-block:28px;color:var(--on-dark-mute);font-size:14px;border-top:1px solid var(--line-dark)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
-footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-footer nav a:hover{color:var(--on-dark)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* Hero story: the approved cinematic (withfocus-cinematic v6). Only the picked dot leaves the header lockup. */
-/* the site's top */
-#cxLogo{display:block;height:30px;width:auto}
-/* the soft 3D app icon sits over the flat mark; the flat mark stays in place (invisible) because the story measures its dot.
-   While the ant has the dot out, a little green "hole" covers the icon's own top-right dot. */
-#logo{position:relative}
-#cxLogo>g>g{opacity:0}
-#cxLogo{overflow:visible;margin-right:6px}#cxLogo>g>path{translate:4.8px 0}   /* wordmark: same 9px gap after the icon as on the other pages */
-#logo .mk-img{position:absolute;left:0;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:7px;pointer-events:none}
-#logo .mk-hole{position:absolute;left:19.3px;top:calc(50% - 11.2px);width:6.6px;height:6.6px;border-radius:50%;background:#40765A;box-shadow:0 0 1.5px 1px #40765A;opacity:0;transition:opacity .28s ease-out;pointer-events:none}
-#cxLogo.dot-away~.mk-hole{opacity:1}
-.cx-hero{min-height:calc(100vh - 74px);display:grid;align-content:center;padding-block:40px 120px}
-.cx-hero .cx-k{margin-bottom:14px}
-@media (min-width:900px){.cx-hero>*{margin-left:96px}}   /* the ant's lane runs down the left, under the logo */
-.cx-hero h1{font:700 clamp(40px,6vw,76px)/1.0 var(--display);letter-spacing:-.04em;max-width:14ch}
-.cx-hero p{font-size:19px;color:var(--on-dark-mute);max-width:52ch;margin-top:18px}
-.cx-hint{margin-top:30px;font-size:13.5px;color:var(--on-dark-mute);display:flex;gap:8px;align-items:center}
-.cx-hint i{width:1px;height:28px;background:linear-gradient(var(--focus),transparent)}
-
-/* the flat ant rides above the page until the field takes it */
-#cx-ant2d{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5;display:block;opacity:0;transition:opacity .18s}
-
-/* the story: sticky stage scrubbed by scroll */
-.cx-proto{position:relative;--per:70vh;height:calc(var(--per) * 6.5 + 100vh)}
-.cx-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--forest)}
-#cx-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cx-cap{position:absolute;left:0;right:0;bottom:max(40px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px;pointer-events:none;padding-inline:16px;text-align:center}
-.cx-cap .cx-line{font:700 clamp(22px,3vw,34px)/1.15 var(--display);letter-spacing:-.02em;max-width:22ch;opacity:0;translate:0 6px;transition:opacity .4s,translate .4s}
-.cx-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--focus);color:#152017;font:600 16px var(--body);opacity:0;translate:0 6px;transition:opacity .4s .08s,translate .4s .08s}
-.cx-cap.on .cx-line{opacity:1;translate:0 0}.cx-cap.end .cx-cta{opacity:1;translate:0 0}
-/* header: the mark's F becomes the ant. While it's out working, the F circles and the lifted dot leave hairline ghosts; they re-form at the hand-off. The word never changes. */
-#cxLogo .fc,#cxLogo #logoDot{stroke-opacity:0;transition:fill-opacity .28s ease-out,stroke-opacity .28s ease-out,transform .28s ease-out;transform-box:fill-box;transform-origin:center}
-#cxLogo .fc,#cxLogo #logoDot{stroke:#6FA585}   /* ghosts in the mark's own green: the same mark, out working */
-#cxLogo.f-away .fc{fill-opacity:0;stroke-opacity:.45}
-#cxLogo.dot-away #logoDot{fill-opacity:0;stroke-opacity:.55}
-@keyframes dotSettle{from{transform:scale(.92)}to{transform:scale(1)}}
-#cxLogo.dot-settle #logoDot{animation:dotSettle .28s ease-out}   /* the settle belongs only to the refill */
-.cx-still{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* stills only when the viewer asked for reduced motion (or there's no JS / WebGL); a note offers to play it anyway */
-.cx-stills .cx-proto{height:auto}.cx-stills .cx-stage{position:relative;height:auto;aspect-ratio:16/10}.cx-stills #cx-gl,.cx-stills #cx-ant2d{display:none}.cx-stills .cx-still{display:block}.cx-stills .cx-cap .cx-line,.cx-stills .cx-cta{opacity:1;translate:none}.cx-stills .cx-cap{pointer-events:auto}
-.cx-motion-note{display:none;margin:0 auto 14px;max-width:1160px;padding:0 16px;font-size:14px;color:var(--on-dark-mute)}
-.cx-stills.cx-rm .cx-motion-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.cx-motion-note button{font:600 14px var(--body);color:#152017;background:var(--focus);border:0;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
-
-.cx-cap.end .cx-cta{pointer-events:auto;text-decoration:none}
-.cx-works{margin-top:14px;font-size:14.5px;color:var(--on-dark-mute)}
-.cx-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.cx-ask{margin-top:10px;font-size:15px;color:var(--on-dark-mute);max-width:46ch}
-
-/* ── section rhythm (UI designer): every block is its own band, no two neighbours share a ground,
-      one vertical rhythm, and every block ends with a closing line. ── */
-.band{padding-block:clamp(80px,9vw,120px)}
-.band.tight{padding-top:clamp(80px,9vw,120px)}                 /* retired: blocks never butt together */
-.band.raised{background:var(--forest-2);box-shadow:inset 0 1px 0 var(--line-dark),inset 0 -1px 0 var(--line-dark)}
-.section-head{margin-bottom:clamp(36px,4.2vw,56px)}
-.section-head .beat-k{margin-bottom:2px}
-.block-end{margin-top:clamp(32px,4vw,48px);padding-top:18px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:15px}
-.light .block-end{border-top-color:var(--line-light)}
-.trust-foot.block-end{color:var(--on-dark-mute)}
-#outpost .trust{margin-top:0}
-/* ── early-access CTA (UI designer). Left: the offer. Right: one raised card that holds every state of the ask. ── */
-.dp .cta-lead{gap:14px;align-content:start}
-.dp .cta-lead .beat-k{margin-bottom:2px}
-.dp-perks{margin-top:10px;gap:12px}
-.dp-perks li{font-size:16px;color:var(--on-dark)}
-.dp-perks svg{color:var(--focus)}
-.dp-card{background:var(--forest-2);border-radius:20px;padding:clamp(20px,2.4vw,28px);box-shadow:inset 0 0 0 1px var(--line-dark),0 24px 48px -28px rgba(0,0,0,.55);display:grid;gap:16px;align-content:start}
-.dp-card .hint{color:var(--on-dark-mute)}
-.dp-two{display:grid;gap:12px}
-@media (min-width:560px){.dp-two{grid-template-columns:1fr 1fr}}
-.dp-alt{font-size:14.5px;color:var(--on-dark-mute);padding-top:14px;border-top:1px solid var(--line-dark)}
-.anchor-alias{position:relative;top:-80px;display:block;height:0}
-/* sign-up and queue (access.js): one card, one view at a time */
+/* get started */
+.cta{margin:clamp(80px,10vw,128px) auto 0}
+.cta-box{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,5vw,56px);border-radius:28px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-lg);overflow:hidden}
+@media (max-width:860px){.cta-box{grid-template-columns:1fr}}
+.cta-box .h2{margin-top:6px}
+.perks{list-style:none;display:grid;gap:10px;margin-top:20px}
+.perks li{display:flex;gap:10px;align-items:center;font-size:15.5px;color:var(--ink-2)}
+.perks svg{width:18px;height:18px;color:var(--green);flex:none}
+.signup{display:grid;gap:14px;padding:22px;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.field{display:grid;gap:6px;flex:1;min-width:0}
+.field label{font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.input{width:100%;min-height:46px;padding:0 14px;border-radius:11px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2);font:400 16px var(--body);color:var(--ink)}
+.input::placeholder{color:#9AA39C}
+.input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--green),0 0 0 4px rgba(61,113,84,.12)}
+.input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px var(--bad)}
+.form{display:grid;gap:10px}
+.form .row{display:flex;gap:10px;align-items:flex-end}
+.form .row .btn{min-height:46px}
+@media (max-width:460px){.form .row{flex-direction:column;align-items:stretch}}
+.hint{font-size:13.5px;color:var(--mute)}
+.err{font-size:13.5px;color:var(--bad)}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
-.su-step{display:grid;gap:8px;padding:4px 2px}.su-step b{font:600 20px var(--display);letter-spacing:-.01em}.su-step p{color:var(--on-dark-mute);font-size:15.5px}.su-step div{margin-top:8px}
-.su-step:focus{outline:none}
-.su-in b{font-size:19px}
-.su-links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14.5px;color:var(--on-dark-mute)}
+.su-step{display:grid;gap:6px}
+.su-step b{font:600 19px var(--body);letter-spacing:-.015em}
+.su-step p{color:var(--ink-2);font-size:15px}
+.su-step div{margin-top:8px}
+.su-step:focus,.done:focus{outline:none}
+.done{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center;padding:16px;border-radius:14px;background:var(--green-tint);box-shadow:inset 0 0 0 1px var(--green-tint-2)}
+.done svg{grid-row:span 2;width:40px;height:auto}
+.done b{font:600 18px var(--body);letter-spacing:-.015em}
+.done p{font-size:14.5px;color:var(--ink-2)}
+.su-links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
 .su-btnlink{background:none;border:0;padding:0;font:inherit;cursor:pointer}
-.nav-links button.nl{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
-/* nav: one verb everywhere; the short label only where the bar is tight */
-.lbl-short{display:none}
-@media (max-width:420px){.lbl-long{display:none}.lbl-short{display:inline}}
+.alt{font-size:14px;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
+.pull{display:inline-flex;gap:3px;margin-left:4px}.pull i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:pull 1s infinite}.pull i:nth-child(2){animation-delay:.15s}.pull i:nth-child(3){animation-delay:.3s}
+@keyframes pull{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* footer */
+footer{margin-top:clamp(64px,8vw,96px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+footer .f-l{display:flex;align-items:center;gap:10px}
+footer .f-l img{width:22px;height:22px;border-radius:6px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer nav a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
-<script src="/diwali.js"></script>
-
-<!-- Icons. The Focus mark itself is inlined from focus-brand geometry so its focus pull can be driven. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="ant-s" viewBox="-2 -2 32 44"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12.6 16.7 l-5.6 -3.4"/><path d="M12.6 17.6 l-6.4 0.4"/><path d="M12.6 18.5 l-5.6 3.8"/><path d="M15.4 16.7 l5.6 -3.4"/><path d="M15.4 17.6 l6.4 0.4"/><path d="M15.4 18.5 l5.6 3.8"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><g ><path d="M12.6 6.6 Q11.2 3.4 9.2 2.6"/><circle cx="9.2" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g><g ><path d="M15.4 6.6 Q16.8 3.4 18.8 2.6"/><circle cx="18.8" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g></g><g fill="currentColor"><circle cx="14" cy="26.4" r="5.4"/><circle cx="14" cy="17.8" r="2.3"/><circle cx="14" cy="10.6" r="4.7"/></g><circle cx="12.2" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/><circle cx="15.8" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/></symbol><symbol id="ant-c" viewBox="-2 -2 32 44"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12.6 16.7 l-5.6 -3.4"/><path d="M12.6 17.6 l-6.4 0.4"/><path d="M12.6 18.5 l-5.6 3.8"/><path d="M15.4 16.7 l5.6 -3.4"/><path d="M15.4 17.6 l6.4 0.4"/><path d="M15.4 18.5 l5.6 3.8"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><g ><path d="M12.6 6.6 Q11.2 3.4 9.2 2.6"/><circle cx="9.2" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g><g ><path d="M15.4 6.6 Q16.8 3.4 18.8 2.6"/><circle cx="18.8" cy="2.6" r="1.05" fill="currentColor" stroke="none"/></g></g><g fill="currentColor"><circle cx="14" cy="26.4" r="5.4"/><circle cx="14" cy="17.8" r="2.3"/><circle cx="14" cy="10.6" r="4.7"/></g><circle cx="12.2" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/><circle cx="15.8" cy="9.4" r=".95" fill="var(--forest,#1C2B1E)"/><circle cx="14" cy="1.4" r="2.3" class="crumb-f"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="10" rx="1" fill="currentColor"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.5l-4.5 3.5v-3.5h-2a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/></g></symbol>
-  <symbol id="i-gmail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7l7.5 6 7.5-6"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.5l-4.5 3.5v-3.5h-2a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7l7.5 6 7.5-6"/></g></symbol>
+  <symbol id="i-pr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/><path d="M6.5 7.5v9M17.5 16.5V10a3 3 0 0 0-3-3h-2.5m1.6-1.8L11.8 7l1.8 1.8"/></g></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7.5" width="15" height="11" rx="3.5"/><path d="M12 7.5V4.5"/><circle cx="12" cy="3.8" r=".9" fill="currentColor"/><circle cx="9.3" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/></g></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 7.5a6.4 6.4 0 0 1 0 9M15.6 4.6a10.6 10.6 0 0 1 0 14.8"/></g></symbol>
+  <symbol id="i-relay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="2.6"/><circle cx="18.5" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M9 10.2h6m-1.6-1.6 1.6 1.6-1.6 1.6M15 13.8H9m1.6-1.6L9 13.8l1.6 1.6"/></g></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5l2.2-7.2A2 2 0 0 1 8.1 5h7.8a2 2 0 0 1 1.9 1.3L20 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 13.5h4.5l1.2 2h4.6l1.2-2H20"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5a7 7 0 0 1 14 0"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></symbol>
+  <symbol id="i-outpost" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="6" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M14 3.5v4h4M9 12.5h6M9 15.5h6"/></g></symbol>
 </svg>
 
-<canvas id="cx-ant2d" aria-hidden="true"></canvas>
-<header class="nav">
+<header class="nav" id="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Focus home" id="logo"><svg id="cxLogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70.25 24" focusable="false"><g fill="#F0F4EF"><g transform="translate(-1.63)"><path fill-rule="evenodd" d="M2.65 6.2H4.28A0.82 0.82 0 0 1 5.1 7.02V8.65A0.82 0.82 0 0 1 4.28 9.47H2.65A0.82 0.82 0 0 1 1.83 8.65V7.02A0.82 0.82 0 0 1 2.65 6.2ZM2.65 6.52H4.28A0.5 0.5 0 0 1 4.78 7.02V8.65A0.5 0.5 0 0 1 4.28 9.15H2.65A0.5 0.5 0 0 1 2.15 8.65V7.02A0.5 0.5 0 0 1 2.65 6.52Z"/><path class="fc" stroke-width="1" vector-effect="non-scaling-stroke" d="M7.52 7.83a2.55 2.55 0 1 0 5.1 0a2.55 2.55 0 1 0 -5.1 0Z"/><path fill-rule="evenodd" d="M2.92 13.33H4.02A0.55 0.55 0 0 1 4.57 13.88V14.98A0.55 0.55 0 0 1 4.02 15.53H2.92A0.55 0.55 0 0 1 2.37 14.98V13.88A0.55 0.55 0 0 1 2.92 13.33ZM2.92 13.65H4.02A0.23 0.23 0 0 1 4.25 13.88V14.98A0.23 0.23 0 0 1 4.02 15.21H2.92A0.23 0.23 0 0 1 2.69 14.98V13.88A0.23 0.23 0 0 1 2.92 13.65Z"/><path class="fc" stroke-width="1" vector-effect="non-scaling-stroke" d="M8.23 14.43a1.83 1.83 0 1 0 3.67 0a1.83 1.83 0 1 0 -3.67 0Z"/><path class="fc" stroke-width="1" vector-effect="non-scaling-stroke" d="M14.12 14.43a2.55 2.55 0 1 0 5.1 0a2.55 2.55 0 1 0 -5.1 0Z"/><path fill-rule="evenodd" d="M3.09 20.28H3.84A0.38 0.38 0 0 1 4.22 20.66V21.41A0.38 0.38 0 0 1 3.84 21.79H3.09A0.38 0.38 0 0 1 2.71 21.41V20.66A0.38 0.38 0 0 1 3.09 20.28ZM3.09 20.6H3.84A0.06 0.06 0 0 1 3.9 20.66V21.41A0.06 0.06 0 0 1 3.84 21.47H3.09A0.06 0.06 0 0 1 3.03 21.41V20.66A0.06 0.06 0 0 1 3.09 20.6Z"/><path class="fc" stroke-width="1" vector-effect="non-scaling-stroke" d="M8.83 21.03a1.24 1.24 0 1 0 2.47 0a1.24 1.24 0 1 0 -2.47 0Z"/><path fill-rule="evenodd" d="M15.85 19.4H17.48A0.82 0.82 0 0 1 18.3 20.22V21.85A0.82 0.82 0 0 1 17.48 22.67H15.85A0.82 0.82 0 0 1 15.03 21.85V20.22A0.82 0.82 0 0 1 15.85 19.4ZM15.85 19.72H17.48A0.5 0.5 0 0 1 17.98 20.22V21.85A0.5 0.5 0 0 1 17.48 22.35H15.85A0.5 0.5 0 0 1 15.35 21.85V20.22A0.5 0.5 0 0 1 15.85 19.72Z"/><path id="logoDot" stroke-width="1" vector-effect="non-scaling-stroke" d="M16.37 4.13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"/></g><path transform="translate(26.33 17.6)" d="M1.1 0V-11.2H8.28V-9.5H3.13V-6.46H7.79V-4.76H3.13V0Z"/><path transform="translate(26.33 17.6)" d="M12.8 0.16Q11.57 0.16 10.67 -0.38Q9.77 -0.92 9.27 -1.89Q8.78 -2.87 8.78 -4.17Q8.78 -5.47 9.27 -6.45Q9.77 -7.43 10.67 -7.97Q11.57 -8.51 12.8 -8.51Q14.03 -8.51 14.94 -7.97Q15.84 -7.43 16.33 -6.45Q16.83 -5.47 16.83 -4.17Q16.83 -2.87 16.33 -1.89Q15.84 -0.92 14.94 -0.38Q14.03 0.16 12.8 0.16ZM12.81 -1.42Q13.48 -1.42 13.93 -1.79Q14.38 -2.16 14.6 -2.78Q14.82 -3.41 14.82 -4.17Q14.82 -4.94 14.6 -5.57Q14.38 -6.2 13.93 -6.57Q13.48 -6.94 12.81 -6.94Q12.13 -6.94 11.68 -6.57Q11.23 -6.2 11.01 -5.57Q10.79 -4.94 10.79 -4.17Q10.79 -3.41 11.01 -2.78Q11.23 -2.16 11.68 -1.79Q12.13 -1.42 12.81 -1.42ZM21.83 0.16Q20.57 0.16 19.67 -0.39Q18.77 -0.94 18.29 -1.92Q17.8 -2.89 17.8 -4.17Q17.8 -5.45 18.3 -6.43Q18.79 -7.41 19.69 -7.96Q20.59 -8.51 21.82 -8.51Q22.84 -8.51 23.63 -8.13Q24.42 -7.76 24.89 -7.08Q25.36 -6.4 25.43 -5.49H23.54Q23.42 -6.1 22.99 -6.51Q22.56 -6.91 21.85 -6.91Q21.24 -6.91 20.78 -6.59Q20.32 -6.26 20.07 -5.65Q19.81 -5.05 19.81 -4.2Q19.81 -3.34 20.06 -2.73Q20.31 -2.11 20.77 -1.78Q21.23 -1.45 21.85 -1.45Q22.28 -1.45 22.63 -1.62Q22.98 -1.78 23.21 -2.1Q23.45 -2.42 23.54 -2.87H25.43Q25.36 -1.98 24.9 -1.29Q24.45 -0.61 23.67 -0.22Q22.89 0.16 21.83 0.16ZM32.19 -3.53V-8.4H34.17V0H32.25V-1.49H32.16Q31.88 -0.79 31.23 -0.34Q30.58 0.11 29.63 0.11Q28.81 0.11 28.18 -0.26Q27.54 -0.63 27.19 -1.34Q26.83 -2.05 26.83 -3.05V-8.4H28.81V-3.36Q28.81 -2.56 29.25 -2.09Q29.69 -1.62 30.4 -1.62Q30.84 -1.62 31.25 -1.83Q31.66 -2.05 31.92 -2.47Q32.19 -2.89 32.19 -3.53ZM42.62 -6.18 40.81 -5.98Q40.74 -6.26 40.55 -6.5Q40.36 -6.74 40.04 -6.89Q39.72 -7.03 39.26 -7.03Q38.65 -7.03 38.23 -6.76Q37.81 -6.5 37.82 -6.07Q37.81 -5.7 38.09 -5.47Q38.36 -5.24 39 -5.1L40.43 -4.79Q41.63 -4.53 42.21 -3.98Q42.79 -3.42 42.8 -2.52Q42.79 -1.72 42.34 -1.12Q41.88 -0.51 41.07 -0.17Q40.26 0.16 39.21 0.16Q37.67 0.16 36.73 -0.48Q35.79 -1.13 35.61 -2.29L37.54 -2.48Q37.67 -1.91 38.09 -1.62Q38.52 -1.33 39.2 -1.33Q39.91 -1.33 40.34 -1.62Q40.77 -1.91 40.77 -2.34Q40.77 -2.7 40.49 -2.93Q40.22 -3.17 39.64 -3.29L38.2 -3.59Q36.99 -3.84 36.42 -4.44Q35.84 -5.04 35.84 -5.96Q35.84 -6.74 36.26 -7.31Q36.69 -7.88 37.46 -8.19Q38.23 -8.51 39.24 -8.51Q40.71 -8.51 41.56 -7.88Q42.41 -7.25 42.62 -6.18Z"/></g></svg><img class="mk-img" src="/assets/focus-app-icon-128.png" width="30" height="30" alt="" aria-hidden="true" decoding="async"><span class="mk-hole" aria-hidden="true"></span></a>
+    <a class="logo" href="/" aria-label="Focus home"><img src="/assets/focus-app-icon-128.png" width="30" height="30" alt="" decoding="async">Focus</a>
     <nav class="nav-links" aria-label="Main">
-      <div class="menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-prod" id="m-btn">Product<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="menu-pop" id="m-prod" role="menu" hidden><a href="/product.html#discover" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 7.5a6.4 6.4 0 0 1 0 9M15.6 4.6a10.6 10.6 0 0 1 0 14.8"/></svg><span><b>Discover</b><small>learns what your best one knows</small></span></a><a href="/product.html#relay" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.6"/><circle cx="18.5" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M9 10.2h6m-1.6-1.6 1.6 1.6-1.6 1.6M15 13.8H9m1.6-1.6L9 13.8l1.6 1.6"/></svg><span><b>Relay</b><small>knows who knows</small></span></a><a href="/product.html#autopilot" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/></svg><span><b>Autopilot</b><small>only what needs you</small></span></a><a href="/product.html#communications" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.5l-4.5 3.5v-3.5h-2a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Communications</b><small>nothing slips</small></span></a><a href="/product.html#outpost" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="6" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span><b>Outpost</b><small>and your data stays yours</small></span></a><a href="/product.html#admins" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6a3 3 0 0 1 0 5.4M17.5 19a5.5 5.5 0 0 0-2.4-4.5"/></svg><span><b>For admins</b><small>rolls out to the whole team</small></span></a><span class="m-only"><a href="#faq" role="menuitem">FAQ</a></span></div></div>
-      <a href="#faq" class="nl">FAQ</a>
-      <a href="https://api.withfocus.io/" class="nl" data-open-focus data-access-quiet>Sign in</a>
-      <a href="#get-started" class="btn btn-primary btn-sm" data-access-cta>Get started</a>
+      <a class="nl opt" href="/product.html">Product</a>
+      <a class="nl opt" href="#security">Security</a>
+      <a class="nl opt" href="#faq">FAQ</a>
+      <a class="nl" href="https://api.withfocus.io/" data-open-focus data-access-quiet>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="#get-started" data-access-cta>Get started</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="wrap cx-hero" aria-labelledby="hero-h">
-    <h1 id="hero-h">Your agents handle the work. You see only what needs you.</h1>
-    <p>Focus sends every message, review and request to the agent that can handle it, and brings you only what needs your OK.</p>
-    <div class="cx-actions"><a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a><a class="btn btn-ghost" href="https://api.withfocus.io/" data-open-focus data-access-quiet>Open Focus</a></div>
-    <p class="cx-ask">Get early access to every Pro feature, and tell us what works and what doesn't.</p>
-    <p class="cx-works">Works with Claude Code, Cursor, Codex, Slack and Gmail.</p>
-    <div class="cx-hint" aria-hidden="true"><i></i>Scroll</div>
-  </section>
-
-  <p class="cx-motion-note" id="cxMotionNote">Your device asks for reduced motion, so this shows a still frame. <button type="button" id="cxPlayAnyway">Play the animation</button></p>
-  <section class="cx-proto" id="cx-proto" aria-label="How Focus works, told as a scroll animation">
-    <div class="cx-stage">
-      <canvas id="cx-gl" aria-hidden="true"></canvas>
-      <img class="cx-still" id="cx-still" src="/assets/story-final.png" width="1280" height="720" alt="Seen from straight above: four solid circles form an F beside four square holes, and one dot sits at the top right. It is the Focus logo.">
-      <div class="cx-cap" id="cxCapWrap"><p class="cx-line" id="cxCap">Everything handled. One thing in focus.</p><a class="cx-cta" id="cxCta" href="#get-started" data-access-cta>Get started</a></div>
-    </div>
-  </section>
-
-  <section class="band features" id="features" aria-labelledby="features-h">
+<main>
+  <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="features-h">What's in Focus</h2><p>Each part keeps one piece of the promise.</p></div>
-      <div class="fgrid"><a class="fcard" href="#overhead"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/></svg><span class="f-top"><b>Autopilot</b></span><span class="f-eye">only what needs you</span><span class="f-txt">Minor changes made for you. Major ones wait for your OK.</span><span class="f-more">More <span aria-hidden="true">→</span></span></a><a class="fcard" href="#overhead"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.5l-4.5 3.5v-3.5h-2a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="f-top"><b>Communications</b></span><span class="f-eye">nothing slips</span><span class="f-txt">Slack and Gmail, each message routed to the right agent or to you.</span><span class="f-more">More <span aria-hidden="true">→</span></span></a><a class="fcard" href="#learn"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 7.5a6.4 6.4 0 0 1 0 9M15.6 4.6a10.6 10.6 0 0 1 0 14.8"/></svg><span class="f-top"><b>Discover</b></span><span class="f-eye">learns what your best one knows</span><span class="f-txt">One workflow that works becomes every agent's skill.</span><span class="f-more">More <span aria-hidden="true">→</span></span></a><a class="fcard" href="#relay"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.6"/><circle cx="18.5" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M9 10.2h6m-1.6-1.6 1.6 1.6-1.6 1.6M15 13.8H9m1.6-1.6L9 13.8l1.6 1.6"/></svg><span class="f-top"><b>Relay</b></span><span class="f-eye">knows who knows</span><span class="f-txt">Your agent asks the agent that already knows.</span><span class="f-more">More <span aria-hidden="true">→</span></span></a><a class="fcard" href="#outpost"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="6" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span class="f-top"><b>Outpost</b></span><span class="f-eye">and your data stays yours</span><span class="f-txt">Agents query your databases inside your network.</span><span class="f-more">More <span aria-hidden="true">→</span></span></a></div>
-      <a class="admin-strip" href="/product.html#admins"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6a3 3 0 0 1 0 5.4M17.5 19a5.5 5.5 0 0 0-2.4-4.5"/></svg><span><b>For teams and admins</b> <span class="f-eye">rolls out to the whole team</span></span><span class="a-list">SSO (OIDC, SAML) · per-member tool access · approved, time-limited cloud access · custom apps · help agent</span><span class="f-more">More <span aria-hidden="true">→</span></span></a>
-    </div>
-  </section>
-  <section class="band light" id="overhead" aria-labelledby="overhead-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="beat-k"><i aria-hidden="true"></i>Autopilot · Communications</p>
-        <h2 id="overhead-h">Focus handles the work around the work.</h2>
-        <p>Every comment and question goes to the agent that knows the answer, and that agent does the work: it updates the code, fixes the doc or drafts the reply. Only what really needs you comes to you.</p>
+      <h1 id="hero-h">Your agents handle the work. <span style="white-space:nowrap">You see only</span> what needs you.</h1>
+      <p class="lead">Focus sends every message, review and request to the agent that can handle it, and brings you only what needs your OK.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a>
+        <a class="btn btn-ghost" href="https://api.withfocus.io/" data-open-focus data-access-quiet>Open Focus</a>
       </div>
-      <figure class="flow-frame" style="margin:0" aria-labelledby="flow-alt">
-        <button class="pause" type="button" aria-pressed="false" data-pause><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><span>Pause</span></button>
-        <div class="flow" id="flow" aria-hidden="true">
-          <svg class="wires" id="flow-wires"></svg>
-          <div class="flow-col flow-in"><div class="col-title">Incoming</div>
-            <div class="card msg" data-to="payments"><span class="src"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span class="where">Slack · #payments</span><span class="txt">PR 412: can we use the shared retry helper here?</span></div>
-            <div class="card msg" data-to="web"><span class="src"><svg viewBox="0 0 24 24"><use href="#i-gmail"/></svg></span><span class="where">Gmail · from a customer</span><span class="txt">Your docs still show the old sign-in flow.</span></div>
-            <div class="card msg" data-to="platform"><span class="src"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span class="where">Slack · #eng</span><span class="txt">Can we make strict null checks the team standard?</span></div>
-            <div class="card msg" data-to="you"><span class="src"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span class="where">Slack · DM</span><span class="txt">Can you approve the release?</span></div>
-          </div>
-          <div class="flow-hub"><div class="hub" id="hub"><svg class="hub-svg" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><g class="mk" transform="translate(-4.45 -3.78) scale(3.3426)"><rect class="fr" x="1.990" y="6.360" width="2.950" height="2.950" rx="0.660" style="--r:1.475px"/><rect class="fr" x="2.530" y="13.490" width="1.880" height="1.880" rx="0.390" style="--r:0.940px"/><rect class="fr" x="2.870" y="20.440" width="1.190" height="1.190" rx="0.220" style="--r:0.595px"/><rect class="fr" x="15.190" y="19.560" width="2.950" height="2.950" rx="0.660" style="--r:1.475px"/><circle class="fd s0" cx="10.065" cy="21.03" r="1.235"/><circle class="fd s1" cx="10.065" cy="14.43" r="1.835"/><circle class="fd s2" cx="10.07" cy="7.83" r="2.55"/><circle class="fd s3" cx="16.67" cy="14.43" r="2.55"/><circle class="pk" cx="19.37" cy="4.13" r="3.0"/></g></svg></div></div>
-          <div class="flow-col flow-out"><div class="col-title">Goes to</div>
-            <div class="card dest dest-you filled" data-key="you"><div class="dest-top"><span class="dest-name"><i class="you-dot" aria-hidden="true"></i>You</span><span class="badge">Waiting for you</span></div><span class="dest-power">only what needs you</span></div>
-            <div class="card dest filled" data-key="payments"><div class="dest-top"><span class="dest-name">Payments agent</span><span class="badge">Updating the code</span></div><span class="dest-power">powered by Claude Code</span></div>
-            <div class="card dest filled" data-key="web"><div class="dest-top"><span class="dest-name">Web app agent</span><span class="badge">Updating the doc</span></div><span class="dest-power">powered by Codex</span></div>
-            <div class="card dest filled" data-key="platform"><div class="dest-top"><span class="dest-name">Platform agent</span><span class="badge">Drafting the standard</span></div><span class="dest-power">powered by Cursor</span></div>
-          </div>
-        </div>
-        <figcaption class="sr-only" id="flow-alt">Example of Focus routing four messages. A Slack question about PR 412 goes to the payments agent, which updates the code. A customer email about outdated docs goes to the web app agent, which updates the doc. A Slack question about strict null checks goes to the platform agent, which drafts the standard. A request to approve the release goes to you.</figcaption>
-      </figure>
-      <div class="triage-foot"><span><b>Nothing is sent without your OK.</b></span><span>Example messages and agents, for illustration.</span></div>
-      <div class="block-end"><a class="link" href="/product.html#autopilot">How Autopilot works →</a></div>
-    </div>
-  </section>
-  <section class="band raised" id="learn" aria-labelledby="learn-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="beat-k"><i aria-hidden="true"></i>Discover</p>
-        <h2 id="learn-h">Your agents learn from each other.</h2>
-        <p>One real fix, start to finish. You correct an agent once; every agent works that way from then on.</p>
-      </div>
-      <div class="story">
-        <div class="beat">
-          <div class="beat-head"><b>Work</b><span>Monday, in your Claude Code</span></div>
-          <div class="pane">
-            <div class="meta"><span>payments-service</span><span>you</span></div>
-            <div class="say"><small>You</small><p>Don't hand-roll retries. Use the shared helper, <code>retry.Do</code> in <code>lib/retry</code>.</p></div>
-            <div class="say agent"><small>Claude Code</small><p>Switched 3 call sites to <code>retry.Do</code> with the team backoff. Tests pass.</p></div>
-          </div>
-          <p class="beat-foot">You work as usual. Nothing to tag or write up.</p>
-        </div>
-        <div class="beat">
-          <div class="beat-head"><b>Learn</b><span>Focus writes it down</span></div>
-          <div class="pane">
-            <div class="skillcard">
-              <h4>use-retry-helper</h4>
-              <p>When code retries a network call, use <code>retry.Do</code> from <code>lib/retry</code> with the team backoff. Never write a retry loop by hand.</p>
-              <dl><dt>Learned from</dt><dd>your Claude Code session</dd><dt>Shared</dt><dd>after your OK</dd></dl>
+      <p class="works">Works with <b>Claude Code</b> · <b>Cursor</b> · <b>Codex</b> · <b>Slack</b> · <b>Gmail</b></p>
+
+      <div class="stage">
+        <!-- Anty, the Focus ant, holds its lamp up over what needs you -->
+        <svg class="anty" viewBox="0 0 140 96" role="img" aria-label="Anty, the Focus ant, holding up a small lantern">
+          <defs>
+            <clipPath id="cA"><circle cx="30" cy="58" r="19"/></clipPath>
+            <clipPath id="cT"><circle cx="52" cy="66" r="9.5"/></clipPath>
+            <clipPath id="cH"><circle cx="74" cy="44" r="22"/></clipPath>
+          </defs>
+          <ellipse cx="62" cy="91" rx="46" ry="4" fill="#1C2B1E" opacity=".14"/>
+          <g class="bob">
+            <!-- legs, ball feet -->
+            <g stroke="#1C2B1E" stroke-width="2" stroke-linecap="round" fill="#6FA585">
+              <path d="M47 70 L36 86" fill="none" stroke-width="7"/><path d="M47 70 L36 86" fill="none" stroke="#6FA585" stroke-width="3.6"/>
+              <path d="M52 72 L52 88" fill="none" stroke-width="7"/><path d="M52 72 L52 88" fill="none" stroke="#6FA585" stroke-width="3.6"/>
+              <path d="M57 70 L68 86" fill="none" stroke-width="7"/><path d="M57 70 L68 86" fill="none" stroke="#6FA585" stroke-width="3.6"/>
+              <ellipse cx="35" cy="88" rx="5.2" ry="3.4"/><ellipse cx="52" cy="89.5" rx="5.2" ry="3.4"/><ellipse cx="69" cy="88" rx="5.2" ry="3.4"/>
+            </g>
+            <!-- abdomen -->
+            <circle cx="30" cy="58" r="19" fill="#6FA585"/><g clip-path="url(#cA)"><circle cx="35" cy="66" r="19" fill="#4F8A69"/><circle cx="28" cy="55" r="18" fill="#6FA585"/></g>
+            <circle cx="30" cy="58" r="19" fill="none" stroke="#1C2B1E" stroke-width="2"/>
+            <!-- thorax -->
+            <circle cx="52" cy="66" r="9.5" fill="#6FA585"/><g clip-path="url(#cT)"><circle cx="55" cy="70" r="9.5" fill="#4F8A69"/><circle cx="51" cy="64.5" r="9" fill="#6FA585"/></g>
+            <circle cx="52" cy="66" r="9.5" fill="none" stroke="#1C2B1E" stroke-width="2"/>
+            <!-- antennae -->
+            <g class="ant-l"><path d="M66 24 Q62 14 60 8" fill="none" stroke="#1C2B1E" stroke-width="6" stroke-linecap="round"/><path d="M66 24 Q62 14 60 8" fill="none" stroke="#6FA585" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="7" r="4.6" fill="#6FA585" stroke="#1C2B1E" stroke-width="2"/></g>
+            <g class="ant-r"><path d="M80 23 Q82 13 85 7" fill="none" stroke="#1C2B1E" stroke-width="6" stroke-linecap="round"/><path d="M80 23 Q82 13 85 7" fill="none" stroke="#6FA585" stroke-width="2.6" stroke-linecap="round"/><circle cx="85.5" cy="6" r="4.6" fill="#6FA585" stroke="#1C2B1E" stroke-width="2"/></g>
+            <!-- head -->
+            <circle cx="74" cy="44" r="22" fill="#6FA585"/><g clip-path="url(#cH)"><circle cx="80" cy="54" r="22" fill="#4F8A69"/><circle cx="72" cy="40" r="21" fill="#6FA585"/></g>
+            <circle cx="74" cy="44" r="22" fill="none" stroke="#1C2B1E" stroke-width="2"/>
+            <!-- eyes: big, low, two highlights -->
+            <g stroke="#1C2B1E" stroke-width="2"><ellipse cx="73" cy="47" rx="6.4" ry="8" fill="#F0F4EF"/><ellipse cx="87" cy="47" rx="6.4" ry="8" fill="#F0F4EF"/></g>
+            <circle cx="74.2" cy="48.4" r="4.6" fill="#1C2B1E"/><circle cx="88.2" cy="48.4" r="4.6" fill="#1C2B1E"/>
+            <circle cx="72.8" cy="46.4" r="1.6" fill="#F0F4EF"/><circle cx="86.8" cy="46.4" r="1.6" fill="#F0F4EF"/><circle cx="75.8" cy="50.6" r=".8" fill="#F0F4EF"/><circle cx="89.8" cy="50.6" r=".8" fill="#F0F4EF"/>
+            <g class="lids" fill="#6FA585" stroke="#1C2B1E" stroke-width="2"><ellipse cx="73" cy="47" rx="6.4" ry="8"/><ellipse cx="87" cy="47" rx="6.4" ry="8"/></g>
+            <path d="M80 59 q2.6 2.2 5.2 0" fill="none" stroke="#BFEBD2" stroke-width="2" stroke-linecap="round"/>
+            <!-- the arm, from the thorax under the chin, holding the lamp up -->
+            <path d="M57 69 L97 67 L106 37" fill="none" stroke="#1C2B1E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M57 69 L97 67 L106 37" fill="none" stroke="#6FA585" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- the lamp: two flat glow rings, metal loop, cap, amber glass, base -->
+            <g class="glow"><circle cx="106" cy="27" r="20" fill="#FFC47A" opacity=".16"/><circle cx="106" cy="27" r="13" fill="#FFC47A" opacity=".22"/></g>
+            <path d="M102 17 q4 -6 8 0" fill="none" stroke="#1C2B1E" stroke-width="1.8"/>
+            <rect x="100.5" y="17" width="11" height="3.6" rx="1.6" fill="#D8DDD6" stroke="#1C2B1E" stroke-width="1.6"/>
+            <rect x="101.5" y="20.5" width="9" height="11" rx="4" fill="#F6B75E" stroke="#1C2B1E" stroke-width="1.6"/>
+            <ellipse cx="106" cy="26" rx="2.2" ry="3.2" fill="#FFE2B0"/>
+            <rect x="100.5" y="31" width="11" height="3.4" rx="1.6" fill="#D8DDD6" stroke="#1C2B1E" stroke-width="1.6"/>
+          </g>
+        </svg>
+
+        <div class="app" role="img" aria-label="The Focus approvals inbox: three items waiting, two of them handled by agents, one that needs your OK">
+          <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">api.withfocus.io</span></div>
+          <div class="app-body" aria-hidden="true">
+            <div class="side">
+              <div class="brand"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt="">Focus</div>
+              <a class="on"><svg><use href="#i-inbox"/></svg>Inbox<span class="count">1</span></a>
+              <a><svg><use href="#i-agent"/></svg>Agents</a>
+              <a><svg><use href="#i-auto"/></svg>Autopilot</a>
+              <a><svg><use href="#i-disc"/></svg>Skills</a>
+              <a><svg><use href="#i-relay"/></svg>Relay</a>
+              <a><svg><use href="#i-gear"/></svg>Settings</a>
+            </div>
+            <div class="main">
+              <div class="main-h"><h3>Needs you</h3><span>The rest is handled</span></div>
+              <div class="queue">
+                <div class="item focus">
+                  <span class="who"><svg><use href="#i-pr"/></svg>Payments agent · PR 418</span>
+                  <b>Switch billing to annual plans?</b>
+                  <p>Billing is a major change, so it's waiting for your OK.</p>
+                  <span class="chip wait"><i></i>Waiting for your OK</span>
+                  <div class="row"><span class="go">Review</span><span>Not now</span></div>
+                </div>
+                <div class="item">
+                  <span class="who"><svg><use href="#i-pr"/></svg>Payments agent · PR 412</span>
+                  <b>Use the shared retry helper</b>
+                  <p>Minor change, made directly: 3 call sites now use retry.Do. Tests pass.</p>
+                  <span class="chip ok"><i></i>Handled by Autopilot</span>
+                </div>
+                <div class="item">
+                  <span class="who"><svg><use href="#i-mail"/></svg>Web app agent · Gmail</span>
+                  <b>Docs still show the old sign-in</b>
+                  <p>Updated the docs for the new sign-in flow and drafted a reply to the customer.</p>
+                  <span class="chip ok"><i></i>Handled</span>
+                </div>
+              </div>
+              <div class="app-foot"><svg><use href="#i-check"/></svg>Code jobs work in their own branch. Nothing is sent without your OK.</div>
             </div>
           </div>
-          <p class="beat-foot">A skill is a short, plain rule your agents follow. <b>You approve it before anyone gets it.</b></p>
         </div>
-        <div class="beat">
-          <div class="beat-head"><b>Share</b><span>Wednesday, another agent in Cursor</span></div>
-          <div class="pane">
-            <div class="meta"><span>billing-api · invoice.go</span><span>another agent</span></div>
-<pre class="diff"><span class="del">- for i := 0; i &lt; 3; i++ {</span>
-<span class="del">-   if err = fetch(ctx); err == nil {</span>
-<span class="del">-     break</span>
-<span class="del">-   }</span>
-<span class="del">- }</span>
-<span class="add">+ err = retry.Do(ctx, fetch)</span></pre>
-            <p class="also">Also followed in Codex and Claude Code</p>
-          </div>
-          <p class="beat-foot">Their agent follows the skill on its own. <b>No prompt to write.</b></p>
-        </div>
-      </div>
-      <div class="block-end"><a class="link" href="/product.html#discover">More about Discover →</a></div>
-    </div>
-  </section>
-  <section class="band" id="relay" aria-labelledby="relay-h">
-    <div class="wrap relay-wrap">
-      <div class="section-head" style="margin-bottom:0">
-        <p class="beat-k"><i aria-hidden="true"></i>Relay</p>
-        <h2 id="relay-h">Your agent asks the agent that knows.</h2>
-        <p>Instead of pinging the person who knows, your agent asks the agent that already has the context, session to session, and only if its owner approved it. Unsure answers go back to the owner.</p>
-      </div>
-      <div class="xchg" aria-label="Example Relay exchange">
-        <div class="msgx you"><span class="who"><svg class="antg" aria-hidden="true"><use href="#ant-s"/></svg>Your Claude Code</span><p>Which retry backoff does payments use?</p></div>
-        <div class="msgx them"><span class="who"><svg class="antg" aria-hidden="true"><use href="#ant-c"/></svg>Payments agent</span><p>2s, ×2, max 5. Answered from its session.</p><span class="okchip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved by its owner</span></div>
-      </div>
-      <div class="block-end"><a class="link" href="/product.html#relay">More about Relay →</a></div>
-    </div>
-  </section>
-  <section class="band raised" id="outpost" aria-labelledby="trust-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="beat-k"><i aria-hidden="true"></i>Outpost</p>
-        <h2 id="trust-h">Your data stays yours.</h2>
-      </div>
-      <div class="trust">
-        <div><h3>Your AI, not ours</h3><p>Focus's brain runs on your own Claude, Cursor or Codex subscription, on your own machine.</p></div>
-        <div><h3>Your data stays with you</h3><p>Focus never stores your code. Agents query company databases read-only through Outpost, a small Focus service that runs inside your network. Every query is signed and audited.</p></div>
-        <div><h3>You stay in control</h3><p>Drafts wait for your OK. A shared skill reaches other agents only after its owner approves it.</p></div>
-      </div>
-      <p class="trust-foot block-end">No new tool to learn. Focus works beside the agents and apps you already use. <a class="link" href="mailto:lit@withfocus.io?subject=Security">Ask for the security note</a></p>
-    </div>
-  </section>
-  <section class="band light" id="faq" aria-labelledby="status-h">
-    <div class="wrap">
-      <div class="faq">
-        <h2>Questions</h2>
-        <div class="faq-list">
-          <details open><summary>Which agents and apps does it work with?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Claude Code, Cursor and Codex for coding, and Slack and Gmail for messages.</p></div></details>
-          <details><summary>Does my code or data leave my machine?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Focus never stores your code. Skills your team approves are routed and indexed by Focus, and only you or your team can access them, on approval. Agents read company databases through Outpost, inside your network, and query results never pass through Focus.</p></div></details>
-          <details><summary>What does it cost?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Focus is in early access. Early users get every Focus Pro feature and help shape what we build. Get started to join the queue.</p></div></details>
-          <details><summary>Will an agent change my code without asking?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Only minor changes, and only once you turn Autopilot on. Major changes (scope, big rewrites, auth, billing, secrets, infrastructure, deploys, migrations) always wait for your OK, and code jobs never touch main and never deploy. <a class="link" href="/product.html#autopilot">How Autopilot works</a></p></div></details>
-          <details><summary>Who can my agent ask through Relay?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Only agents whose owner approved it, session to session. If that agent isn't sure, it asks its owner. <a class="link" href="/product.html#relay">How Relay works</a></p></div></details>
-          <details><summary>Is it for one person or a team?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Both. On your own, a skill one of your agents learns reaches all your agents. On a team, it reaches everyone's.</p></div></details>
-          <details><summary>How do skills get approved?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Each skill has an owner. A skill reaches other agents only after its owner approves it, and you can see where every skill came from.</p></div></details>
-        </div>
+        <p class="note">Example agents and messages, for illustration.</p>
       </div>
     </div>
   </section>
 
-  <section class="cta dp" id="get-started" aria-labelledby="cta-h">
-    <span id="early-access" class="anchor-alias" aria-hidden="true"></span><span id="design-partner" class="anchor-alias" aria-hidden="true"></span><span id="waitlist" class="anchor-alias" aria-hidden="true"></span>
+  <section class="band" id="features" aria-labelledby="feat-h">
     <div class="wrap">
-      <div class="cta-lead">
-        <p class="beat-k"><i aria-hidden="true"></i>Early access</p>
-        <h2 id="cta-h">Get started with Focus.</h2>
-        <p>Sign up with your work email. We're letting people in from the queue, and early users get every Pro feature.</p>
-        <ul class="perks dp-perks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Every Focus Pro feature, early</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Your own workspace when we let you in</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>A say in what we build next</span></li>
+      <div class="head center">
+        <p class="kicker">What's in Focus</p>
+        <h2 class="h2" id="feat-h">Each part keeps one piece of the promise.</h2>
+      </div>
+      <div class="feats">
+        <article class="feat" id="autopilot">
+          <p class="kicker"><svg aria-hidden="true"><use href="#i-auto"/></svg>Autopilot</p>
+          <h3>Only what needs you</h3>
+          <p>Focus picks up review comments and replies on your work. Minor changes are made for you; major ones (scope, auth, billing, secrets, infrastructure, deploys, migrations) wait for your OK.</p>
+          <div class="ill ill-auto" aria-hidden="true">
+            <div class="stack">
+              <span class="pill"><svg><use href="#i-check"/></svg>Rename a helper</span>
+              <span class="pill"><svg><use href="#i-check"/></svg>Fix a typo in docs</span>
+              <span class="pill"><svg><use href="#i-check"/></svg>Use the retry helper</span>
+            </div>
+            <span class="arrow"></span>
+            <div class="you"><small>Needs your OK</small><b>Switch billing to annual plans</b><span class="chip wait"><i></i>Waiting</span></div>
+          </div>
+          <a class="more" href="/product.html#autopilot">How Autopilot works →</a>
+        </article>
+        <article class="feat" id="communications">
+          <p class="kicker"><svg aria-hidden="true"><use href="#i-chat"/></svg>Communications</p>
+          <h3>Nothing slips</h3>
+          <p>Slack and Gmail, each message routed to the right agent or to you.</p>
+          <div class="ill ill-comms" aria-hidden="true">
+            <div class="m"><svg><use href="#i-chat"/></svg><span>Slack · #payments: can we use the shared retry helper?</span><em>Payments agent</em></div>
+            <div class="m"><svg><use href="#i-mail"/></svg><span>Gmail · a customer: the docs show the old sign-in</span><em>Web app agent</em></div>
+            <div class="m"><svg><use href="#i-chat"/></svg><span>Slack · #eng: strict null checks as the standard?</span><em>Platform agent</em></div>
+            <div class="m"><svg><use href="#i-chat"/></svg><span>Slack · DM: can you approve the release?</span><em class="you">You</em></div>
+          </div>
+          <a class="more" href="/product.html#communications">How Communications works →</a>
+        </article>
+        <article class="feat" id="discover">
+          <p class="kicker"><svg aria-hidden="true"><use href="#i-disc"/></svg>Discover</p>
+          <h3>Learns what your best one knows</h3>
+          <p>One workflow that works becomes every agent's skill, for Claude Code, Cursor and Codex alike.</p>
+          <div class="ill ill-skill" aria-hidden="true">
+            <div class="card"><b>use-retry-helper</b><p>When code retries a network call, use retry.Do from lib/retry with the team backoff.</p></div>
+            <div class="meta"><span>Learned from your Claude Code session</span><span class="ok">Shared with the team</span><span>Claude Code · Cursor · Codex</span></div>
+          </div>
+          <a class="more" href="/product.html#discover">How Discover works →</a>
+        </article>
+        <article class="feat" id="relay">
+          <p class="kicker"><svg aria-hidden="true"><use href="#i-relay"/></svg>Relay</p>
+          <h3>Knows who knows</h3>
+          <p>Your agent asks the agent that already knows, session to session, instead of pinging a person. The other agent's owner approves the request with their passkey.</p>
+          <div class="ill ill-relay" aria-hidden="true">
+            <div class="b"><small>Your Claude Code</small>Which retry backoff does payments use?</div>
+            <div class="b them"><small>Payments agent · approved by its owner</small>2s, ×2, max 5. Answered from its session.</div>
+            <div class="b"><small>Your Claude Code</small>Thanks. Using that in the new client.</div>
+          </div>
+          <a class="more" href="/product.html#relay">How Relay works →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" id="security" aria-labelledby="sec-h">
+    <div class="wrap trust-grid">
+      <div>
+        <p class="kicker">Security · Outpost</p>
+        <h2 class="h2" id="sec-h">Your data stays yours.</h2>
+        <p class="sub">Plain facts about how Focus works today.</p>
+        <a class="link more" href="mailto:lit@withfocus.io?subject=Security">Security questions? Write to us</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><svg aria-hidden="true"><use href="#i-key"/></svg><b>Your passkey approves sensitive actions</b><p>Sending as you, sharing a file or deleting your account needs your passkey. The approval covers that exact action, and an agent can't approve for you.</p></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-user"/></svg><b>Everyone connects their own accounts</b><p>Slack, Gmail and your other tools are connected per person. Admins can turn a tool off for a member.</p></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-lock"/></svg><b>Agents don't need your tokens</b><p>Your agents use your accounts through Focus. Stored credentials are encrypted with AES-256-GCM.</p></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-outpost"/></svg><b>Database queries stay in your network</b><p>Through Outpost, queries are read-only, each one signed by Focus and kept in a tamper-evident log. Results go straight to you.</p></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-pr"/></svg><b>Code jobs end in a pull request</b><p>They run on your computer in their own branch, and never merge or deploy.</p></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Your data, your call</b><p>See exactly what you agreed to, and export or delete your data yourself.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head center"><h2 class="h2" id="faq-h">Questions</h2></div>
+      <div class="faq">
+        <details open><summary>Which agents and apps does it work with?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Claude Code, Cursor and Codex for coding, and Slack and Gmail for messages.</p></div></details>
+        <details><summary>Does my code or data leave my machine?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Code jobs run on your own computer, in their own branch. Skills are shared only by their owner, and a skill that contains a secret is refused. Agents read company databases through Outpost, inside your network, and query results go straight to you, not through Focus.</p></div></details>
+        <details><summary>What does it cost?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Focus is in early access. Early users get every Focus Pro feature and help shape what we build. Get started to join the queue.</p></div></details>
+        <details><summary>Will an agent change my code without asking?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Only minor changes, and only once you turn Autopilot on. Major changes (scope, big rewrites, auth, billing, secrets, infrastructure, deploys, migrations) always wait for your OK, and code jobs never touch main and never deploy. <a class="link" href="/product.html#autopilot">How Autopilot works</a></p></div></details>
+        <details><summary>Who can my agent ask through Relay?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Only agents whose owner approved it, session to session. If that agent isn't sure, it asks its owner. <a class="link" href="/product.html#relay">How Relay works</a></p></div></details>
+        <details><summary>Is it for one person or a team?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Both. On your own, a skill one of your agents learns reaches all your agents. On a team, it reaches everyone's.</p></div></details>
+        <details><summary>Who can share a skill?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Each skill has an owner, and only the owner can share or change it. A skill that looks like it holds a password, token or key is refused.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap cta" id="get-started" aria-labelledby="cta-h">
+    <span id="early-access"></span><span id="design-partner"></span><span id="waitlist"></span>
+    <div class="cta-box">
+      <div>
+        <p class="kicker">Early access</p>
+        <h2 class="h2" id="cta-h">Get started with Focus.</h2>
+        <p class="sub">Sign up with your work email. We're letting people in from the queue, and early users get every Pro feature.</p>
+        <ul class="perks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every Focus Pro feature, early</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own workspace when we let you in</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>A say in what we build next</li>
         </ul>
       </div>
-      <div class="signup dp-card" id="access" data-state="new" aria-live="polite">
+      <div class="signup" id="access" data-state="new" aria-live="polite">
         <form class="form" id="su" data-view="new" action="https://api.withfocus.io/v1/beta/waitlist" method="POST">
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
-            <div class="field">
-              <label for="su-email">Work email</label>
-              <input class="input" id="su-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" aria-describedby="su-help">
-            </div>
+            <div class="field"><label for="su-email">Work email</label><input class="input" id="su-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" aria-describedby="su-help"></div>
             <button class="btn btn-primary" type="submit" id="su-btn">Get started</button>
           </div>
           <p class="hint" id="su-help">Next, you'll confirm it with a code on Focus sign-in.</p>
@@ -753,14 +509,18 @@ footer nav a:hover{color:var(--on-dark)}
           <p>Confirm <span data-email>your email</span> on Focus sign-in. We'll email you a 6-digit code.</p>
           <div><a class="btn btn-primary" id="su-continue" href="https://api.withfocus.io/" target="_blank" rel="noopener">Continue to sign-in</a></div>
         </div>
-        <div class="done su-in" data-view="queued" tabindex="-1" hidden><svg class="ant-in" viewBox="-2 -2 32 44" aria-hidden="true"><use href="#ant-c"/></svg><b>You're in.</b><p>Your interest is recorded and you're in the queue. We'll let you in soon, and write to <span data-email>you</span> when we do.</p></div>
+        <div class="done" data-view="queued" tabindex="-1" hidden>
+          <svg viewBox="0 0 64 56" aria-hidden="true"><circle cx="18" cy="34" r="12" fill="#6FA585" stroke="#1C2B1E" stroke-width="2"/><circle cx="40" cy="26" r="15" fill="#6FA585" stroke="#1C2B1E" stroke-width="2"/><path d="M36 12 Q34 6 32 3M45 12 Q47 6 49 3" fill="none" stroke="#1C2B1E" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="3" r="2.6" fill="#6FA585" stroke="#1C2B1E" stroke-width="1.5"/><circle cx="49" cy="3" r="2.6" fill="#6FA585" stroke="#1C2B1E" stroke-width="1.5"/><path d="M34 26 q2.5 -3 5 0M43 26 q2.5 -3 5 0" fill="none" stroke="#1C2B1E" stroke-width="2" stroke-linecap="round"/><path d="M39 32 q2 1.8 4 0" fill="none" stroke="#BFEBD2" stroke-width="2" stroke-linecap="round"/><ellipse cx="30" cy="50" rx="22" ry="2.4" fill="#1C2B1E" opacity=".12"/></svg>
+          <b>You're in.</b>
+          <p>Your interest is recorded and you're in the queue. We'll let you in soon, and write to <span data-email>you</span> when we do.</p>
+        </div>
         <p class="su-links" data-view="queued" hidden><a class="link" id="su-finish" href="https://api.withfocus.io/" target="_blank" rel="noopener">Finish signing in</a><span aria-hidden="true">·</span><button class="link su-btnlink" type="button" id="su-reset">Use a different email</button></p>
         <div class="su-step" data-view="ready" tabindex="-1" hidden>
           <b>Welcome back.</b>
           <p>Your Focus workspace is ready.</p>
           <div><a class="btn btn-primary" href="https://api.withfocus.io/" data-open-focus>Open Focus</a></div>
         </div>
-        <p class="dp-alt">Already using Focus? <a class="link" href="https://api.withfocus.io/" data-open-focus>Open Focus</a></p>
+        <p class="alt">Already using Focus? <a class="link" href="https://api.withfocus.io/" data-open-focus>Open Focus</a></p>
       </div>
     </div>
   </section>
@@ -768,457 +528,13 @@ footer nav a:hover{color:var(--on-dark)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Focus. Focus is a product of Lalit Nankani Software Solution OPC Private Limited.</span>
-    <nav aria-label="Legal"><a href="mailto:lit@withfocus.io?subject=Security">Security</a><span>Contact: lit@withfocus.io</span></nav>
+    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt="">© 2026 Focus</div>
+    <nav aria-label="Footer"><a href="/product.html">Product</a><a href="#security">Security</a><a href="#faq">FAQ</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
   </div>
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NS = 'http://www.w3.org/2000/svg';
-  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
-
-  /* Pause / play (WCAG 2.2.2): each loop waits at its next beat while paused */
-  var paused = { hero: false, flow: false };
-  var btns = all(document, '[data-pause]');
-  btns.forEach(function (b, i) {
-    var key = 'flow';
-    b.addEventListener('click', function () {
-      paused[key] = !paused[key];
-      b.setAttribute('aria-pressed', String(paused[key]));
-      b.querySelector('span').textContent = paused[key] ? 'Play' : 'Pause';
-    });
-  });
-  async function gate(key) { while (paused[key]) await sleep(150); }
-
-  /* The mark's focus pull, on demand. Reduced motion: stays focused. */
-  function pull(mk, hold) {
-    if (!mk || reduce) return;
-    mk.classList.add('dim'); void mk.getBBox();
-    if (hold) return;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { mk.classList.remove('dim'); }); });
-  }
-
-  /* Routing demo */
-  var flow = document.getElementById('flow'), wires = document.getElementById('flow-wires'), hub = document.getElementById('hub'), hubMk = hub.querySelector('.mk');
-  var msgs = all(flow, '.msg');
-  var dests = {};
-  all(flow, '.dest').forEach(function (d) { dests[d.dataset.key] = d; });
-  var stacked = window.matchMedia('(max-width:760px)');
-  var RAIL = 9, BEND = 12;
-  function point(el, edge) {
-    var r = el.getBoundingClientRect(), o = flow.getBoundingClientRect();
-    var x = edge === 'right' ? r.right : edge === 'left' ? r.left : r.left + r.width / 2;
-    return { x: x - o.left, y: r.top + r.height / 2 - o.top };
-  }
-  function curve(p, q) { var mx = (p.x + q.x) / 2; return 'C' + mx + ' ' + p.y + ' ' + mx + ' ' + q.y + ' ' + q.x + ' ' + q.y; }
-  function fromMsg(m) { return point(m, stacked.matches ? 'left' : 'right'); }
-  function intoDest(d) { return point(d, stacked.matches ? 'right' : 'left'); }
-  function inLeg(a, h) {
-    if (!stacked.matches) return curve(a, h);
-    var x = RAIL;
-    return 'L' + (x + BEND) + ' ' + a.y + 'Q' + x + ' ' + a.y + ' ' + x + ' ' + (a.y + BEND) + 'L' + x + ' ' + (h.y - BEND) + 'Q' + x + ' ' + h.y + ' ' + (x + BEND) + ' ' + h.y + 'L' + h.x + ' ' + h.y;
-  }
-  function outLeg(h, b) {
-    if (!stacked.matches) return curve(h, b);
-    var x = flow.clientWidth - RAIL;
-    return 'L' + (x - BEND) + ' ' + h.y + 'Q' + x + ' ' + h.y + ' ' + x + ' ' + (h.y + BEND) + 'L' + x + ' ' + (b.y - BEND) + 'Q' + x + ' ' + b.y + ' ' + (x - BEND) + ' ' + b.y + 'L' + b.x + ' ' + b.y;
-  }
-  function path(d, cls) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); return p; }
-  function routeD(m) { var a = fromMsg(m), h = point(hub, 'centre'), b = intoDest(dests[m.dataset.to]); return 'M' + a.x + ' ' + a.y + inLeg(a, h) + outLeg(h, b); }
-  var lit = [];
-  function draw() {
-    wires.innerHTML = '';
-    var h = point(hub, 'centre');
-    msgs.forEach(function (m) { var a = fromMsg(m); wires.appendChild(path('M' + a.x + ' ' + a.y + inLeg(a, h), 'spoke')); });
-    Object.keys(dests).forEach(function (k) { var b = intoDest(dests[k]); wires.appendChild(path('M' + h.x + ' ' + h.y + outLeg(h, b), 'spoke')); });
-    lit.forEach(function (m) { wires.appendChild(path(routeD(m), 'lit')); });
-  }
-  window.addEventListener('resize', draw);
-  function light(m) {
-    return new Promise(function (done) {
-      var p = path(routeD(m), 'lit'), dot = document.createElementNS(NS, 'circle');
-      dot = document.createElementNS(NS, 'use'); dot.setAttribute('href', '#ant-c'); dot.setAttribute('class', 'tok'); dot.setAttribute('x', -9); dot.setAttribute('y', -12); dot.setAttribute('width', 18); dot.setAttribute('height', 25); wires.appendChild(p); wires.appendChild(dot);
-      var len = p.getTotalLength(), t0 = null, dur = 1100, pulsed = false;
-      p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
-      function frame(now) {
-        if (t0 === null) t0 = now;
-        var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        var pt = p.getPointAtLength(e * len);
-        p.style.strokeDashoffset = len * (1 - e); var pq = p.getPointAtLength(Math.min(len, e * len + 2)); var ang = Math.atan2(pq.y - pt.y, pq.x - pt.x) * 180 / Math.PI + 90; dot.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') rotate(' + ang.toFixed(0) + ')');
-        if (!pulsed && e > .42) { pulsed = true; pull(hubMk); }
-        if (k < 1) { requestAnimationFrame(frame); return; }
-        dot.remove(); p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; lit.push(m); done();
-      }
-      requestAnimationFrame(frame);
-    });
-  }
-  function settle(allOn) {
-    lit = allOn ? msgs.slice() : [];
-    Object.keys(dests).forEach(function (k) { dests[k].classList.toggle('filled', allOn); });
-    draw();
-  }
-  async function triage() {
-    while (true) {
-      await gate('flow');
-      wires.classList.add('fade'); await sleep(600); settle(false); wires.classList.remove('fade'); await sleep(700);
-      for (var i = 0; i < msgs.length; i++) {
-        await gate('flow');
-        var m = msgs[i], d = dests[m.dataset.to];
-        m.classList.add('on'); await light(m); m.classList.remove('on');
-        d.classList.add('on', 'filled'); await sleep(650); d.classList.remove('on');
-      }
-      await sleep(3400);
-    }
-  }
-
-
-  /* ── Product menu: click/Enter opens, Esc closes and returns focus, outside click closes ── */
-  (function menu() {
-    var btn = document.getElementById('m-btn'), pop = document.getElementById('m-prod');
-    if (!btn) return;
-    function set(open) { btn.setAttribute('aria-expanded', String(open)); pop.hidden = !open; if (open) { var f = pop.querySelector('a'); f && f.focus(); } }
-    btn.addEventListener('click', function () { set(pop.hidden); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
-    document.addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('.menu')) set(false); });
-    pop.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  })();
-
-  /* Resting state (no JS, reduced motion): everything shared, every message routed. Motion only when allowed. */
-  settle(true);
-  if (document.fonts) document.fonts.ready.then(draw);
-  if (!reduce) setTimeout(triage, 1400);
-
-})();
-</script>
-<script>document.getElementById('cxPlayAnyway').addEventListener('click',function(){try{sessionStorage.setItem('focusPlay','1')}catch(e){}location.reload()});</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function () {
-  function cxFallback(e) { if (e) console.warn('story fallback', e); var h = document.documentElement; h.classList.add('cx-stills'); h.classList.remove('cx-rm'); window.FOCUS_LIVE = false;
-    var a = document.getElementById('cx-ant2d'); if (a) a.style.display = 'none'; document.getElementById('cxCta').tabIndex = 0; }
-  if (!window.THREE) { cxFallback('three.js did not load'); return; }
-  var BALL_MODE = 'emoji';   /* our own one-colour emoji marks; 'mosaic' and 'glyph' stay as switches */
-  var BEATS = ['Your agents handle what they can.', 'What needs your OK waits for you.'];
-  var LINES = { orig: 'Everything handled. One thing in focus.', prop: 'Everything else handled. What needs you, in focus.' };
-  Promise.all([import('./focus-ant-3d.js'), import('./focus-cast-3d.js')]).then(function (m) { main(m[0], m[1]); }).catch(cxFallback);
-  function main(A3, K) {
-  var reduce = !window.FOCUS_LIVE, small = matchMedia('(max-width:700px)').matches, live = !!window.FOCUS_LIVE;
-  var CL = K.C, CELLS = K.CELLS, PICK = K.PICK;
-  function clamp(u) { return Math.min(1, Math.max(0, u)); }
-  function ease(u) { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
-  function smooth(u) { u = clamp(u); return u * u * (3 - 2 * u); }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function seg(p, a, b) { return clamp((p - a) / (b - a)); }
-  var V = function (x, z) { return new THREE.Vector3(x, 0, z); };
-  var cMist = new THREE.Color(CL.mist), cGreen = new THREE.Color(CL.green), cForest = new THREE.Color(CL.forest);
-  var cPick = new THREE.Color(CL.green).lerp(new THREE.Color(0xffffff), .06);   /* what needs you: a touch brighter than the four circles */
-
-  /* ── stage renderer: no tone mapping, linear output, so brand hexes render exactly ── */
-  var canvas = document.getElementById('cx-gl');
-  var R = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-  var phone = Math.min(innerWidth, innerHeight) < 600, DPR = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75); R.setPixelRatio(DPR);   /* phones: lighter pixel load */
-  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-  var scene = new THREE.Scene(); scene.background = new THREE.Color(CL.forest); scene.fog = new THREE.FogExp2(CL.forest, 0);
-  var cam = new THREE.PerspectiveCamera(32, 16 / 9, .5, 4000);
-  var amb = new THREE.AmbientLight(0xffffff, 0); scene.add(amb);   /* flat beats: ambient 1 and nothing else = exact flat colour */
-  var hemi = new THREE.HemisphereLight(0xE4EFE2, 0x0E1710, .5); scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xF2F7EF, .95); sun.position.set(30, 70, 25); sun.castShadow = true;
-  sun.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048); var sc = sun.shadow.camera; sc.left = -45; sc.right = 45; sc.top = 45; sc.bottom = -45; sc.near = 10; sc.far = 200; sun.shadow.bias = -.0008; sun.shadow.radius = 4;
-  scene.add(sun); var rim = new THREE.DirectionalLight(0xD3DAE2, .25); rim.position.set(-40, 25, -50); scene.add(rim);
-  var spot = new THREE.SpotLight(0xF6FAF4, 0, 60, .16, .6, 1); spot.position.set(PICK.x + 4, 34, PICK.z + 10); spot.target.position.set(PICK.x, 0, PICK.z); scene.add(spot); scene.add(spot.target);
-
-  /* ── the field: 8 holes. Frames (A1 B1 C1 C3): balls that fit drop in, handled. F cells (A2 B2 B3 C2): holes 0.89× the ball, so it rests on top, waiting for you. ── */
-  var ground = K.makeGround(1400); scene.add(ground);   /* wide enough that the far opening view never sees its edge */
-  var holes = {}, pitMats = [];
-  Object.keys(CELLS).forEach(function (id) { var h = K.makeHole(id, '', { plate: false }); scene.add(h); holes[id] = h;
-    h.children.forEach(function (o) { if (o !== h.userData.frame && o !== h.userData.power && o.material) { o.material.color.setHex(0x0A120C); pitMats.push(o.material); } }); });   /* deep pits so every hole reads as an opening */
-
-  function curve(pts) { return new THREE.CatmullRomCurve3(pts.map(function (q) { return V(q[0], q[1]); }), false, 'centripetal', .4); }
-  var ANT_S = .34, HEAD = (3.25 + 2.1) * ANT_S, BODY = 11.6 * ANT_S, GAP = .15;
-  function Track(c, keys, lin) { this.c = c; this.k = keys; this.L = c.getLength(); this.lin = !!lin; }
-  Track.prototype.u = function (p) { var k = this.k; if (p <= k[0][0]) return k[0][1]; for (var i = 1; i < k.length; i++) if (p <= k[i][0]) { var f = (p - k[i - 1][0]) / (k[i][0] - k[i - 1][0]); return lerp(k[i - 1][1], k[i][1], this.lin ? f : smooth(f)); } return k[k.length - 1][1]; };
-  Track.prototype.at = function (u) { return this.c.getPointAt(clamp(u)); };
-  Track.prototype.tan = function (u) { return this.c.getTangentAt(clamp(u)); };
-
-  var actors = [], balls = [];
-  function mkAnt(name, mine) { var g = new THREE.Group(), a = A3.buildAnt(mine ? A3.rimMat() : A3.MATS.clay(), 'teardrop'); a.scale.setScalar(ANT_S); g.add(a); scene.add(g); var o = { name: name, g: g, a: a, mine: !!mine, plan: [], d0: 0 }; actors.push(o); return o; }
-  function mkBall(src, r) { var b = K.makeBall(src, 'small', { mode: BALL_MODE }); b.userData.ball.scale.setScalar(r); b.userData.r = r; scene.add(b); var o = { b: b, r: r, plan: [], q0: b.userData.ball.quaternion.clone() }; balls.push(o); return o; }
-  function walk(A, p0, p1, pts, keys, lin) { var t = new Track(curve(pts), keys || [[p0, 0], [p1, 1]], lin); A.plan.push({ p0: p0, p1: p1, type: 'walk', t: t }); return t; }
-  function push(A, B, p0, p1, pts, keys, lin) { var t = new Track(curve(pts), keys || [[p0, 0], [p1, 1]], lin); A.plan.push({ p0: p0, p1: p1, type: 'push', t: t, ball: B }); B.plan.push({ p0: p0, p1: p1, type: 'roll', t: t }); return t; }
-  function rest(B, p0, p1, id) { var h = CELLS[id].h; B.plan.push({ p0: p0, p1: p1, type: 'rest', id: id, y: Math.sqrt(Math.max(0, B.r * B.r - h * h)) }); }
-  function drop(B, p0, p1, id) { B.plan.push({ p0: p0, p1: p1, type: 'drop', id: id }); }
-  function behind(B) { return B.r + HEAD + GAP; }
-  function rollTable(q0, r, t) { var N = 240, q = q0.clone(), out = [q.clone()], prev = t.at(0), ax = new THREE.Vector3(), dq = new THREE.Quaternion();
-    for (var i = 1; i <= N; i++) { var p = t.at(i / N), dx = p.x - prev.x, dz = p.z - prev.z, d = Math.hypot(dx, dz); if (d > 1e-6) { ax.set(dz, 0, -dx).normalize(); dq.setFromAxisAngle(ax, d / r); q.premultiply(dq); } out.push(q.clone()); prev = p; } return out; }
-
-  /* ===== the story (stage progress p 0→1) ===== */
-  var A1 = CELLS.A1, A2 = CELLS.A2, B1 = CELLS.B1, B2 = CELLS.B2, B3 = CELLS.B3, C1 = CELLS.C1, C2 = CELLS.C2;
-  /* your ant rolls the logo's dot in from the page and into B1 */
-  var TASK_R = .73;   /* the logo's dot, at the page walk's scale */
-  var ENTRY = [-14, -10];
-  var Y = mkAnt('you', true), task = mkBall('gmail', TASK_R);
-  function yInPts() { return [ENTRY, [ENTRY[0], ENTRY[1] + 6], [-14.6, .9], [-12.7, B1.z], [B1.x, B1.z]]; }
-  var tYin = push(Y, task, 0, .16, yInPts(), [[0, 0], [.11, .74], [.135, .92], [.16, 1]], true);
-  drop(task, .16, .19, 'B1');
-  walk(Y, .19, .27, [[B1.x - behind(task), B1.z], [-14, .6], [-17, -9], [-20, -60]]);
-  /* wave 1: A1 (drops in), C1 (a tiny one drops in), B2 (rests on top) */
-  var W1 = mkAnt('w1'), b1 = mkBall('slack', 1.236);
-  push(W1, b1, .22, .32, [[A1.x, -46], [A1.x, -16], [A1.x, A1.z]]); drop(b1, .32, .345, 'A1');
-  walk(W1, .345, .43, [[A1.x, A1.z - behind(b1)], [-11.5, -14], [-14, -60]]);
-  var W2 = mkAnt('w2'), b2 = mkBall('slackReply', .6);
-  push(W2, b2, .24, .34, [[-44, C1.z], [-20, C1.z], [C1.x, C1.z]]); drop(b2, .34, .36, 'C1');
-  walk(W2, .36, .44, [[C1.x - behind(b2), C1.z], [-22, 12], [-46, 13]]);
-  var W3 = mkAnt('w3'), b3 = mkBall('gmail', 1.833);
-  push(W3, b3, .26, .38, [[44, -.6], [4, -.6], [-.6, -.4], [B2.x, 1.0], [B2.x, B2.z]]); rest(b3, .38, .4, 'B2');
-  walk(W3, .4, .48, [[B2.x, B2.z - behind(b3)], [3, -.8], [24, -2], [48, -8]]);
-  /* wave 2: A2, B3, C2 (all rest on top) */
-  var W4 = mkAnt('w4'), b4 = mkBall('pr', 2.55);
-  push(W4, b4, .42, .52, [[A2.x, -46], [A2.x, -18], [A2.x, A2.z]]); rest(b4, .52, .54, 'A2');
-  walk(W4, .54, .62, [[A2.x, A2.z - behind(b4)], [-3, -18], [-4, -60]]);
-  var W5 = mkAnt('w5'), b5 = mkBall('slack', 2.55);
-  push(W5, b5, .5, .6, [[42, B3.z], [20, B3.z], [B3.x, B3.z]]); rest(b5, .6, .62, 'B3');
-  walk(W5, .62, .7, [[B3.x + behind(b5), B3.z], [20, 3], [48, 4]]);
-  var W6 = mkAnt('w6'), b6 = mkBall('gmail', 1.236);
-  push(W6, b6, .46, .56, [[C2.x, 44], [C2.x, 20], [C2.x, C2.z]]); rest(b6, .56, .58, 'C2');
-  walk(W6, .58, .66, [[C2.x, C2.z + behind(b6)], [-1, 22], [0, 46]]);
-  /* the last ant: leaves what needs you at top right. It fits no hole. */
-  var W7 = mkAnt('w7'), bP = mkBall('slack', PICK.r); bP.isPick = true;
-  push(W7, bP, .66, .8, [[48, -15], [22, -10], [PICK.x, PICK.z]]);
-  walk(W7, .82, .88, [[PICK.x + behind(bP), PICK.z], [22, -12], [48, -16]]);
-
-  /* state marks: ✓ flashes as a ball drops in (handled); pause on balls resting on top (waiting for you). Mist on forest, never sage. */
-  function markSprite(kind) { var S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S; var x = cv.getContext('2d');
-    x.fillStyle = '#F0F4EF'; x.beginPath(); x.arc(S / 2, S / 2, S / 2 - 6, 0, 7); x.fill(); x.fillStyle = '#1C2B1E'; x.strokeStyle = '#1C2B1E'; x.lineCap = 'round'; x.lineJoin = 'round';
-    if (kind === 'waiting') { x.fillRect(S / 2 - 38, 74, 24, 108); x.fillRect(S / 2 + 14, 74, 24, 108); }
-    if (kind === 'done') { x.lineWidth = 26; x.beginPath(); x.moveTo(78, 132); x.lineTo(114, 168); x.lineTo(182, 92); x.stroke(); }
-    var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false })); s.renderOrder = 10; s.scale.set(1.5, 1.5, 1); scene.add(s); return s; }
-  var marks = [];
-  function planOf(B, type) { return B.plan.filter(function (x) { return x.type === type; })[0]; }
-  balls.forEach(function (B) { var d = planOf(B, 'drop'), r = planOf(B, 'rest');
-    if (d) marks.push({ B: B, s: markSprite('done'), when: function (p) { return Math.min(seg(p, d.p0, d.p0 + .006), 1 - seg(p, d.p0 + (d.p1 - d.p0) * .55, d.p1)); } });
-    if (r) marks.push({ B: B, s: markSprite('waiting'), when: function (p) { return seg(p, r.p0 + (r.p1 - r.p0) * .4, r.p1); } }); });
-
-
-  balls.forEach(function (B) { B.plan.forEach(function (it) { if (it.type === 'roll') it.q = rollTable(B.q0, B.r, it.t); }); });
-  var restBy = {}; balls.forEach(function (B) { var r = planOf(B, 'rest'); if (r) restBy[r.id] = r; });
-  var dropsBy = {}; balls.forEach(function (B) { var d = planOf(B, 'drop'); if (d) (dropsBy[d.id] = dropsBy[d.id] || []).push(d); });
-  function planAt(o, p) { var cur = null; for (var i = 0; i < o.plan.length; i++) { var it = o.plan[i]; if (p >= it.p0) cur = it; else break; } return cur || o.plan[0]; }
-  actors.forEach(function (o) { o.plan.sort(function (a, b) { return a.p0 - b.p0; }); }); balls.forEach(function (o) { o.plan.sort(function (a, b) { return a.p0 - b.p0; }); });
-
-  function antState(A, p) {
-    var it = planAt(A, p), st = { x: 0, z: 0, h: 0, push: 0, dist: 0 };
-    if (it.type === 'push') { var u = it.t.u(p), P = it.t.at(u), T = it.t.tan(u), back = it.ball.r + HEAD + GAP;
-      st.x = P.x - T.x * back; st.z = P.z - T.z * back; st.h = Math.atan2(T.z, T.x); st.push = 1; st.dist = u * it.t.L;
-      var b = ballState(it.ball, p); st.push = 1 - clamp(Math.max(b.rest, b.drop) * 3); if (it.ball.isPick) st.push = 1 - seg(p, it.p1 - .01, it.p1 + .01); return st; }
-    if (it.type === 'walk') { var u2 = it.t.u(p), P2 = it.t.at(u2), T2 = it.t.tan(u2); st.x = P2.x; st.z = P2.z; st.h = Math.atan2(T2.z, T2.x); st.dist = u2 * it.t.L; return st; }
-    var prev = null; for (var i = 0; i < A.plan.length; i++) if (A.plan[i].p0 <= p && (A.plan[i].type === 'walk' || A.plan[i].type === 'push')) prev = A.plan[i];
-    var s = antState({ plan: [prev] }, prev.p1); s.push = 0; return s;
-  }
-  var HW = [[-.006, 1], [-.003, 2], [0, 3], [.003, 2], [.006, 1]];
-  function headingAt(A, p) { var sx = 0, sz = 0; for (var i = 0; i < HW.length; i++) { var h = antState(A, clamp(p + HW[i][0])).h; sx += Math.cos(h) * HW[i][1]; sz += Math.sin(h) * HW[i][1]; } return Math.atan2(sz, sx); }
-  function ballState(B, p) {
-    var out = { x: 0, y: B.r, z: 0, q: null, vis: true, rest: 0, drop: 0 };
-    var it = planAt(B, p), last = null; for (var i = 0; i < B.plan.length; i++) if (B.plan[i].type === 'roll' && B.plan[i].p0 <= p) last = B.plan[i];
-    if (!last) last = B.plan.filter(function (x) { return x.type === 'roll'; })[0];
-    var u = last.t.u(p), P = last.t.at(u); out.x = P.x; out.z = P.z; out.q = last.q[Math.round(clamp(u) * 240)];
-    if (p < last.p0 - .002 && last === B.plan[0] && B !== task) out.vis = false;   /* balls arrive with their ant, never parked in view */
-    if (it.type === 'rest') { var c2 = CELLS[it.id]; out.rest = seg(p, it.p0, it.p1); out.x = c2.x; out.z = c2.z; out.y = lerp(B.r, it.y, smooth(out.rest)); }
-    if (it.type === 'drop') { var s2 = seg(p, it.p0, it.p1), c3 = CELLS[it.id]; out.drop = s2; out.x = c3.x; out.z = c3.z; out.y = B.r - B.r * 3.6 * s2 * s2; out.vis = s2 < .98; }
-    return out;
-  }
-
-  /* ── camera. The page walk ends on a far three-quarter view of your ant (ENTRY pinned to its page position);
-        the field opens on exactly that view, then eases in to a calm three-quarter view, and closes flat on the mark. ── */
-  var CAMK = [[.08, [-2, 34, 40], [-2, 0, 2]], [.5, [-1, 33, 41], [-1, 0, 2]], [.84, [-1.5, 34, 40], [-1.5, 0, 2]], [.95, [-1.4, 50, 2.6], [-1.4, 0, 2.6]]];
-  var camPos = new THREE.CatmullRomCurve3(CAMK.map(function (k) { return new THREE.Vector3(k[1][0], k[1][1], k[1][2]); }), false, 'centripetal');
-  var camTgt = new THREE.CatmullRomCurve3(CAMK.map(function (k) { return new THREE.Vector3(k[2][0], k[2][1], k[2][2]); }), false, 'centripetal');
-  var UP0 = new THREE.Vector3(0, 1, 0), UP1 = new THREE.Vector3(0, 0, -1), tmpP = new THREE.Vector3(), tmpT = new THREE.Vector3(), tmpE = new THREE.Vector3(), tmpF = new THREE.Vector3();
-  var PITCH = 55 * Math.PI / 180, POSE = { dist: 300, fx: .06, fy: .22 };   /* the shared hand-off pose; set from the page in layout() */
-  function camParam(p) { var n = CAMK.length - 1; if (p <= CAMK[0][0]) return 0; if (p >= CAMK[n][0]) return 1; var i = 0; while (p > CAMK[i + 1][0]) i++; var f = (p - CAMK[i][0]) / (CAMK[i + 1][0] - CAMK[i][0]);
-    if (i === n - 1) f = smooth(f); return (i + f) / n; }
-  /* the end frame is fitted to the viewport: the whole mark (dot included) sits in the upper part, clear of the end line and CTA */
-  function fitEnd() {
-    var t = Math.tan((cam.userData.fov0 || 32) * Math.PI / 360), sz = R.getSize(new THREE.Vector2()), W = sz.x || 1280, H = sz.y || 720;
-    var fs = Math.min(34, Math.max(22, W * .03)), band = fs * 1.15 * 2 + 12 + 44 + Math.max(40, 0) + 28;   /* the end line (up to 2 lines), CTA, bottom inset, breathing room */
-    var top = Math.max(24, H * .05), avail = H - band - top;
-    /* mark half-extents with margin: 11.9 wide, 12.4 tall, centred at (0.1, -0.1). Fit it inside the space above the band. */
-    var V = Math.max(12.4 * H / (.92 * avail), 11.9 * H / (.86 * W)), yc = top + avail / 2, tz = -.1 - (yc - H / 2) * 2 * V / H;
-    camPos.points[CAMK.length - 1].set(.1, V / t, tz); camTgt.points[CAMK.length - 1].set(.1, 0, tz); }
-  function topness(p) { return smooth(seg(p, .82, .95)); }
-  function narrow(p) { return smooth(seg(p, .9, .96)); }
-  /* a camera orbiting a ground point at a pitch and distance, with that point drawn at screen fraction (fx, fy) */
-  function orbit(c, tx, tz, pitch, dist, upT, fx, fy, w, h) {
-    c.position.set(tx, dist * Math.sin(pitch), tz + dist * Math.cos(pitch)); c.up.copy(UP1).lerp(UP0, upT).normalize(); c.lookAt(tx, 0, tz);
-    c.setViewOffset(w, h, w / 2 - fx * w, h / 2 - fy * h, w, h); }
-  /* the three-quarter keys were framed for landscape: on narrow screens, back the camera off along its view
-     until the field (±13.5 units across, with margin) fits the width, and centre it */
-  var tmpK = new THREE.Vector3();
-  function fitWidth(pos, tgt, amount) { var a = cam.aspect || 1.6, t = Math.tan((cam.userData.fov0 || 32) * Math.PI / 360), d = pos.distanceTo(tgt), half = d * t * a, k = Math.max(1, 13.5 / half);
-    if (a < 1) { var sx = (.1 - tgt.x) * amount; tgt.x += sx; pos.x += sx; }
-    k = lerp(1, k, amount); tmpK.subVectors(pos, tgt).multiplyScalar(k); pos.copy(tgt).add(tmpK); }
-  function camAt(p) {
-    var size = R.getSize(new THREE.Vector2()), f0 = cam.userData.fov0 || 32;
-    if (p < CAMK[0][0]) {   /* the hand-off: from the page walk's pose into the field */
-      var b = smooth(seg(p, 0, CAMK[0][0]));
-      tmpE.set(ENTRY[0], POSE.dist * Math.sin(PITCH), ENTRY[1] + POSE.dist * Math.cos(PITCH)); tmpF.set(ENTRY[0], 0, ENTRY[1]);
-      var kp = new THREE.Vector3(CAMK[0][1][0], CAMK[0][1][1], CAMK[0][1][2]), kt = new THREE.Vector3(CAMK[0][2][0], CAMK[0][2][1], CAMK[0][2][2]); fitWidth(kp, kt, 1);
-      cam.position.copy(tmpE).lerp(kp, b); tmpT.copy(tmpF).lerp(kt, b);
-      cam.up.copy(UP0); if (cam.fov !== f0) { cam.fov = f0; cam.updateProjectionMatrix(); } cam.lookAt(tmpT); cam.userData.dolly = 1;
-      if (b < 1) cam.setViewOffset(size.x, size.y, (size.x / 2 - POSE.fx * size.x) * (1 - b), (size.y / 2 - POSE.fy * size.y) * (1 - b), size.x, size.y); else cam.clearViewOffset();
-      return; }
-    cam.clearViewOffset();
-    var u = camParam(p); camPos.getPoint(u, tmpP); camTgt.getPoint(u, tmpT); fitWidth(tmpP, tmpT, 1 - topness(p)); cam.up.copy(UP0).lerp(UP1, topness(p)).normalize();
-    /* near-orthographic at the flat end: dolly back while the lens narrows, same framing */
-    var fov = lerp(f0, 2.4, narrow(p)), d = Math.tan(f0 * Math.PI / 360) / Math.tan(fov * Math.PI / 360);
-    tmpP.sub(tmpT).multiplyScalar(d).add(tmpT); cam.userData.dolly = d; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
-    cam.position.copy(tmpP); cam.lookAt(tmpT); }
-
-  /* ── the page walk: the logo's dot rolls out on its own, seen flat from above; a little more scroll tilts the view
-        and your ant was there all along, pushing it, standing on the logo. It rolls the dot down the left side. ── */
-  var c2d = document.getElementById('cx-ant2d'), R2 = live ? new THREE.WebGLRenderer({ canvas: c2d, antialias: true, alpha: true }) : null;
-  var s2 = new THREE.Scene(), oc = new THREE.PerspectiveCamera(32, 16 / 9, 1, 6000);
-  var amb2 = new THREE.AmbientLight(0xffffff, 1), hemi2 = new THREE.HemisphereLight(0xE4EFE2, 0x0E1710, 0), sun2 = new THREE.DirectionalLight(0xF2F7EF, 0), rim2 = new THREE.DirectionalLight(0xD3DAE2, 0);
-  sun2.position.set(30, 70, 25); sun2.castShadow = true; sun2.shadow.mapSize.set(1024, 1024); var sc2 = sun2.shadow.camera; sc2.left = -8; sc2.right = 8; sc2.top = 8; sc2.bottom = -8; sc2.near = 10; sc2.far = 200; sun2.shadow.bias = -.0008; sun2.shadow.radius = 4;
-  rim2.position.set(-40, 25, -50); [amb2, hemi2, sun2, rim2].forEach(function (l) { s2.add(l); });
-  var catcher = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0 })); catcher.rotation.x = -Math.PI / 2; catcher.receiveShadow = true; s2.add(catcher);
-  var pAnt = A3.buildAnt(A3.rimMat(), 'teardrop'); pAnt.scale.setScalar(ANT_S); var pAntG = new THREE.Group(); pAntG.add(pAnt); s2.add(pAntG);
-  var antMat = pAnt.userData.mat; antMat.transparent = true;
-  var pBall = K.makeBall('gmail', 'small', { mode: BALL_MODE }); pBall.userData.ball.scale.setScalar(TASK_R); K.washBall(pBall, 1); s2.add(pBall);
-  if (R2) { R2.setPixelRatio(DPR); R2.setClearColor(0x000000, 0); R2.shadowMap.enabled = true; R2.shadowMap.type = THREE.PCFSoftShadowMap; }
-  var proto = document.getElementById('cx-proto'), stage = proto.querySelector('.cx-stage'), logo = document.getElementById('cxLogo');
-  var geo = {}, ROLL = [];
-  function tiltAt(s) { return smooth(seg(s, .025, .11)); }
-  function pathAt(s) {   /* the ball's page position (px, page coords) */
-    var x = s < .12 ? lerp(geo.dot.x, geo.gutter, smooth(s / .12)) : s < .62 ? geo.gutter : lerp(geo.gutter, geo.xE, smooth((s - .62) / .38));   /* down the left side, then in toward the field as it arrives */
-    var y = s * geo.stageTop + lerp(geo.dot.y, geo.yE, s);
-    return { x: x, y: y }; }
-  function layout() {
-    var W = innerWidth, H = innerHeight, f0 = cam.userData.fov0 || 32;
-    geo.W = W; geo.H = H; geo.stageTop = proto.getBoundingClientRect().top + scrollY;
-    var svg = logo.getBoundingClientRect(), vb = 24 / svg.height;   /* lockup viewBox is 70.25 × 24 */
-    geo.dot = { x: svg.left + (19.37 - 1.63) / vb, y: svg.top + scrollY + 4.13 / vb, r: 3 / vb };
-    geo.K = geo.dot.r / TASK_R;                                   /* px per unit: the rolling ball is exactly the logo's dot */
-    geo.gutter = Math.max(22, svg.left * .5); geo.xE = W * (W < H ? .3 : .34); geo.yE = H * .26;   /* it meets the field here, near the action */
-    POSE.dist = H / (2 * geo.K * Math.tan(f0 * Math.PI / 360)); POSE.fx = geo.xE / W; POSE.fy = geo.yE / H;
-    /* precompute the roll: world motion per page px (foreshortened by the current tilt), heading, gait distance, ball orientation */
-    var N = 600, q = new THREE.Quaternion(), ax = new THREE.Vector3(), dq = new THREE.Quaternion(), prev = pathAt(0), dist = 0, h = Math.PI * .75; ROLL = [];
-    for (var i = 0; i <= N; i++) { var si = i / N, P = pathAt(si), pitch = lerp(Math.PI / 2, PITCH, tiltAt(si));
-      var dx = (P.x - prev.x) / geo.K, dz = (P.y - prev.y) / (geo.K * Math.sin(pitch)), d = Math.hypot(dx, dz);
-      if (d > 1e-6) { h = Math.atan2(dz, dx); ax.set(dz, 0, -dx).normalize(); dq.setFromAxisAngle(ax, d / TASK_R); q.premultiply(dq); dist += d; }
-      ROLL.push({ h: h, q: q.clone(), dist: dist }); prev = P; }
-    /* the field continues from the same roll: same orientation, same gait */
-    task.q0 = ROLL[N].q.clone(); task.plan.forEach(function (it) { if (it.type === 'roll') it.q = rollTable(task.q0, task.r, it.t); }); Y.d0 = dist;
-    oc.fov = f0; oc.aspect = W / H; oc.updateProjectionMatrix();
-    if (R2) R2.setSize(W, H, false);
-  }
-  var dotAway = false;
-  function setDotAway(v) { if (v === dotAway) return; dotAway = v; logo.classList.toggle('dot-away', v); if (!v) { logo.classList.remove('dot-settle'); requestAnimationFrame(function () { logo.classList.add('dot-settle'); setTimeout(function () { logo.classList.remove('dot-settle'); }, 320); }); } }
-  function draw2d(scr, s) {
-    var i = Math.round(clamp(s) * (ROLL.length - 1)), R0 = ROLL[i], P = pathAt(s), t = tiltAt(s), pitch = lerp(Math.PI / 2, PITCH, t);
-    /* the ball sits at the origin; the camera orbits it and draws it at its page position */
-    /* while the timeline catches up after a fast scroll, the ant stays on screen and hurries; it never slides out of view */
-    orbit(oc, 0, 0, pitch, POSE.dist, t, P.x / geo.W, Math.min(.9, Math.max(.05, (P.y - scr) / geo.H)), geo.W, geo.H);
-    pBall.position.set(0, TASK_R, 0); pBall.userData.ball.quaternion.copy(R0.q);
-    var back = TASK_R + HEAD + GAP; pAntG.position.set(-Math.cos(R0.h) * back, 0, -Math.sin(R0.h) * back); pAntG.rotation.y = -R0.h;
-    A3.poseAnt(pAnt, { phase: R0.dist / 2.6, push: 1, stand: 0, antUp: 0 });
-    antMat.opacity = t; pAnt.userData.eyes.forEach(function (e) { e.visible = t > .6; }); pAntG.visible = t > .01;   /* it was always there: the tilt reveals it */
-    amb2.intensity = 1 - t; hemi2.intensity = .5 * t; sun2.intensity = .95 * t; rim2.intensity = .25 * t; catcher.material.opacity = .32 * t;
-    sun2.target.position.set(0, 0, 0); sun2.position.set(30, 70, 25);
-    R2.render(s2, oc);
-  }
-
-  /* ── render the stage at p ── */
-  var ctaEl = document.getElementById('cxCta'), capWrap = document.getElementById('cxCapWrap'), capEl = document.getElementById('cxCap'), copyMode = 'orig', capOn = null;
-  function render(p, youVisible) {
-    var t = performance.now() / 1000;
-    var lit = 1 - seg(p, .95, .97), flat = seg(p, .95, .97), wash = smooth(seg(p, .9, .95));
-    amb.intensity = 0; hemi.intensity = .5 * lit; sun.intensity = .95 * lit; rim.intensity = .25 * lit;
-    spot.intensity = 1.1 * seg(p, .78, .9) * lit;   /* lights go to 0 in the flat end; the dot's extra brightness then settles back to #6FA585 */
-    balls.forEach(function (B) {
-      var s = ballState(B, p), b = B.b; b.visible = s.vis && (B !== task || youVisible !== false); b.position.set(s.x, s.y, s.z); if (s.q) b.userData.ball.quaternion.copy(s.q);
-      var m = b.userData.mat, g = s.rest ? smooth(s.rest) : 0;
-      if (B.isPick) g = seg(p, .78, .82);
-      var cP = cPick.clone().lerp(cGreen, seg(p, .965, .995)); m.color.copy(cMist).lerp(B.isPick ? cP : cGreen, g);
-      var kept = s.rest > 0 || (B.isPick && p > .78);
-      if (kept && flat > 0) { m.color.copy(B.isPick ? cP : cGreen).multiplyScalar(1 - flat); m.emissive.copy(B.isPick ? cP : cGreen); m.emissiveIntensity = flat; } else m.emissiveIntensity = 0;
-      K.washBall(b, B === task ? 1 : wash);   /* the task is the logo's plain dot */
-    });
-    ['A2', 'B2', 'B3', 'C2'].forEach(function (id) { var r = restBy[id], h = holes[id], k = r ? 1 - seg(p, r.p0 + (r.p1 - r.p0) * .4, r.p1) : 1;
-      h.userData.frame.scale.set(Math.max(k, .001), 1, Math.max(k, .001)); h.userData.frame.visible = k > .01; });
-    marks.forEach(function (M) { var B = M.B, s = ballState(B, p), show = M.when(p) * (1 - wash); M.s.visible = show > .01 && s.vis; M.s.material.opacity = show; M.s.position.set(B.b.position.x, B.b.position.y + B.r + .95, B.b.position.z); });
-    Object.keys(holes).forEach(function (id) { var on = 0; (dropsBy[id] || []).forEach(function (d) { on = Math.max(on, seg(p, d.p0, d.p0 + .01) * (.5 + .5 * (1 - seg(p, d.p1, d.p1 + .04)))); }); K.powerHole(holes[id], t, on * (1 - flat)); });
-    actors.forEach(function (A) {
-      var s = antState(A, p), a = antState(A, clamp(p - .002)), b = antState(A, clamp(p + .002)), sp = Math.hypot(b.x - a.x, b.z - a.z);
-      A.g.position.set(s.x, 0, s.z); A.g.rotation.y = -headingAt(A, p);
-      A3.poseAnt(A.a, { phase: (s.dist + (A === Y && planAt(Y, p) === Y.plan[0] ? A.d0 : 0)) / 2.6, push: s.push, stand: A === Y && p < .02 ? 0 : 1 - clamp(sp / .03), antUp: Math.sin(t * 2 + s.x) * .12 });
-      var lastP = A.plan[A.plan.length - 1].p1;
-      A.g.visible = (A === Y ? youVisible !== false : p >= A.plan[0].p0 - .004) && p <= lastP + .002;   /* ants walk in from beyond the frame and walk out of it; none waits or freezes in view */
-    });
-    Object.keys(holes).forEach(function (id) { var h = holes[id]; h.userData.frame.material.emissive.copy(cGreen); h.userData.frame.material.emissiveIntensity = flat; });
-    pitMats.forEach(function (m) { m.emissive.copy(cForest); m.emissiveIntensity = flat; });
-    ground.material.emissive.copy(cForest); ground.material.emissiveIntensity = flat;
-    camAt(p); scene.fog.density = .011 * lit * seg(p, .04, .14) / cam.userData.dolly; R.render(scene, cam);
-    var txt = p >= .97 ? LINES[copyMode] : (p > .2 && p < .34) ? BEATS[0] : (p > .6 && p < .78) ? BEATS[1] : '', st = txt + (p >= .97);
-    if (st !== capOn) { capOn = st; if (txt) capEl.textContent = txt; capWrap.classList.toggle('on', !!txt); capWrap.classList.toggle('end', p >= .97); ctaEl.tabIndex = p >= .97 ? 0 : -1; }
-  }
-
-  /* ── overlap check (console): ants never overlap, ants never touch others' balls, balls never overlap ── */
-  window.__overlap = function () { var issues = [];
-    for (var p = 0; p <= 1; p += .002) {
-      var live_ = function (A) { return p >= A.plan[0].p0 - .004 && p <= A.plan[A.plan.length - 1].p1 + .002; };   /* only ants on screen count */
-      var as = actors.map(function (A) { return { n: A.name, s: antState(A, p), on: live_(A) }; }), bs = balls.map(function (B, i) { return { n: 'ball' + i, s: ballState(B, p), r: B.r, B: B }; });
-      for (var i = 0; i < as.length; i++) for (var j = i + 1; j < as.length; j++) { var d = Math.hypot(as[i].s.x - as[j].s.x, as[i].s.z - as[j].s.z); if (d < BODY * .95 && as[i].on && as[j].on) issues.push([p.toFixed(3), 'ant', as[i].n, as[j].n, d.toFixed(2)]); }
-      for (i = 0; i < as.length; i++) for (j = 0; j < bs.length; j++) { var own = actors[i].plan.some(function (it) { return it.ball === bs[j].B && p >= it.p0 - .01; }) || (bs[j].B === task && actors[i] === Y);
-        if (own || !as[i].on || !bs[j].s.vis || bs[j].s.y < 0) continue; var d2 = Math.hypot(as[i].s.x - bs[j].s.x, as[i].s.z - bs[j].s.z); if (d2 < bs[j].r + 1.2) issues.push([p.toFixed(3), 'ant-ball', as[i].n, bs[j].n, d2.toFixed(2)]); }
-      for (i = 0; i < bs.length; i++) for (j = i + 1; j < bs.length; j++) { if (!bs[i].s.vis || !bs[j].s.vis || bs[i].s.y < 0 || bs[j].s.y < 0) continue; var d3 = Math.hypot(bs[i].s.x - bs[j].s.x, bs[i].s.z - bs[j].s.z); if (d3 < bs[i].r + bs[j].r) issues.push([p.toFixed(3), 'ball', bs[i].n, bs[j].n, d3.toFixed(2)]); }
-    } return issues; };
-  window.__bench = function () { var gl = R.getContext(), tt = [], px = new Uint8Array(4); for (var p = 0; p <= 1.0001; p += .01) { var t0 = performance.now(); render(p); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); tt.push(performance.now() - t0); } tt.sort(function (a, b) { return a - b; }); return { median: +tt[tt.length >> 1].toFixed(2), p95: +tt[Math.floor(tt.length * .95)].toFixed(2), max: +tt[tt.length - 1].toFixed(2) }; };
-  window.__png = function (p) { R.setPixelRatio(1); R.setSize(1280, 720, false); cam.aspect = 16 / 9; cam.userData.fov0 = 32; cam.updateProjectionMatrix(); fitEnd(); render(p); var u = R.domElement.toDataURL('image/png'); R.setPixelRatio(DPR); size(); return u; };
-
-  /* ── stills (phones, reduced motion, and the notes) ── */
-  function size() { var w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.userData.fov0 = w < h ? 46 : 32; cam.updateProjectionMatrix(); fitEnd(); }
-  var STILLS = [[.0, 'Your task arrives', '', 'The field opens flat, seen from straight above: eight square holes and your ant, outlined in pale green, carrying the logo\'s small dot.'],
-                [.3, 'Handled where it fits', BEATS[0], 'Your task has dropped into a hole: handled. More ants roll balls in from the edges, and two more drop into holes on the left.'],
-                [.62, 'Waiting for you', BEATS[1], 'Bigger balls rest on top of four holes too small for them, each with a pause mark, waiting for you, while the ants walk away.'],
-                [1, 'One thing in focus', LINES.orig, 'Seen from straight above: four solid circles form an F beside four square holes, and one dot sits at the top right. It is the Focus logo.']];
-  try {
-    R.setSize(1280, 720, false); cam.aspect = 16 / 9; cam.updateProjectionMatrix(); fitEnd(); var shots = [];
-    STILLS.forEach(function (s) { render(s[0]); shots.push(R.domElement.toDataURL('image/jpeg', .9)); });
-    var st = document.getElementById('cx-still'); st.src = shots[3]; st.alt = STILLS[3][3]; if (!live) { capEl.textContent = LINES.orig; capWrap.classList.add('on', 'end'); ctaEl.tabIndex = 0; }
-    for (var wp = 0; wp <= 1.0001; wp += .02) render(wp);   /* pre-warm every beat: no first-draw hitch mid-scroll */
-    render(0);
-  } catch (e) { console.warn('stills', e); }
-  if (!live) return;
-
-  /* ── one loop: a damped spring on the scroll position drives both the page walk and the stage ── */
-  var HOLD = .5, N = 6;
-  size(); layout();
-  var yS = scrollY, vS = 0, last = performance.now(), lastKey = '';
-  window.__snap = function () { yS = scrollY; vS = 0; lastKey = ''; };   /* test hook: skip the spring */
-  /* deep links (/#design-partner, old /#waitlist): the story only reaches its full height once it's laid out,
-     so the browser's own jump can land short or not at all. Re-apply the target, and skip the spring on the way down. */
-  function cxHash() { var id = location.hash && decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id); if (!t) return; t.scrollIntoView({ behavior: 'instant', block: 'start' }); window.__snap(); }
-  cxHash(); if (document.readyState !== 'complete') addEventListener('load', function () { requestAnimationFrame(cxHash); }, { once: true });
-  function stageP(y) { var span = proto.offsetHeight - innerHeight; return span > 0 ? clamp((y - geo.stageTop) / span * (N + HOLD) / N) : 0; }
-  (function loop(now) {
-    var dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; var target = scrollY, W = 9 + 7 * clamp(Math.abs(target - yS) / innerHeight);   /* a big fling: the timeline hurries to catch up */
-    for (var k = 0; k < 4; k++) { vS += (W * W * (target - yS) - 2 * W * vS) * dt / 4; yS += vS * dt / 4; }
-    if (Math.abs(target - yS) < .3 && Math.abs(vS) < 1) { yS = target; vS = 0; }
-    var s = clamp(yS / Math.max(1, geo.stageTop)), onPage = yS < geo.stageTop - .5 && scrollY < geo.stageTop - .5, p = stageP(yS);   /* past the field's top for real: the 2D layer never shows */
-    var key = yS.toFixed(1) + (now / 80 | 0);
-    if (key !== lastKey) { lastKey = key;
-      c2d.style.opacity = onPage && s > 0 ? 1 : 0; if (onPage) { draw2d(scrollY, s); setDotAway(s > .002 && s < .97); } else setDotAway(s > .002 && s < .97 && yS < geo.stageTop);
-      var r = proto.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) render(p, !onPage);
-    }
-    requestAnimationFrame(loop);
-  })(last);
-  addEventListener('resize', function () { size(); layout(); });
-  }
-})();
+  (function () { var n = document.querySelector('.nav'); function f() { n.classList.toggle('scrolled', scrollY > 4); } f(); addEventListener('scroll', f, { passive: true }); })();
 </script>
 <script src="/access.js" defer></script>
 <script src="/hit.js" defer></script>
