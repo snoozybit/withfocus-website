@@ -110,6 +110,7 @@ code,kbd{font-family:var(--mono)}
 .light .mk{fill:var(--green-deep)}.light .mk .fr{stroke:var(--green-deep)}
 .logo .wordmark{display:block;color:var(--on-dark)}
 .logo .mk-svg{width:32px;height:32px;display:block;overflow:visible;position:relative;top:1px}
+.logo .mk-img{width:30px;height:30px;display:block;border-radius:7px}
 
 /* Hero loop SVG */
 .agent-box{fill:var(--forest);stroke:rgba(200,217,196,.2);stroke-width:1.25}
