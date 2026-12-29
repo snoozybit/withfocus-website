@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Built by tools/legal-build.py from focus/docs/legal. Edit the drafts there, not this page. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy Policy · Focus</title>
+<meta name="description" content="What Focus collects, why, who processes it, how long it is kept, and your rights.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://withfocus.io/privacy">
+<meta property="og:title" content="Privacy Policy · Focus">
+<meta property="og:description" content="What Focus collects, why, who processes it, how long it is kept, and your rights.">
+<meta property="og:image" content="https://withfocus.io/assets/og-image.png">
+<link rel="canonical" href="https://withfocus.io/privacy">
+<link rel="icon" href="/assets/focus-app-icon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* Same ground, type and colours as the home page. */
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#141C17;--ink-2:#3E4A42;--mute:#6A756D;--line:#E5E1D7;--green:#3D7154;--green-deep:#2E5A42;--green-tint:#E8F0EA;
+  --body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:10px;font:600 14px var(--body);background:var(--green);color:#fff;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15),0 1px 2px rgba(20,28,23,.18)}
+.btn:hover{background:var(--green-deep)}
+.link{color:var(--green-deep);text-decoration:underline;text-decoration-color:rgba(61,113,84,.35);text-underline-offset:.2em}
+.link:hover{text-decoration-color:currentColor}
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:600 19px var(--body);letter-spacing:-.02em}
+.logo img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links .nl{padding:8px 12px;border-radius:8px;font-size:15px;color:var(--ink-2)}
+.nav-links .nl:hover{color:var(--ink);background:rgba(20,28,23,.04)}
+.nav-links .btn{margin-left:8px}
+@media (max-width:760px){.nav-links .nl.opt{display:none}}
+main{padding-block:clamp(40px,7vw,80px) 0}
+.doc{max-width:720px;margin-inline:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.tabs a{padding:6px 12px;border-radius:999px;font-size:14px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.tabs a:hover{color:var(--ink);background:rgba(20,28,23,.03)}
+.tabs a[aria-current]{background:var(--green-tint);color:var(--green-deep);box-shadow:none;font-weight:500}
+h1{font:700 clamp(34px,5vw,48px)/1.08 var(--body);letter-spacing:-.035em}
+.meta{margin-top:12px;font-size:14px;color:var(--mute)}
+.meta:empty{display:none}
+.card{margin-top:28px;background:var(--surface);border-radius:22px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 0 rgba(20,28,23,.04),0 12px 32px -18px rgba(20,28,23,.22)}
+.card>*+*{margin-top:14px}
+.card h2,.card h3{font:600 19px/1.3 var(--body);letter-spacing:-.015em;margin-top:30px}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+.card p,.card li{color:var(--ink-2)}
+.card b{color:var(--ink);font-weight:600}
+.card ul{padding-left:1.2em;display:grid;gap:6px}
+.card li::marker{color:var(--green)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);font-size:13.5px}
+td{color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+@media (max-width:560px){.card{padding:20px 16px}th,td{padding:10px 6px;font-size:13.5px}th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}}
+.note{margin-top:20px;font-size:14px;color:var(--mute)}
+footer{margin-top:clamp(64px,8vw,96px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+footer .f-l{display:flex;align-items:center;gap:10px}
+footer .f-l img{width:22px;height:22px;border-radius:6px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer nav a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Focus home"><img src="/assets/focus-app-icon-128.png" width="30" height="30" alt="">Focus</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nl opt" href="/product.html">Product</a>
+      <a class="nl opt" href="/#security">Security</a>
+      <a class="nl opt" href="/#faq">FAQ</a>
+      <a class="btn" href="/#get-started">Get started</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="doc">
+    <nav class="tabs" aria-label="Legal">
+      <a href="/terms" data-slug="terms">Terms</a><a href="/privacy" data-slug="privacy">Privacy Policy</a><a href="/subprocessors" data-slug="subprocessors">Sub-processors</a>
+    </nav>
+    <h1>Focus Privacy Policy</h1>
+    <p class="meta">Version: beta-2026-12 · Effective: 29 December 2026</p>
+    <div class="card">
+<p><b>Who we are:</b> Lalit Nankani Software Solution (OPC) Private Limited (CIN U62011RJ2023OPC090036), Rajasthan, India ("Focus", "we"). We are the data fiduciary / controller for your account data. For data your workspace puts into Focus, the workspace owner decides, and we process it for them.</p>
+<p><b>Grievance and privacy contact:</b> Lalit Nankani, <a class="link" href="mailto:lit@withfocus.io">lit@withfocus.io</a>. We reply within 7 days and resolve within 30.</p>
+<h3>What we collect</h3>
+<ul><li><b>Account:</b> name, email, workspace, sign-in and passkey records (public keys only).</li><li><b>Connections:</b> which tools you connect and the access tokens they give us, stored encrypted. Many connections can run only on your own computer, so their tokens never reach our servers.</li><li><b>Content you or your agents process:</b> messages, emails, documents, tasks and approvals that agents read or send to do the work you asked for.</li><li><b>Usage metadata:</b> which features and tools are used, when, whether calls succeed, timings. We use this to run and improve Focus. It doesn't include message or file content.</li><li><b>Website:</b> withfocus.io counts visits without cookies; we don't store IP addresses.</li></ul>
+<h3>Why we use it</h3>
+<p>To run Focus for you (the contract), keep it secure, fix problems, and tell you about changes. We don't sell your data, don't show ads and <b>don't use your content to train AI models</b>.</p>
+<h3>Who processes it (sub-processors)</h3>
+<p>Amazon Web Services (hosting, India region ap-south-1), Anthropic (AI models), Google, Slack, Microsoft, Meta, GitHub (only when you connect them), and Resend (email). The current list is at <a class="link" href="/subprocessors">withfocus.io/subprocessors</a>. Some are outside India; we use contractual safeguards for transfers.</p>
+<h3>How long we keep it</h3>
+<ul><li>Message and event content: 90 days, then deleted. Usage counts are kept longer without content.</li><li>Account data: while your account exists.</li><li>After you delete your account: 30 days in which you can change your mind, then permanent deletion (backups roll off within 30 more days).</li></ul>
+<h3>Your rights</h3>
+<p>You can see, export, correct and delete your data, and withdraw consent, from your account settings or by emailing <a class="link" href="mailto:lit@withfocus.io">lit@withfocus.io</a>. If you're in the EU/UK you also have GDPR rights (including objecting and complaining to your data protection authority); in India you can complain to the Data Protection Board after contacting us.</p>
+<h3>Security</h3>
+<p>Encryption in transit and at rest, encrypted secrets, passkey approvals for risky actions, least-privilege access, and logs of admin access to user data. If a breach affects you, we'll tell you and the authorities as the law requires.</p>
+<h3>Children</h3>
+<p>Focus is not for anyone under 18.</p>
+<h3>Changes</h3>
+<p>We'll tell you about material changes before they apply.</p>
+    </div>
+    <p class="note">Questions about this page? Write to <a class="link" href="mailto:lit@withfocus.io">lit@withfocus.io</a>.</p>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© 2026 Focus. Focus is a product of Lalit Nankani Software Solution (OPC) Private Limited (CIN U62011RJ2023OPC090036).</span></div>
+    <nav aria-label="Footer"><a href="/product.html">Product</a><a href="/#security">Security</a><a href="/#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
+  </div>
+</footer>
+<script>document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.slug === 'privacy') a.setAttribute('aria-current', 'page'); });</script>
+</body>
+</html>

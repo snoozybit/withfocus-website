@@ -123,12 +123,17 @@
     function valid(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     function clearInvalid() { input.removeAttribute('aria-invalid'); help.className = 'hint'; help.textContent = HELP; }
     input.addEventListener('input', function () { if (input.getAttribute('aria-invalid')) clearInvalid(); });
+    /* Sign-up needs the Terms and Privacy box ticked (the box is also required for a no-JS post). */
+    var agree = document.getElementById('su-agree'), agreeL = document.getElementById('su-agree-l');
+    if (agree) agree.addEventListener('change', function () { if (agree.checked) { agreeL.classList.remove('bad'); agree.removeAttribute('aria-invalid'); if (help.className === 'err' && !input.getAttribute('aria-invalid')) { help.className = 'hint'; help.textContent = HELP; } } });
     form.addEventListener('submit', function (e) {
       e.preventDefault(); fail.hidden = true;
       var v = input.value.trim();
       if (!valid(v)) { input.setAttribute('aria-invalid', 'true'); help.className = 'err'; help.textContent = "That doesn't look like an email address."; input.focus(); return; }
-      clearInvalid(); btn.disabled = true; btn.innerHTML = 'Getting started<span class="pull" aria-hidden="true"><i></i><i></i><i></i></span>';
-      var body = { email: v, _gotcha: form.elements._gotcha.value };
+      clearInvalid();
+      if (agree && !agree.checked) { agreeL.classList.add('bad'); agree.setAttribute('aria-invalid', 'true'); help.className = 'err'; help.textContent = 'Tick the box to agree to the Terms and Privacy Policy.'; agree.focus(); return; }
+      btn.disabled = true; btn.innerHTML = 'Getting started<span class="pull" aria-hidden="true"><i></i><i></i><i></i></span>';
+      var body = { email: v, agree: agree ? agree.value : undefined, _gotcha: form.elements._gotcha.value };
       fetch(JOIN, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var er = new Error(d.error || ''); er.status = r.status; throw er; } }); })
         .then(function () {

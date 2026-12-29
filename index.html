@@ -304,6 +304,16 @@ button{font:inherit;color:inherit}
 @media (max-width:460px){.form .row{flex-direction:column;align-items:stretch}}
 .hint{font-size:13.5px;color:var(--mute)}
 .err{font-size:13.5px;color:var(--bad)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink-2);cursor:pointer}
+.agree input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:var(--green);cursor:pointer}
+.agree.bad{color:var(--bad)}.agree.bad input{outline:2px solid var(--bad);outline-offset:1px;border-radius:3px}
+.consent{font-size:13.5px;color:var(--mute)}
+.consent summary{cursor:pointer;width:max-content;max-width:100%;color:var(--green-deep);text-decoration:underline;text-decoration-color:rgba(61,113,84,.35);text-underline-offset:.2em;list-style:none}
+.consent summary::-webkit-details-marker{display:none}
+.consent[open] summary{margin-bottom:8px}
+.consent-body{display:grid;gap:8px;padding:14px 16px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.consent-body ul{padding-left:1.1em;display:grid;gap:4px}
+.consent-body b{color:var(--ink);font-weight:600}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
 .su-step{display:grid;gap:6px}
 .su-step b{font:600 19px var(--body);letter-spacing:-.015em}
@@ -579,6 +589,14 @@ footer nav a:hover{color:var(--ink)}
             <div class="field"><label for="su-email">Work email</label><input class="input" id="su-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" aria-describedby="su-help"></div>
             <button class="btn btn-primary" type="submit" id="su-btn">Get started</button>
           </div>
+          <label class="agree" id="su-agree-l"><input type="checkbox" id="su-agree" name="agree" value="beta-2026-12" required><span>I agree to the <a class="link" href="/terms" target="_blank" rel="noopener">Terms</a> and <a class="link" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <details class="consent"><summary>What Focus does with your data</summary><div class="consent-body"><!-- legal:consent -->
+<p>Lalit Nankani Software Solution (OPC) Pvt Ltd ("Focus") will use:</p>
+<ul><li><b>your name, email and sign-in records</b> to create and secure your account;</li><li><b>the content of tools you choose to connect</b> (messages, emails, files, calendar) only to do the work you ask your agents to do, and only while you keep them connected;</li><li><b>usage counts</b> (which features you use, whether they work) to run and improve Focus, never the content itself.</li></ul>
+<p>We don't sell your data, don't show ads and don't train AI models on your content. Message content is deleted after 90 days.</p>
+<p>You can <b>withdraw consent, export or delete your data</b> at any time in Settings → Account, or by emailing <a class="link" href="mailto:lit@withfocus.io">lit@withfocus.io</a> (grievance contact: Lalit Nankani). You can also complain to the Data Protection Board of India.</p>
+<p><a class="link" href="/privacy">Privacy Policy</a> · <a class="link" href="/terms">Terms</a></p>
+<!-- /legal:consent --></div></details>
           <p class="hint" id="su-help">Next, you'll confirm it with a code on Focus sign-in.</p>
           <p class="err" id="su-fail" role="alert" hidden></p>
         </form>
@@ -606,8 +624,8 @@ footer nav a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© 2026 Focus. Focus is a product of Lalit Nankani Software Solution OPC Private Limited.</span></div>
-    <nav aria-label="Footer"><a href="/product.html">Product</a><a href="#security">Security</a><a href="#faq">FAQ</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
+    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© 2026 Focus. Focus is a product of Lalit Nankani Software Solution (OPC) Private Limited (CIN U62011RJ2023OPC090036).</span></div>
+    <nav aria-label="Footer"><a href="/product.html">Product</a><a href="#security">Security</a><a href="#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
   </div>
 </footer>
 
