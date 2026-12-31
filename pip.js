@@ -1,25 +1,25 @@
-/* pip.js: how Pip, the Focus ant, MOVES. Its look (sprite, poses, idle moments) is in pip-look.js.
+/* pip.js: how Peep, the Focus ant, MOVES. Its look (sprite, poses, idle moments) is in pip-look.js.
    - Lives in a page-sized overlay with pointer-events:none, so it never blocks a click.
    - Moves only while the reader scrolls (and may finish its last few steps). It walks along the page margin and
      along element edges, never across text, with the walk cycle for its direction (up, down or sideways), so its
      face stays upright. Its soft contact shadow is painted in the Flow frames. At each stop it does a small thing that fits the section.
    - Every change between poses is soft: the new Flow frame crossfades in and lands with a small settle; to peek,
-     Pip slides down behind the card's edge and rises back up before walking off. Only the walk cycle swaps frames.
+     Peep slides down behind the card's edge and rises back up before walking off. Only the walk cycle swaps frames.
    - Stopped, it plays a random cute moment every few seconds (blink and idle most often, never the same twice in
      a row) and curls up asleep after a long quiet spell.
    - Hidden below 760px. With prefers-reduced-motion it stands still by the sign-up card.
-   - "Hide Pip" sits in the footer links and is remembered in localStorage (focus.pipHidden). No dependencies.
+   - "Hide Peep" sits in the footer links and is remembered in localStorage (focus.pipHidden). No dependencies.
    - Other scripts can ask it to wave: document.dispatchEvent(new CustomEvent('focus:pip-wave')). */
 (() => {
   'use strict';
   const L = window.FocusPipLook; if (!L) return;
   const KEY = 'focus.pipHidden', SZ = L.size, P = L.poses, [FX, FY] = L.feet;
   const wide = matchMedia('(min-width: 760px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const FADE = 220, SLEEP_FADE = 800, PEEK_MS = 340, PEEK = L.peekDepth || 12;   // soft changes between poses, in ms; how far Pip sinks to peek, px
+  const FADE = 220, SLEEP_FADE = 800, PEEK_MS = 340, PEEK = L.peekDepth || 12;   // soft changes between poses, in ms; how far Peep sinks to peek, px
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   let hidden = false; try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
-  // Stops, top to bottom. Pip's feet stand at fx/fy of the element (fy 0 = on its top edge), plus dx.
+  // Stops, top to bottom. Peep's feet stand at fx/fy of the element (fy 0 = on its top edge), plus dx.
   // look: which way it faces there. pose: what it does on arrival. narrow: replaces the stop when there's no margin.
   const STOPS = [
     { sel: '.stage .app', fx: .07, look: 1, pose: 'peek', hold: 3400 },                  // peeks over the inbox's edge
@@ -50,7 +50,7 @@
     const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
     const layer = document.createElement('div'); layer.className = 'pip-layer'; layer.setAttribute('aria-hidden', 'true');
     const pip = document.createElement('div'); pip.className = 'pip';
-    const clip = document.createElement('div'); clip.className = 'pip-clip';           // cuts Pip off at a card's edge when it peeks
+    const clip = document.createElement('div'); clip.className = 'pip-clip';           // cuts Peep off at a card's edge when it peeks
     const inner = document.createElement('div'); inner.className = 'pip-in';           // slides down behind the edge and back up
     const sq = document.createElement('div'); sq.className = 'pip-sq';                 // the small settle when a pose lands
     const fr = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'pip-f'; sq.appendChild(d); return d; });
@@ -172,13 +172,13 @@
       const dt = clamp((now - last) / 1000, 0, .05); last = Math.max(last, now);
       const since = now - lastScroll, scrolling = since < 260;
       if (scrolling) goTo(pick());
-      if (!scrolling && route.length) {                                    // stopped while Pip was out of view: it is simply there
+      if (!scrolling && route.length) {                                    // stopped while Peep was out of view: it is simply there
         const vy = ay - scrollY;
         if (vy < -30 || vy > innerHeight + 30 || ax < -30 || ax > vw() + 30) { const t = stops[idx]; route = []; ax = t.x; ay = t.y; arrive(t); }
       }
-      // after the reader stops, Pip may finish its last few steps, so it is never left in the middle of the margin
+      // after the reader stops, Peep may finish its last few steps, so it is never left in the middle of the margin
       const left = route.length ? remaining() : 0, finishing = !scrolling && since < 2200 && route.length > 0 && left < 800;
-      if (now < holdUntil) { requestAnimationFrame(tick); return; }      // let Pip rise from a peek before it walks off
+      if (now < holdUntil) { requestAnimationFrame(tick); return; }      // let Peep rise from a peek before it walks off
       if ((scrolling || finishing) && route.length) {
         const t = stops[idx], vh = innerHeight, sy = scrollY, edge = x => (x < vw() / 2 ? -40 : vw() + 40);
         if (ay - sy < -40 && t.y > ay) { if (gutter != null) { ax = gutter; ay = sy - 40; route = [{ x: gutter, y: t.y }, { x: t.x, y: t.y }]; } else route = [{ x: edge(t.x), y: t.y, jump: true }, { x: t.x, y: t.y }]; }
@@ -217,7 +217,7 @@
     }
     function show() {
       layer.style.display = hidden ? 'none' : '';
-      btn.innerHTML = '<i aria-hidden="true"></i>' + (hidden ? 'Show Pip' : 'Hide Pip');
+      btn.innerHTML = '<i aria-hidden="true"></i>' + (hidden ? 'Show Peep' : 'Hide Peep');
       btn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
     }
     btn.addEventListener('click', () => {

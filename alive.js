@@ -4,7 +4,7 @@
    3. One dot leads the way: a thin line on the right with the focus dot, linking the sections as you scroll.
    4. A chat that types itself, then hands the work to an agent.
    5. A passkey ring that fills as you scroll through the security section.
-   6. The queue ticket on the sign-up card fills in, and Pip waves (no queue number: there is none to show).
+   6. The queue ticket on the sign-up card fills in, and Peep waves (no queue number: there is none to show).
    Animations run only while on screen. With prefers-reduced-motion, everything shows in its final state. */
 (() => {
   'use strict';
@@ -167,7 +167,7 @@
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
   }
 
-  /* 6: the queue ticket, and Pip waves */
+  /* 6: the queue ticket, and Peep waves */
   const qt = $('#qt');
   if (qt && !still) {
     qt.classList.add('js');

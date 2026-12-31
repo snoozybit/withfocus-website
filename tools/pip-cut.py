@@ -1,4 +1,4 @@
-# Cuts Pip's frames out of the Flow sheets into assets/pip/pip-sprite.webp, one row of square frames.
+# Cuts Peep's frames out of the Flow sheets into assets/pip/pip-sprite.webp, one row of square frames.
 # Sheets (focus/docs/brand/mascot): pip-cute-walk-4dir.png (walk up, down, side; 4 each) and
 # pip-cute-idle-v2.png (12 idle moments). Labels are cropped off; the flat background becomes transparent
 # with a soft edge (side walk frames all face right; idle moments face left); props that belong to a pose (sparkles, cup, card, dot, zzz) stay.
@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 SRC = '/Users/lit/withfocus/focus/docs/brand/mascot/'
 OUT = sys.argv[1]
 BOX = 88           # frame size at 2x (44px on screen)
-SCALE = .515       # sheet px -> 2x px (Pip is about 120px tall on the sheets -> about 31px on screen)
+SCALE = .515       # sheet px -> 2x px (Peep is about 120px tall on the sheets -> about 31px on screen)
 FEET = 79          # where the feet stand in a frame (2x px from the top)
 # Walk frames kept per direction: Flow drew each frame a little differently, so the ones whose head and body
 # are far off the first frame are left out (down3 and down4 turn the head; side1 was drawn facing left).
@@ -40,11 +40,11 @@ def cutout(c):
             ap[x, y] = max(0, min(255, int((d - 4) / 14 * 255)))
     a = a.filter(ImageFilter.GaussianBlur(.6))
     o = c.convert('RGBA'); o.putalpha(a); return o
-def body(o):        # the thick part of Pip (legs, antennae and small props eroded away)
+def body(o):        # the thick part of Peep (legs, antennae and small props eroded away)
     m = o.getchannel('A').point(lambda v: 255 if v > 200 else 0).filter(ImageFilter.MinFilter(11))
     return m.getbbox(), o.getchannel('A').point(lambda v: 255 if v > 90 else 0).getbbox()
 from PIL import ImageChops, ImageStat
-def feat(o):        # Pip's shading on black, for matching
+def feat(o):        # Peep's shading on black, for matching
     bg = Image.new('RGBA', o.size, (0, 0, 0, 255)); bg.alpha_composite(o); return bg.convert('L')
 def shift(o, s, dx, dy, cx, cy):   # scale by s about (cx, cy), then move by (dx, dy)
     r = o.resize((round(o.width * s), round(o.height * s)), Image.BICUBIC)
