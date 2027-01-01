@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Builds the site's legal pages from the drafts in the Focus repo, so the legal text lives in one place.
 
-  Source (edit these):  focus/docs/legal/terms-beta.md, privacy.md, subprocessors.md, consent-notice.md
+  Source (edit these):  focus/docs/legal/subprocessors.md, consent-notice.md
+  Pinned (never edit):  focus/internal/beta/notices/terms-<VERSION>.txt and privacy-<VERSION>.txt, the exact
+                        text the server's consent ledger stores for that version. /terms and /privacy show
+                        it word for word (B-34); a text change is a new version on the server first.
   Output (don't edit):  terms.html, privacy.html, subprocessors.html, and the consent notice inside
                         index.html between <!-- legal:consent --> and <!-- /legal:consent -->
 
@@ -13,6 +16,8 @@ import html, os, re, sys
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/Users/lit/withfocus/focus/docs/legal'
+NOTICES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(SRC))), 'internal', 'beta', 'notices')
+VERSION = 'beta-2027-01-draft'  # beta.TermsVersion and beta.PrivacyVersion in the Focus server
 EFFECTIVE = '29 December 2026'
 COMPANY = 'Lalit Nankani Software Solution (OPC) Private Limited (CIN U62011RJ2023OPC090036)'
 
@@ -59,23 +64,50 @@ def check(name, text):
     left = re.findall(r'\[[^\]]*\]', visible)
     if left: sys.exit(f'{name}: placeholders left: {left}')
 
+def words(t):
+    return ' '.join(t.split())
+
+def page_text(page):
+    """The words a reader sees from the draft line (or h1) to the end of the card."""
+    m = re.search(r'(<p class="draft">|<h1>).*?</div>\s*<p class="note">', page, re.S)
+    t = re.sub(r'</(p|h\d|li|tr)>', '\n', m.group(0))
+    t = html.unescape(re.sub(r'<[^>]+>', '', t))
+    return words(t.replace('Questions about this page?', ''))
+
+def ledger_text(txt):
+    """The pinned notice without its markdown marks (# headings, - bullets)."""
+    return words('\n'.join(re.sub(r'^(#{1,3} |- )', '', l) for l in txt.splitlines()))
+
 PAGE = open(os.path.join(SITE, 'tools', 'legal-page.html')).read()
 pages = [('terms', 'terms-beta.md', 'Terms', 'The terms for using Focus during the private beta.'),
          ('privacy', 'privacy.md', 'Privacy Policy', 'What Focus collects, why, who processes it, how long it is kept, and your rights.'),
          ('subprocessors', 'subprocessors.md', 'Sub-processors', 'The companies that process data for Focus, what for and where.')]
 for slug, src, title, desc in pages:
-    md = fix(open(os.path.join(SRC, src)).read())
+    pinned = None
+    if slug in ('terms', 'privacy'):
+        pinned = open(os.path.join(NOTICES, f'{slug}-{VERSION}.txt')).read()
+        banner, md = pinned.strip('\n').split('\n\n', 1)   # "BETA DRAFT. …" comes first in the ledger
+    else:
+        banner, md = '', fix(open(os.path.join(SRC, src)).read())
     first, rest = md.split('\n', 1)
     h1 = first.lstrip('# ').strip()
     meta = ''
     m = re.match(r'\s*(Version: .*)\n', rest)
-    if m: meta = m.group(1).replace(' · ', ' · '); rest = rest[m.end():]
+    if m: meta = m.group(1); rest = rest[m.end():]
     body = render(rest)
+    draft = f'<p class="draft">{inline(banner)}</p>\n    ' if banner else ''
     page = (PAGE.replace('{{title}}', html.escape(title)).replace('{{desc}}', html.escape(desc)).replace('{{slug}}', slug)
-            .replace('{{h1}}', inline(h1)).replace('{{meta}}', inline(meta)).replace('{{body}}', body).replace('{{company}}', COMPANY))
+            .replace('{{draft}}', draft).replace('{{h1}}', inline(h1)).replace('{{meta}}', inline(meta)).replace('{{body}}', body).replace('{{company}}', COMPANY))
     check(slug, page)
+    if pinned is not None:
+        # The page must say exactly what the ledger pinned: compare the words, draft line first.
+        want, got = ledger_text(pinned), page_text(page)
+        if got != want:
+            a, b = got.split(), want.split()
+            i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+            sys.exit(f'{slug}: page text differs from the ledger ({VERSION}) at word {i}: page {a[i:i+8]} vs ledger {b[i:i+8]}')
     open(os.path.join(SITE, slug + '.html'), 'w').write(page)
-    print('wrote', slug + '.html')
+    print('wrote', slug + '.html' + (f' (matches the ledger, {VERSION})' if pinned is not None else ''))
 
 # The consent notice shown beside the sign-up checkbox: only the notice itself (after the --- line), not its notes.
 md = fix(open(os.path.join(SRC, 'consent-notice.md')).read()).split('\n---\n', 1)[1]

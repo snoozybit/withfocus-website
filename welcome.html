@@ -102,14 +102,15 @@ footer nav a:hover{color:var(--ink)}
       <h2>Install <small>(about 15 minutes)</small></h2>
       <p>Run this in Terminal on your Mac:</p>
       <div class="cmd"><code id="install">curl -fsSL https://api.withfocus.io/install.sh | bash</code><button class="copy" type="button" data-copy="install" aria-label="Copy the install command"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
-      <p>then <code>focus setup</code>, which walks you through the rest.</p>
+      <p>It installs Focus and walks you through the rest.</p>
+      <p data-invite-note hidden>Your invite code <b data-invite-code></b> is already in the line, so there's nothing to type.</p>
       <p>Needs: a Mac, <a class="link" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a>, and your iPhone or Slack.</p>
       <p class="st-line" data-status-problem hidden><a class="st" href="/status" data-status><i class="st-dot" aria-hidden="true"></i><span><span data-status-text>Something's wrong: we're on it</span> · Install anyway: it picks up when we're back.</span></a></p>
     </li>
     <li class="step" data-visual="welcome-2">
       <span class="n">2</span>
       <h2>Connect your phone</h2>
-      <p>Get the iPhone app from the TestFlight link in your invite email, or pick Slack during setup.</p>
+      <p>Setup asks where you want to answer: Slack DM, or the <a class="link" href="https://api.withfocus.io/v1/apps/iphone">iPhone app</a> once its TestFlight invite reaches your email.</p>
     </li>
     <li class="step" data-visual="welcome-3">
       <span class="n">3</span>
@@ -141,6 +142,15 @@ footer nav a:hover{color:var(--ink)}
 </footer>
 
 <script>
+// B-37: /welcome?invite=ABCD-EFGH puts the code into the install line.
+(function () {
+  var m = /[?&]invite=([A-Za-z0-9-]{6,24})(?:&|$)/.exec(location.search);
+  if (!m) return;
+  var code = m[1].toUpperCase();
+  document.getElementById('install').textContent = 'curl -fsSL "https://api.withfocus.io/install.sh?invite=' + code + '" | bash';
+  document.querySelector('[data-invite-code]').textContent = code;
+  document.querySelector('[data-invite-note]').hidden = false;
+})();
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   var label = b.querySelector('span');
   b.addEventListener('click', function () {
