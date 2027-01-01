@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Focus: get your day back</title>
-<meta name="description" content="Get your day back. Focus handles the busywork and asks before anything important. Works with Claude Code, Cursor, Codex, Slack and Gmail.">
+<title>Focus: text your computer</title>
+<meta name="description" content="Text your computer. Focus does the work on your own Mac, with your own apps and logins, and asks before anything risky. You approve from your phone in one tap.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://withfocus.io/">
-<meta property="og:title" content="Get your day back. Focus handles the busywork and asks before anything important.">
-<meta property="og:description" content="For teams shipping with Claude Code, Cursor and Codex.">
+<meta property="og:title" content="Text your computer.">
+<meta property="og:description" content="Focus does the work on your own Mac and asks before anything risky. You approve from your phone in one tap.">
 <meta property="og:image" content="https://withfocus.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -70,15 +70,69 @@ button{font:inherit;color:inherit}
 .nav-links .btn{margin-left:8px}
 @media (max-width:760px){.nav-links .nl.opt{display:none}}
 
-/* hero */
-.hero{padding:clamp(56px,9vw,104px) 0 0;text-align:center}
-.hero h1{font:700 clamp(40px,6.4vw,72px)/1.02 var(--body);letter-spacing:-.045em;max-width:19ch;margin-inline:auto;text-wrap:balance}
-.hero h1 .h1-sub{display:block;max-width:26ch;margin:14px auto 0;font-size:.44em;line-height:1.15;letter-spacing:-.03em;color:var(--ink-2)}
-.hero .lead{margin:22px auto 0;max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
-.hero .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+/* hero: words left, the phone right (stacks on phones: words first, then the top of the phone) */
+.hero{padding:clamp(40px,7vw,88px) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+.hero h1{font:700 clamp(44px,6.6vw,80px)/1 var(--body);letter-spacing:-.045em;text-wrap:balance}
+.hero .lead{margin-top:22px;max-width:40ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hero .actions .btn{min-height:48px;padding:0 24px;font-size:16px}
-.works{margin-top:28px;font-size:14.5px;color:var(--mute)}
+.works{margin-top:24px;font-size:14.5px;color:var(--mute)}
 .works b{font-weight:500;color:var(--ink-2)}
+@media (max-width:480px){.hero h1{font-size:46px}.hero .lead{margin-top:16px;font-size:17px}.hero .actions{margin-top:22px}.works{margin-top:16px;font-size:13.5px}}
+
+/* the phone (a placeholder built from the real approval card; the Flow image replaces it) */
+.hero-vis{position:relative;display:grid;justify-items:center}
+.phone{position:relative;width:min(340px,100%);padding:14px 14px 22px;border-radius:46px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 7px var(--bg-2),inset 0 0 0 8px var(--line),var(--shadow-lg);overflow:hidden;text-align:left}
+.ph-bar{position:relative;display:flex;align-items:center;height:34px;padding:0 22px;font:600 13px var(--body)}
+.ph-bar i{position:absolute;left:50%;top:5px;width:92px;height:26px;margin-left:-46px;border-radius:999px;background:var(--ink)}
+.ph-head{display:flex;align-items:center;gap:8px;padding:10px 10px 14px;font-weight:600;font-size:16px}
+.ph-head img{border-radius:6px}
+.ph-head span{margin-left:auto;font:500 12px var(--body);color:#8A5A12;background:var(--amber-tint);border-radius:999px;padding:3px 9px}
+.phone .queue{display:grid;grid-template-columns:1fr;gap:10px;padding:0 4px}
+.phone .item b{font-size:16px}
+.phone .item p{font-size:13.5px}
+.phone .item .row{flex-wrap:wrap}
+.phone .item .row button.go{min-height:38px;padding:0 14px;font-size:13.5px}
+.phone .item .row span{min-height:38px}
+.ph-rest{display:grid;gap:8px;padding:16px 8px 4px}
+.ph-line{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.ph-line svg{width:15px;height:15px;color:var(--green);flex:none}
+.phone .pk{inset:0;border-radius:46px}
+.peep-bezel{position:absolute;top:-30px;left:calc(50% + min(170px,50%) - 64px);width:72px;height:72px;z-index:5;pointer-events:none}
+.hero-vis .note{margin-top:14px}
+
+/* how it works */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.step{display:grid;gap:8px;align-content:start;padding:28px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.step .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green-tint);color:var(--green-deep);font:600 15px var(--body);margin-bottom:6px}
+.step h3{font:600 22px/1.2 var(--body);letter-spacing:-.02em}
+.step p{color:var(--ink-2);font-size:15.5px}
+.step p.say{justify-self:start;margin-top:4px;padding:10px 13px;border-radius:14px;border-bottom-right-radius:5px;background:var(--green);color:#fff;font-size:15px;line-height:1.45}
+
+/* proof */
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.proofs{grid-template-columns:1fr}}
+.proof{display:grid;gap:10px;align-content:start;padding:24px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.proof svg{width:22px;height:22px;color:var(--green)}
+.proof blockquote{font:500 17px/1.4 var(--body);letter-spacing:-.01em}
+.proof figcaption{font:500 12px var(--mono);color:var(--mute)}
+
+/* for developers: one compact row */
+#developers{padding-top:clamp(48px,6vw,72px)}
+.devrow{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 26px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.dev-t{display:grid;gap:2px}
+.dev-t p:last-child{font-size:14.5px;color:var(--ink-2)}
+.dev-l{list-style:none;display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.dev-l a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:14px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.dev-l a:hover{color:var(--ink);box-shadow:inset 0 0 0 1px #BDB7A9}
+.dev-l svg{width:15px;height:15px;color:var(--green)}
+.devrow .more{font-size:14.5px;font-weight:500;color:var(--green-deep);white-space:nowrap}
+.devrow .more:hover{text-decoration:underline;text-underline-offset:.2em}
+.dev-l a{white-space:nowrap}
+@media (max-width:700px){.dev-l{flex-basis:100%}}
 
 /* the app window */
 .stage{position:relative;margin:clamp(48px,7vw,72px) auto 0;max-width:1040px}
@@ -262,7 +316,7 @@ button{font:inherit;color:inherit}
 .ill-relay .b.them small{color:var(--green-deep)}
 
 /* the security band */
-.trust{margin-top:clamp(80px,10vw,128px);padding:clamp(56px,7vw,88px) 0;background:var(--green-tint);border-block:1px solid var(--green-tint-2)}
+.trust{margin-top:clamp(72px,9vw,112px);padding:clamp(56px,7vw,88px) 0;background:var(--green-tint);border-block:1px solid var(--green-tint-2)}
 .trust-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:start}
 @media (max-width:860px){.trust-grid{grid-template-columns:1fr}}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -363,7 +417,7 @@ footer nav a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="/" aria-label="Focus home"><img src="/assets/focus-app-icon-128.png" width="30" height="30" alt="" decoding="async">Focus</a>
     <nav class="nav-links" aria-label="Main">
-      <a class="nl opt" href="/product.html">Product</a>
+      <a class="nl opt" href="#how">How it works</a>
       <a class="nl opt" href="#security">Security</a>
       <a class="nl opt" href="#faq">FAQ</a>
       <a class="nl" href="https://api.withfocus.io/" data-open-focus data-access-quiet>Sign in</a>
@@ -374,60 +428,41 @@ footer nav a:hover{color:var(--ink)}
 
 <main>
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      <h1 id="hero-h">Get your day back. <span class="h1-sub">Focus handles the busywork and asks before anything important.</span></h1>
-      <p class="lead">Messages, reviews and requests go to the right place on their own. You only see what needs your OK.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a>
-        <a class="btn btn-ghost" href="https://api.withfocus.io/" data-open-focus data-access-quiet>Open Focus</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-h">Text your computer.</h1>
+        <p class="lead">Focus does the work on your own Mac, with your own apps and logins, and asks before anything risky. You approve from your phone in one tap.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a>
+          <a class="btn btn-ghost" href="#how">How it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="works">Works with <b>Claude Code</b> · <b>Slack</b> · <b>WhatsApp</b> · <b>Gmail</b></p>
       </div>
-      <p class="works">Works with <b>Claude Code</b> · <b>Cursor</b> · <b>Codex</b> · <b>Slack</b> · <b>Gmail</b></p>
 
-      <div class="stage">
-
-        <div class="app" role="region" aria-label="Example Focus approvals inbox" id="app">
-          <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">api.withfocus.io</span></div>
-          <div class="app-body">
-            <div class="side" aria-hidden="true">
-              <div class="brand"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt="">Focus</div>
-              <a class="on"><svg><use href="#i-inbox"/></svg>Inbox<span class="count">1</span></a>
-              <a><svg><use href="#i-agent"/></svg>Agents</a>
-              <a><svg><use href="#i-auto"/></svg>Autopilot</a>
-              <a><svg><use href="#i-disc"/></svg>Skills</a>
-              <a><svg><use href="#i-relay"/></svg>Relay</a>
-              <a><svg><use href="#i-gear"/></svg>Settings</a>
+      <!-- Hero visual: placeholder built from the real approval card until the Flow image lands (docs/design/autopilot/site/visuals/). -->
+      <div class="hero-vis" data-visual="hero">
+        <div class="phone" id="app" role="region" aria-label="Example Focus approval on a phone">
+          <div class="ph-bar" aria-hidden="true"><span>9:41</span><i></i></div>
+          <div class="ph-head" aria-hidden="true"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt="">Focus<span>1 needs you</span></div>
+          <div class="queue">
+            <div class="item focus" id="needs">
+              <span class="who"><svg aria-hidden="true"><use href="#i-mail"/></svg>Sales agent · Gmail</span>
+              <b>Send the pricing reply to Acme as you?</b>
+              <p>“Thanks for asking about annual plans. Here’s what it comes to for your team…”</p>
+              <span class="chip wait" id="needs-chip"><i></i><span>Waiting for your OK</span></span>
+              <div class="row"><button type="button" class="go" id="try-approve" aria-haspopup="dialog">Approve with Face ID <small>demo</small></button><span aria-hidden="true">Not now</span></div>
             </div>
-            <div class="main">
-              <div class="main-h"><h3>Needs you</h3><span>The rest is handled</span></div>
-              <div class="queue">
-                <div class="item focus" id="needs">
-                  <span class="who"><svg aria-hidden="true"><use href="#i-mail"/></svg>Sales agent · Gmail</span>
-                  <b>Send the pricing reply as you?</b>
-                  <p>The draft is ready. Sending as you needs your OK and your passkey.</p>
-                  <span class="chip wait" id="needs-chip"><i></i><span>Waiting for your OK</span></span>
-                  <div class="row"><button type="button" class="go" id="try-approve" aria-haspopup="dialog">Approve <small>demo</small></button><span aria-hidden="true">Not now</span></div>
-                </div>
-                <div class="item">
-                  <span class="who"><svg><use href="#i-pr"/></svg>Payments agent · PR 412</span>
-                  <b>Use the shared retry helper</b>
-                  <p>Minor change, made directly: 3 call sites now use retry.Do. Tests pass.</p>
-                  <span class="chip ok"><i></i>Handled by Autopilot</span>
-                </div>
-                <div class="item">
-                  <span class="who"><svg><use href="#i-mail"/></svg>Web app agent · Gmail</span>
-                  <b>Docs still show the old sign-in</b>
-                  <p>Updated the docs for the new sign-in flow and drafted a reply to the customer.</p>
-                  <span class="chip ok"><i></i>Handled</span>
-                </div>
-              </div>
-              <div class="app-foot"><svg aria-hidden="true"><use href="#i-check"/></svg>Code jobs work in their own branch. Nothing is sent without your OK.</div>
-            </div>
+          </div>
+          <div class="ph-rest" aria-hidden="true">
+            <div class="ph-line"><svg><use href="#i-check"/></svg><span>Found the Acme thread in Gmail</span></div>
+            <div class="ph-line"><svg><use href="#i-check"/></svg><span>Drafted the reply on your Mac</span></div>
+            <div class="ph-line"><svg><use href="#i-check"/></svg><span>Nothing goes out without your OK</span></div>
           </div>
           <div class="pk" id="pk" role="dialog" aria-modal="false" aria-labelledby="pk-h" hidden>
             <div class="pk-card">
               <span class="pk-tag">Demo · nothing is sent</span>
-              <h4 id="pk-h">Approve with your passkey</h4>
-              <p>In Focus, your passkey confirms this exact action. Here it's only a demo.</p>
+              <h4 id="pk-h">Approve with Face ID</h4>
+              <p>On your phone, Face ID confirms this exact action. Here it’s only a demo.</p>
               <button type="button" class="pk-btn" id="pk-tap" aria-label="Tap to approve, demo">
                 <svg class="pk-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="trk"/><circle cx="32" cy="32" r="29" class="arc" pathLength="1"/></svg>
                 <svg class="pk-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>
@@ -439,88 +474,36 @@ footer nav a:hover{color:var(--ink)}
           </div>
           <div class="burst" id="burst" aria-hidden="true"></div>
         </div>
-        <p class="note">Example agents and messages, for illustration. The approve button is a demo: nothing is sent.</p>
+        <img class="peep-bezel" src="/assets/peep/peep-idle-192.webp" width="72" height="72" alt="Peep, the Focus assistant, idle" decoding="async">
+        <p class="note">Example approval, for illustration. The button is a demo: nothing is sent.</p>
       </div>
     </div>
   </section>
 
-  <section class="band" id="features" aria-labelledby="feat-h">
+  <section class="band" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="head center">
-        <p class="kicker">What's in Focus</p>
-        <h2 class="h2" id="feat-h">Each part keeps one piece of the promise.</h2>
+        <p class="kicker">How it works</p>
+        <h2 class="h2" id="how-h">You text. It works. You approve.</h2>
       </div>
-      <div class="feats">
-        <article class="feat" id="autopilot">
-          <p class="kicker"><svg aria-hidden="true"><use href="#i-auto"/></svg>Autopilot</p>
-          <h3>Only what needs you</h3>
-          <p>Focus picks up review comments and replies on your work. Minor changes are made for you; major ones (scope, auth, billing, secrets, infrastructure, deploys, migrations) wait for your OK.</p>
-          <div class="ill ill-auto" aria-hidden="true">
-            <div class="stack">
-              <span class="pill"><svg><use href="#i-check"/></svg>Rename a helper</span>
-              <span class="pill"><svg><use href="#i-check"/></svg>Fix a typo in docs</span>
-              <span class="pill"><svg><use href="#i-check"/></svg>Use the retry helper</span>
-            </div>
-            <span class="arrow"></span>
-            <div class="you"><small>Needs your OK</small><b>Switch billing to annual plans</b><span class="chip wait"><i></i>Waiting</span></div>
-          </div>
-          <a class="more" href="/product.html#autopilot">How Autopilot works →</a>
-        </article>
-        <article class="feat" id="communications">
-          <p class="kicker"><svg aria-hidden="true"><use href="#i-chat"/></svg>Communications</p>
-          <h3>Nothing slips</h3>
-          <p>Slack and Gmail, each message routed to the right agent or to you.</p>
-          <div class="ill ill-comms" aria-hidden="true">
-            <div class="m"><svg><use href="#i-chat"/></svg><span>Slack · #payments: can we use the shared retry helper?</span><em>Payments agent</em></div>
-            <div class="m"><svg><use href="#i-mail"/></svg><span>Gmail · a customer: the docs show the old sign-in</span><em>Web app agent</em></div>
-            <div class="m"><svg><use href="#i-chat"/></svg><span>Slack · #eng: strict null checks as the standard?</span><em>Platform agent</em></div>
-            <div class="m"><svg><use href="#i-chat"/></svg><span>Slack · DM: can you approve the release?</span><em class="you">You</em></div>
-          </div>
-          <a class="more" href="/product.html#communications">How Communications works →</a>
-        </article>
-        <article class="feat" id="discover">
-          <p class="kicker"><svg aria-hidden="true"><use href="#i-disc"/></svg>Discover</p>
-          <h3>Learns what your best one knows</h3>
-          <p>One workflow that works becomes every agent's skill, for Claude Code, Cursor and Codex alike.</p>
-          <div class="ill ill-skill" aria-hidden="true">
-            <div class="card"><b>use-retry-helper</b><p>When code retries a network call, use retry.Do from lib/retry with the team backoff.</p></div>
-            <div class="meta"><span>Learned from your Claude Code session</span><span class="ok">Shared with the team</span><span>Claude Code · Cursor · Codex</span></div>
-          </div>
-          <a class="more" href="/product.html#discover">How Discover works →</a>
-        </article>
-        <article class="feat" id="relay">
-          <p class="kicker"><svg aria-hidden="true"><use href="#i-relay"/></svg>Relay</p>
-          <h3>Knows who knows</h3>
-          <p>Your agent asks the agent that already knows, session to session, instead of pinging a person. The other agent's owner approves the request with their passkey.</p>
-          <div class="ill ill-relay" aria-hidden="true">
-            <div class="b"><small>Your Claude Code</small>Which retry backoff does payments use?</div>
-            <div class="b them"><small>Payments agent · approved by its owner</small>2s, ×2, max 5. Answered from its session.</div>
-            <div class="b"><small>Your Claude Code</small>Thanks. Using that in the new client.</div>
-          </div>
-          <a class="more" href="/product.html#relay">How Relay works →</a>
-        </article>
-      </div>
+      <ol class="steps">
+        <li class="step" data-visual="how-1"><span class="n">1</span><h3>Text it</h3><p class="say">“Chase the Acme invoice and draft a polite reminder.”</p></li>
+        <li class="step" data-visual="how-2"><span class="n">2</span><h3>It works on your Mac</h3><p>Opens your Gmail, finds the thread, writes the draft.</p></li>
+        <li class="step" data-visual="how-3"><span class="n">3</span><h3>You tap approve</h3><p>Nothing goes out without your OK.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="band" id="ask" aria-labelledby="ask-h">
-    <div class="wrap ask-grid">
-      <div>
-        <p class="kicker">One agent to talk to</p>
-        <h2 class="h2" id="ask-h">Ask Focus. It hands the work to the right agent.</h2>
-        <p class="sub">Write to Focus in the app or in Slack. It answers you itself, or passes the work to the agent that owns it. Anything that goes out still waits for your OK.</p>
+  <section class="band" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="head center">
+        <p class="kicker">What it’s done</p>
+        <h2 class="h2" id="proof-h">Things it has already done.</h2>
       </div>
-      <div>
-        <div class="chat" id="chat">
-          <div class="chat-bar" aria-hidden="true"><img src="/assets/focus-app-icon-64.png" width="18" height="18" alt="">Focus</div>
-          <div class="chat-body">
-            <div class="msg me"><span class="sr-only">You: </span><span class="t">A customer asked about annual pricing. Can you take it?</span></div>
-            <div class="msg bot"><span class="sr-only">Focus: </span><span class="t">The Sales agent has our pricing, so I've handed it over. The reply will wait for your OK.</span></div>
-            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="handoff"><svg aria-hidden="true"><use href="#i-agent"/></svg><div><b>Asked Sales to draft the reply</b><span class="hs"><span class="hs-w">Sales agent · drafting</span><span class="hs-d">Draft ready for your OK</span></span></div></div>
-          </div>
-        </div>
-        <p class="note">Example conversation, for illustration.</p>
+      <div class="proofs">
+        <figure class="proof"><svg aria-hidden="true"><use href="#i-chat"/></svg><blockquote>Messaged five people on WhatsApp and kept the conversation going for two days</blockquote><figcaption>WhatsApp</figcaption></figure>
+        <figure class="proof"><svg aria-hidden="true"><use href="#i-user"/></svg><blockquote>Invited someone to Slack through the logged-in browser</blockquote><figcaption>Slack</figcaption></figure>
+        <figure class="proof"><svg aria-hidden="true"><use href="#i-pr"/></svg><blockquote>Shipped two releases, asking before each one</blockquote><figcaption>Releases</figcaption></figure>
       </div>
     </div>
   </section>
@@ -549,11 +532,27 @@ footer nav a:hover{color:var(--ink)}
     </div>
   </section>
 
+  <section class="band" id="developers" aria-labelledby="dev-h">
+    <div class="wrap">
+      <div class="devrow">
+        <div class="dev-t"><p class="kicker" id="dev-h">For developers</p><p>Focus also runs your coding agents.</p></div>
+        <ul class="dev-l">
+          <li><a href="/product.html#autopilot"><svg aria-hidden="true"><use href="#i-auto"/></svg>Autopilot on pull requests</a></li>
+          <li><a href="/product.html#discover"><svg aria-hidden="true"><use href="#i-disc"/></svg>Discover</a></li>
+          <li><a href="/product.html#relay"><svg aria-hidden="true"><use href="#i-relay"/></svg>Relay</a></li>
+          <li><a href="/product.html#outpost"><svg aria-hidden="true"><use href="#i-outpost"/></svg>Outpost</a></li>
+        </ul>
+        <a class="more" href="/product.html">More in Focus →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="head center"><h2 class="h2" id="faq-h">Questions</h2></div>
       <div class="faq">
-        <details open><summary>Which agents and apps does it work with?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Claude Code, Cursor and Codex for coding, and Slack and Gmail for messages.</p></div></details>
+        <details open><summary>What do I need?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>A Mac, Claude Code, and your phone. Setup takes about 15 minutes.</p></div></details>
+        <details><summary>Which agents and apps does it work with?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Claude Code on your Mac, and Slack, WhatsApp and Gmail for messages. For coding, Cursor and Codex work too.</p></div></details>
         <details><summary>Does my code or data leave my machine?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Code jobs run on your own computer, in their own branch. Skills are shared only by their owner, and a skill that contains a secret is refused. Agents read company databases through Outpost, inside your network, and query results go straight to you, not through Focus.</p></div></details>
         <details><summary>What does it cost?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Focus is in early access. Early users get every Focus Pro feature and help shape what we build. Get started to join the queue.</p></div></details>
         <details><summary>Will an agent change my code without asking?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Only minor changes, and only once you turn Autopilot on. Major changes (scope, big rewrites, auth, billing, secrets, infrastructure, deploys, migrations) always wait for your OK, and code jobs never touch main and never deploy. <a class="link" href="/product.html#autopilot">How Autopilot works</a></p></div></details>
@@ -570,7 +569,7 @@ footer nav a:hover{color:var(--ink)}
       <div>
         <p class="kicker">Early access</p>
         <h2 class="h2" id="cta-h">Get started with Focus.</h2>
-        <p class="sub">Sign up with your work email. We're letting people in from the queue, and early users get every Pro feature.</p>
+        <p class="sub">Sign up with your email. We're letting people in from the queue, and early users get every Pro feature.</p>
         <ul class="perks">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every Focus Pro feature, early</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own workspace when we let you in</li>
@@ -586,7 +585,7 @@ footer nav a:hover{color:var(--ink)}
         <form class="form" id="su" data-view="new" action="https://api.withfocus.io/v1/beta/waitlist" method="POST">
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
-            <div class="field"><label for="su-email">Work email</label><input class="input" id="su-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" aria-describedby="su-help"></div>
+            <div class="field"><label for="su-email">Email</label><input class="input" id="su-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" aria-describedby="su-help"></div>
             <button class="btn btn-primary" type="submit" id="su-btn">Get started</button>
           </div>
           <label class="agree" id="su-agree-l"><input type="checkbox" id="su-agree" name="agree" value="beta-2026-12" required><span>I agree to the <a class="link" href="/terms" target="_blank" rel="noopener">Terms</a> and <a class="link" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>

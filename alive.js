@@ -65,6 +65,7 @@
     // the demo passkey
     const btn = $('#try-approve'), pk = $('#pk'), tap = $('#pk-tap'), cancel = $('#pk-x'), chip = $('#needs-chip'), burstBox = $('#burst');
     chip.setAttribute('aria-live', 'polite');
+    const label = btn.innerHTML;                                        // "Approve with Face ID" on the phone
     let resetT = 0, busy = false;
     const open = () => { paused = true; loop(); pk.hidden = false; pk.classList.remove('go', 'is-done'); busy = false; tap.focus({ preventScroll: true }); };
     const close = back => { pk.hidden = true; paused = false; loop(); if (back) btn.focus({ preventScroll: true }); };
@@ -86,7 +87,7 @@
       clearTimeout(resetT);
       resetT = setTimeout(() => {
         chip.className = 'chip wait'; chip.innerHTML = '<i></i><span>Waiting for your OK</span>';
-        btn.disabled = false; btn.innerHTML = 'Approve <small>demo</small>';
+        btn.disabled = false; btn.innerHTML = label;
       }, 8000);
     };
     btn.addEventListener('click', open);
@@ -101,7 +102,7 @@
   }
 
   /* 3: one dot leads the way */
-  const secs = ['#features', '#ask', '#security', '#faq', '#get-started'].map(s => $(s)).filter(Boolean);
+  const secs = ['#how', '#proof', '#security', '#faq', '#get-started'].map(s => $(s)).filter(Boolean);
   if (secs.length) {
     const th = document.createElement('div'); th.className = 'thread'; th.setAttribute('aria-hidden', 'true');
     th.innerHTML = '<span class="fill"></span>' + secs.map(() => '<span class="tick"></span>').join('') + '<span class="dot"></span>';

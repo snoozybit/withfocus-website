@@ -22,17 +22,15 @@
   // Stops, top to bottom. Peep's feet stand at fx/fy of the element (fy 0 = on its top edge), plus dx.
   // look: which way it faces there. pose: what it does on arrival. narrow: replaces the stop when there's no margin.
   const STOPS = [
-    { sel: '.stage .app', fx: .07, look: 1, pose: 'peek', hold: 3400 },                  // peeks over the inbox's edge
-    { sel: '#autopilot', fx: .08, look: 1, pose: 'curious' },
-    { sel: '#discover', fx: .08, look: 1, pose: 'hug', hold: 3000 },                     // hugs the green dot
-    { sel: '#ask-h', fx: 0, fy: .5, dx: -24, look: 1, pose: 'curious', narrow: { sel: '#ask', fx: .05, fy: 0, dx: 0 } },
+    { sel: '#how .step', fx: .08, look: 1, pose: 'curious' },                            // the hero has its own still Peep on the phone
+    { sel: '#proof .proof', fx: .08, look: 1, pose: 'hug', hold: 3000 },
     { sel: '#pkr', fx: 0, fy: .5, dx: -24, look: 1, pose: 'joy', narrow: { sel: '#pkr', fx: .92, fy: 0, dx: 0 } },
     { sel: '#faq .faq', fx: 0, dx: -21, look: 1, pose: 'sip', hold: 2600 },
     { sel: '#qt', fx: 0, fy: .5, dx: -24, look: 1, pose: 'wave', narrow: { sel: '#qt', fx: .9, fy: 0, dx: 0 } },   // waves at sign-up
   ];
 
   const css = `
-.pip-layer{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:15}
+.pip-layer{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:15;transition:opacity .3s ease}
 .pip{position:absolute;left:0;top:0;width:${SZ}px;height:${SZ}px;transform-origin:${FX}px ${FY}px;will-change:transform}
 .pip-clip,.pip-in,.pip-sq,.pip-f{position:absolute;left:0;top:0;width:100%;height:100%}
 .pip-clip.peeking{clip-path:inset(-80px -80px ${SZ - FY}px -80px)}
@@ -57,6 +55,8 @@
     inner.appendChild(sq); clip.appendChild(inner); pip.appendChild(clip);
     let top = 0; fr[0].style.opacity = 1;
     layer.append(pip); document.body.appendChild(layer);
+    const bezel = document.querySelector('.peep-bezel');               // one Peep per screen: step aside while the hero's still Peep shows
+    if (bezel && 'IntersectionObserver' in window) new IntersectionObserver(es => { layer.style.opacity = es[0].isIntersecting ? 0 : 1; }).observe(bezel);
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pip-toggle';
     const slot = document.querySelector('footer nav');                  // lives in the footer's links, never over content
     if (slot) slot.appendChild(btn);

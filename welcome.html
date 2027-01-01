@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You're in · Focus</title>
+<meta name="description" content="Welcome to Focus early access: install it on your Mac, connect your phone, and try your first asks.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/focus-app-icon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* B-23: the beta welcome page, linked from the invite email. Same tokens as the home page (direction B).
+   One column, 640px, no selling. */
+:root{
+  --bg:#F7F5F0; --bg-2:#F1EEE6; --surface:#FFFFFF; --ink:#141C17; --ink-2:#3E4A42; --mute:#6A756D;
+  --line:#E5E1D7; --line-2:#D9D4C8; --green:#3D7154; --green-deep:#2E5A42; --green-tint:#E8F0EA; --green-tint-2:#D7E6DB;
+  --forest:#1C2B1E; --r-lg:22px; --r-md:14px;
+  --shadow:0 1px 0 rgba(20,28,23,.04),0 12px 32px -18px rgba(20,28,23,.22);
+  --body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{width:min(640px,100% - 40px);margin-inline:auto}
+.link{color:var(--green-deep);text-decoration:underline;text-decoration-color:rgba(61,113,84,.35);text-underline-offset:.2em}
+.link:hover{text-decoration-color:currentColor}
+code{font:500 .92em var(--mono);background:var(--bg-2);border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:600 19px var(--body);letter-spacing:-.02em}
+.logo img{width:30px;height:30px;border-radius:8px}
+
+main{padding:clamp(28px,6vw,56px) 0 0}
+.peep{width:96px;height:96px}
+h1{margin-top:14px;font:700 clamp(40px,7vw,56px)/1.02 var(--body);letter-spacing:-.045em}
+.lead{margin-top:16px;font-size:clamp(17px,2vw,19px);color:var(--ink-2);text-wrap:pretty}
+
+.steps{list-style:none;display:grid;gap:16px;margin-top:36px}
+.step{position:relative;display:grid;gap:4px;padding:24px 24px 24px 74px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.step .n{position:absolute;left:24px;top:24px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green-tint);color:var(--green-deep);font:600 15px var(--body)}
+.step h2{font:600 20px/1.3 var(--body);letter-spacing:-.02em;padding-top:4px}
+.step h2 small{font:400 15px var(--body);color:var(--mute);letter-spacing:0}
+.step p,.step li{color:var(--ink-2);font-size:15.5px}
+.step > * + *:not(h2){margin-top:6px}
+.step ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+.step ul li{padding:10px 13px;border-radius:14px;border-bottom-right-radius:5px;background:var(--green);color:#fff;justify-self:start;max-width:100%;line-height:1.45}
+.step ul li small{display:block;font-size:12.5px;opacity:.8}
+
+.cmd{display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--forest);color:#F0F4EF;min-width:0}
+.cmd code{flex:1;min-width:0;overflow-x:auto;background:none;padding:8px 0;color:inherit;font-size:13.5px;white-space:nowrap;scrollbar-width:thin}
+.copy{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:9px;background:rgba(240,244,239,.12);color:#F0F4EF;font:600 13px var(--body);cursor:pointer}
+.copy:hover{background:rgba(240,244,239,.2)}
+.copy svg{width:15px;height:15px}
+.copy .ok{display:none}.copy.done .ok{display:block}.copy.done .cp{display:none}
+
+@media (max-width:520px){.step{padding:20px}.step .n{position:static;margin-bottom:4px}.cmd{flex-wrap:wrap;padding:10px 10px 10px 14px}.cmd code{white-space:normal;word-break:break-all;flex-basis:100%;padding:2px 0}.copy{margin-left:auto}}
+.small{margin-top:28px;display:grid;gap:4px;font-size:14px;color:var(--mute)}
+
+footer{margin-top:clamp(56px,8vw,88px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer nav a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.peep{animation:breathe 2s ease-in-out infinite alternate;transform-origin:50% 90%}@keyframes breathe{to{transform:scale(1.02)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Focus home"><img src="/assets/focus-app-icon-128.png" width="30" height="30" alt="" decoding="async">Focus</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <picture>
+    <source srcset="/assets/peep/peep-waiting-192.webp 2x" type="image/webp">
+    <img class="peep" src="/assets/peep/peep-waiting-192.png" width="96" height="96" alt="Peep, the Focus assistant, waiting on you">
+  </picture>
+  <h1>You're in.</h1>
+  <p class="lead">Focus is a helper you text from your phone. It works on your Mac and asks before anything risky. Here's how to start.</p>
+
+  <ol class="steps">
+    <li class="step" data-visual="welcome-1">
+      <span class="n">1</span>
+      <h2>Install <small>(about 15 minutes)</small></h2>
+      <p>Run this in Terminal on your Mac:</p>
+      <div class="cmd"><code id="install">curl -fsSL https://api.withfocus.io/install.sh | bash</code><button class="copy" type="button" data-copy="install" aria-label="Copy the install command"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
+      <p>then <code>focus setup</code>, which walks you through the rest.</p>
+      <p>Needs: a Mac, <a class="link" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a>, and your iPhone or Slack.</p>
+    </li>
+    <li class="step" data-visual="welcome-2">
+      <span class="n">2</span>
+      <h2>Connect your phone</h2>
+      <p>Get the iPhone app from the TestFlight link in your invite email, or pick Slack during setup.</p>
+    </li>
+    <li class="step" data-visual="welcome-3">
+      <span class="n">3</span>
+      <h2>Try these first</h2>
+      <ul>
+        <li>“Save a note to my Desktop”<small>setup does this with you</small></li>
+        <li>“Summarise my unread email and draft replies”</li>
+        <li>“What's on my calendar tomorrow? Move anything that clashes.”</li>
+      </ul>
+    </li>
+    <li class="step">
+      <span class="n">4</span>
+      <h2>Tell us what broke</h2>
+      <p>Reply to your invite email or write to <a class="link" href="mailto:lit@withfocus.io?subject=Focus%20feedback">lit@withfocus.io</a> with what you asked and what happened. We read every one.</p>
+    </li>
+  </ol>
+
+  <div class="small">
+    <p>Focus is in early access. Things will break; we'll fix them fast.</p>
+    <p>Your data, your call: export or delete any time.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Focus</span>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/subprocessors">Sub-processors</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  var label = b.querySelector('span');
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.getAttribute('data-copy')).textContent;
+    var done = function () { b.classList.add('done'); label.textContent = 'Copied'; setTimeout(function () { b.classList.remove('done'); label.textContent = 'Copy'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents(document.getElementById(b.getAttribute('data-copy'))); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+});
+</script>
+<script src="/hit.js" data-path="/welcome" defer></script>
+</body>
+</html>
