@@ -20,56 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site-v2.css">
 <style>
 /* Direction B (Google Flow board, picked 29 Dec 2026): product-led, calm, Focus green on warm off-white.
    One page, one ground; depth comes from soft white surfaces, not colour bands. */
-:root{
-  --bg:#F7F5F0; --bg-2:#F1EEE6; --surface:#FFFFFF; --ink:#141C17; --ink-2:#3E4A42; --mute:#6A756D;
-  --line:#E5E1D7; --line-2:#D9D4C8; --green:#3D7154; --green-deep:#2E5A42; --green-tint:#E8F0EA; --green-tint-2:#D7E6DB;
-  --sage:#6FA585; --amber:#B7791F; --amber-tint:#FBF1DE; --bad:#B4432F;
-  --forest:#1C2B1E; --mist:#F0F4EF;
-  --r-lg:22px; --r-md:14px; --r-sm:10px;
-  --shadow:0 1px 0 rgba(20,28,23,.04),0 12px 32px -18px rgba(20,28,23,.22);
-  --shadow-lg:0 1px 0 rgba(20,28,23,.05),0 40px 80px -40px rgba(20,28,23,.35);
-  --body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration:none}
-img,svg{display:block}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;font:600 15px var(--body);border:0;cursor:pointer;white-space:nowrap;transition:background .15s var(--ease),box-shadow .15s var(--ease),transform .1s}
-.btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.6;cursor:default;transform:none}
-.btn-primary{background:var(--green);color:#fff;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15),0 1px 2px rgba(20,28,23,.18)}
-.btn-primary:hover{background:var(--green-deep)}
-.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2),0 1px 2px rgba(20,28,23,.05)}
-.btn-ghost:hover{box-shadow:inset 0 0 0 1px #BDB7A9,0 1px 2px rgba(20,28,23,.06)}
-.btn-sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
-.link{color:var(--green-deep);text-decoration:underline;text-decoration-color:rgba(61,113,84,.35);text-underline-offset:.2em}
-.link:hover{text-decoration-color:currentColor}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
-.nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:inline-flex;align-items:center;gap:10px;font:600 19px var(--body);letter-spacing:-.02em}
-.logo img{width:30px;height:30px;border-radius:8px}
-.nav-links{display:flex;align-items:center;gap:4px}
-.nav-links .nl{padding:8px 12px;border-radius:8px;font-size:15px;color:var(--ink-2);background:none;border:0;cursor:pointer}
-.nav-links .nl:hover{color:var(--ink);background:rgba(20,28,23,.04)}
-.nav-links .btn{margin-left:8px}
-@media (max-width:760px){.nav-links .nl.opt{display:none}}
-
 /* hero: words left, the phone right (stacks on phones: words first, then the top of the phone) */
 .hero{padding:clamp(40px,7vw,88px) 0 0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
@@ -263,14 +217,6 @@ button{font:inherit;color:inherit}
 .qt.js .qt-dots i:not(.on){background:var(--line-2)}
 .qt.js:not(.is-done) b{opacity:0}
 
-/* sections */
-.band{padding:clamp(80px,10vw,128px) 0 0}
-.kicker{font:500 13px var(--body);letter-spacing:.02em;color:var(--green)}
-.h2{font:650 clamp(30px,4vw,44px)/1.08 var(--body);font-weight:650;letter-spacing:-.035em;margin-top:8px;text-wrap:balance}
-.sub{margin-top:14px;font-size:17px;color:var(--ink-2);max-width:52ch}
-.head{margin-bottom:clamp(32px,4vw,48px)}
-.head.center{text-align:center}.head.center .sub{margin-inline:auto}
-
 /* features: 2×2, each with its own small illustration */
 .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media (max-width:820px){.feats{grid-template-columns:1fr}}
@@ -385,13 +331,6 @@ button{font:inherit;color:inherit}
 .pull{display:inline-flex;gap:3px;margin-left:4px}.pull i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:pull 1s infinite}.pull i:nth-child(2){animation-delay:.15s}.pull i:nth-child(3){animation-delay:.3s}
 @keyframes pull{0%,100%{opacity:.3}50%{opacity:1}}
 
-/* footer */
-footer{margin-top:clamp(64px,8vw,96px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
-footer .f-l{display:flex;align-items:center;gap:10px}
-footer .f-l img{width:22px;height:22px;border-radius:6px}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-footer nav a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -606,7 +545,7 @@ footer nav a:hover{color:var(--ink)}
           <div><a class="btn btn-primary" id="su-continue" href="https://api.withfocus.io/" target="_blank" rel="noopener">Continue to sign-in</a></div>
         </div>
         <div class="done" data-view="queued" tabindex="-1" hidden>
-          <svg viewBox="0 0 64 56" aria-hidden="true"><circle cx="18" cy="34" r="12" fill="#6FA585" stroke="#1C2B1E" stroke-width="2"/><circle cx="40" cy="26" r="15" fill="#6FA585" stroke="#1C2B1E" stroke-width="2"/><path d="M36 12 Q34 6 32 3M45 12 Q47 6 49 3" fill="none" stroke="#1C2B1E" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="3" r="2.6" fill="#6FA585" stroke="#1C2B1E" stroke-width="1.5"/><circle cx="49" cy="3" r="2.6" fill="#6FA585" stroke="#1C2B1E" stroke-width="1.5"/><path d="M34 26 q2.5 -3 5 0M43 26 q2.5 -3 5 0" fill="none" stroke="#1C2B1E" stroke-width="2" stroke-linecap="round"/><path d="M39 32 q2 1.8 4 0" fill="none" stroke="#BFEBD2" stroke-width="2" stroke-linecap="round"/><ellipse cx="30" cy="50" rx="22" ry="2.4" fill="#1C2B1E" opacity=".12"/></svg>
+          <svg viewBox="0 0 64 56" aria-hidden="true"><circle cx="18" cy="34" r="12" fill="#6FA585" stroke="#141C17" stroke-width="2"/><circle cx="40" cy="26" r="15" fill="#6FA585" stroke="#141C17" stroke-width="2"/><path d="M36 12 Q34 6 32 3M45 12 Q47 6 49 3" fill="none" stroke="#141C17" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="3" r="2.6" fill="#6FA585" stroke="#141C17" stroke-width="1.5"/><circle cx="49" cy="3" r="2.6" fill="#6FA585" stroke="#141C17" stroke-width="1.5"/><path d="M34 26 q2.5 -3 5 0M43 26 q2.5 -3 5 0" fill="none" stroke="#141C17" stroke-width="2" stroke-linecap="round"/><path d="M39 32 q2 1.8 4 0" fill="none" stroke="#BFEBD2" stroke-width="2" stroke-linecap="round"/><ellipse cx="30" cy="50" rx="22" ry="2.4" fill="#141C17" opacity=".12"/></svg>
           <b>You're in.</b>
           <p>Your interest is recorded and you're in the queue. We'll let you in soon, and write to <span data-email>you</span> when we do.</p>
         </div>
@@ -624,14 +563,12 @@ footer nav a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© 2026 Focus. Focus is a product of Lalit Nankani Software Solution (OPC) Private Limited (CIN U62011RJ2023OPC090036).</span></div>
-    <nav aria-label="Footer"><a href="/product.html">Product</a><a href="#security">Security</a><a href="#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
+    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© <span data-year>2027</span> Focus. Focus is a product of Lalit Nankani Software Solution (OPC) Private Limited (CIN U62011RJ2023OPC090036).</span></div>
+    <nav aria-label="Footer"><span class="st-wrap" role="status"><a class="st" href="/status" data-status data-status-count><i class="st-dot" aria-hidden="true"></i><span data-status-text>Checking status…</span></a></span><a href="/product.html">Product</a><a href="#security">Security</a><a href="#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
   </div>
 </footer>
 
-<script>
-  (function () { var n = document.querySelector('.nav'); function f() { n.classList.toggle('scrolled', scrollY > 4); } f(); addEventListener('scroll', f, { passive: true }); })();
-</script>
+<script src="/site-v2.js" defer></script>
 <script src="/access.js" defer></script>
 <script src="/hit.js" defer></script>
 <script src="/alive.js" defer></script>

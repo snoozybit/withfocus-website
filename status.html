@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Status · Focus</title>
+<meta name="description" content="Is Focus up? The live status of Focus and any known issues.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://withfocus.io/status">
+<meta property="og:title" content="Status · Focus">
+<meta property="og:description" content="Is Focus up? The live status of Focus and any known issues.">
+<meta property="og:image" content="https://withfocus.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/focus-app-icon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site-v2.css">
+<style>
+/* /status (B-17): the status line large, the known issues, and when it last checked. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main.stp{flex:1;padding:clamp(48px,8vw,96px) 0 0}
+.stp .wrap{max-width:720px}
+.st-big{display:flex;align-items:center;gap:14px;font:700 clamp(30px,4.6vw,44px)/1.1 var(--body);letter-spacing:-.035em;color:var(--ink)}
+.st-big .st-dot{width:14px;height:14px}
+.st-big[data-state=bad]{color:var(--ink)}
+.st-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;font-size:14.5px;color:var(--mute)}
+.st-again{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.st-card{margin-top:32px;padding:clamp(20px,3vw,28px);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.st-card h2{font:600 17px var(--body);letter-spacing:-.01em}
+.st-card ul{list-style:none;display:grid;gap:14px;margin-top:14px}
+.st-card li{display:grid;gap:3px;padding-left:16px;position:relative}
+.st-card li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.st-card li.major::before{background:#C27C1A}
+.st-card li.st-empty{padding-left:0;color:var(--mute)}.st-card li.st-empty::before{display:none}
+.st-card li b{font-weight:500}
+.st-card li p{font-size:14.5px;color:var(--mute)}
+.st-note{margin-top:20px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Focus home"><img src="/assets/focus-app-icon-128.png" width="30" height="30" alt="" decoding="async">Focus</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nl opt" href="/#how">How it works</a>
+      <a class="nl opt" href="/#security">Security</a>
+      <a class="nl opt" href="/#faq">FAQ</a>
+      <a class="nl" href="https://api.withfocus.io/" data-open-focus data-access-quiet>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/#get-started" data-access-cta>Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main class="stp"><div class="wrap">
+  <h1 class="st st-big" data-status><i class="st-dot" aria-hidden="true"></i><span data-status-text id="st-head">Checking status…</span></h1>
+  <p class="st-meta"><span>Last checked <span id="st-checked">just now</span></span><span aria-hidden="true">·</span><button class="link st-again" type="button" id="st-again">Check again</button></p>
+  <section class="st-card" aria-labelledby="st-open-h">
+    <h2 id="st-open-h">Known issues</h2>
+    <ul id="st-issues"><li class="st-empty">Checking…</li></ul>
+  </section>
+  <section class="st-card" id="st-fixed" aria-labelledby="st-fixed-h" hidden>
+    <h2 id="st-fixed-h">Fixed recently</h2>
+    <ul></ul>
+  </section>
+  <p class="st-note">This page checks Focus every minute while it's open. Something not working for you? <a class="link" href="mailto:lit@withfocus.io">Tell us</a>.</p>
+</div></main>
+<footer>
+  <div class="wrap">
+    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© <span data-year>2027</span> Focus. Focus is a product of Lalit Nankani Software Solution (OPC) Private Limited (CIN U62011RJ2023OPC090036).</span></div>
+    <nav aria-label="Footer"><span class="st-wrap" role="status"><a class="st" href="/status" data-status data-status-count><i class="st-dot" aria-hidden="true"></i><span data-status-text>Checking status…</span></a></span><a href="/product.html">Product</a><a href="/#security">Security</a><a href="/#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
+  </div>
+</footer>
+
+<script src="/site-v2.js" defer></script>
+<script src="/access.js" defer></script>
+<script src="/hit.js" data-path="/status" defer></script>
+</body>
+</html>

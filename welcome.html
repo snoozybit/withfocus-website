@@ -13,13 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site-v2.css">
 <style>
 /* B-23: the beta welcome page, linked from the invite email. Same tokens as the home page (direction B).
    One column, 640px, no selling. */
 :root{
   --bg:#F7F5F0; --bg-2:#F1EEE6; --surface:#FFFFFF; --ink:#141C17; --ink-2:#3E4A42; --mute:#6A756D;
   --line:#E5E1D7; --line-2:#D9D4C8; --green:#3D7154; --green-deep:#2E5A42; --green-tint:#E8F0EA; --green-tint-2:#D7E6DB;
-  --forest:#1C2B1E; --r-lg:22px; --r-md:14px;
+  --r-lg:22px; --r-md:14px;
   --shadow:0 1px 0 rgba(20,28,23,.04),0 12px 32px -18px rgba(20,28,23,.22);
   --body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -56,7 +57,7 @@ h1{margin-top:14px;font:700 clamp(40px,7vw,56px)/1.02 var(--body);letter-spacing
 .step ul li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:44px;padding:10px 14px;border-radius:10px;background:#F1EEE7;color:#2B2A27;line-height:1.4}
 .step ul li small{font-size:13px;color:var(--mute)}
 
-.cmd{display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--forest);color:#F0F4EF;min-width:0}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 14px;border-radius:12px;background:#141C17;color:#F0F4EF;min-width:0}
 .cmd code{flex:1;min-width:0;overflow-x:auto;background:none;padding:8px 0;color:inherit;font-size:13.5px;white-space:pre;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .copy{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:9px;background:rgba(240,244,239,.12);color:#F0F4EF;font:600 13px var(--body);cursor:pointer}
 .copy:hover{background:rgba(240,244,239,.2)}
@@ -64,6 +65,7 @@ h1{margin-top:14px;font:700 clamp(40px,7vw,56px)/1.02 var(--body);letter-spacing
 .copy .ok{display:none}.copy.done .ok{display:block}.copy.done .cp{display:none}
 
 @media (max-width:520px){.step{padding:20px}.step .n{position:static;margin-bottom:4px}}
+.st-line{font-size:14px}
 .small{margin-top:28px;display:grid;gap:4px;font-size:14px;color:var(--mute)}
 
 footer{margin-top:clamp(56px,8vw,88px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -101,6 +103,7 @@ footer nav a:hover{color:var(--ink)}
       <div class="cmd"><code id="install">curl -fsSL https://api.withfocus.io/install.sh | bash</code><button class="copy" type="button" data-copy="install" aria-label="Copy the install command"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
       <p>then <code>focus setup</code>, which walks you through the rest.</p>
       <p>Needs: a Mac, <a class="link" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a>, and your iPhone or Slack.</p>
+      <p class="st-line"><a class="st" href="/status" data-status><i class="st-dot" aria-hidden="true"></i><span data-status-text>Checking status…</span></a></p>
     </li>
     <li class="step" data-visual="welcome-2">
       <span class="n">2</span>
@@ -131,8 +134,8 @@ footer nav a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <span>Focus</span>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/subprocessors">Sub-processors</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
+    <span>© <span data-year>2027</span> Focus</span>
+    <nav aria-label="Footer"><span class="st-wrap" role="status"><a class="st" href="/status" data-status data-status-count><i class="st-dot" aria-hidden="true"></i><span data-status-text>Checking status…</span></a></span><a href="/">Home</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/subprocessors">Sub-processors</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
   </div>
 </footer>
 
@@ -147,6 +150,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   });
 });
 </script>
+<script src="/site-v2.js" defer></script>
 <script src="/hit.js" data-path="/welcome" defer></script>
 </body>
 </html>

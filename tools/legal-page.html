@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site-v2.css">
 <style>
 /* Same ground, type and colours as the home page. */
 :root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#141C17;--ink-2:#3E4A42;--mute:#6A756D;--line:#E5E1D7;--green:#3D7154;--green-deep:#2E5A42;--green-tint:#E8F0EA;
@@ -81,9 +82,10 @@ footer nav a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="/" aria-label="Focus home"><img src="/assets/focus-app-icon-128.png" width="30" height="30" alt="">Focus</a>
     <nav class="nav-links" aria-label="Main">
-      <a class="nl opt" href="/product.html">Product</a>
+      <a class="nl opt" href="/#how">How it works</a>
       <a class="nl opt" href="/#security">Security</a>
       <a class="nl opt" href="/#faq">FAQ</a>
+      <a class="nl" href="https://api.withfocus.io/">Sign in</a>
       <a class="btn" href="/#get-started">Get started</a>
     </nav>
   </div>
@@ -103,10 +105,11 @@ footer nav a:hover{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© 2026 Focus. Focus is a product of {{company}}.</span></div>
-    <nav aria-label="Footer"><a href="/product.html">Product</a><a href="/#security">Security</a><a href="/#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
+    <div class="f-l"><img src="/assets/focus-app-icon-64.png" width="22" height="22" alt=""><span>© <span data-year>2027</span> Focus. Focus is a product of {{company}}.</span></div>
+    <nav aria-label="Footer"><span class="st-wrap" role="status"><a class="st" href="/status" data-status data-status-count><i class="st-dot" aria-hidden="true"></i><span data-status-text>Checking status…</span></a></span><a href="/product.html">Product</a><a href="/#security">Security</a><a href="/#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:lit@withfocus.io">Contact</a></nav>
   </div>
 </footer>
 <script>document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.slug === '{{slug}}') a.setAttribute('aria-current', 'page'); });</script>
+<script src="/site-v2.js" defer></script>
 </body>
 </html>

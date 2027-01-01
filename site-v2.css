@@ -1,0 +1,74 @@
+/* site-v2.css: the shared look of withfocus.io (direction B, picked 29 Dec 2026).
+   Tokens, base, buttons, header, section headings, footer and the status line.
+   Every page links this first; page-only styles stay inline after it. */
+:root{
+  --bg:#F7F5F0; --bg-2:#F1EEE6; --surface:#FFFFFF; --ink:#141C17; --ink-2:#3E4A42; --mute:#6A756D;
+  --line:#E5E1D7; --line-2:#D9D4C8; --green:#3D7154; --green-deep:#2E5A42; --green-tint:#E8F0EA; --green-tint-2:#D7E6DB;
+  --sage:#6FA585; --amber:#B7791F; --amber-tint:#FBF1DE; --bad:#B4432F;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 0 rgba(20,28,23,.04),0 12px 32px -18px rgba(20,28,23,.22);
+  --shadow-lg:0 1px 0 rgba(20,28,23,.05),0 40px 80px -40px rgba(20,28,23,.35);
+  --body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;font:600 15px var(--body);border:0;cursor:pointer;white-space:nowrap;transition:background .15s var(--ease),box-shadow .15s var(--ease),transform .1s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.btn-primary{background:var(--green);color:#fff;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15),0 1px 2px rgba(20,28,23,.18)}
+.btn-primary:hover{background:var(--green-deep)}
+.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2),0 1px 2px rgba(20,28,23,.05)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px #BDB7A9,0 1px 2px rgba(20,28,23,.06)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.link{color:var(--green-deep);text-decoration:underline;text-decoration-color:rgba(61,113,84,.35);text-underline-offset:.2em}
+.link:hover{text-decoration-color:currentColor}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:600 19px var(--body);letter-spacing:-.02em}
+.logo img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links .nl{padding:8px 12px;border-radius:8px;font-size:15px;color:var(--ink-2);background:none;border:0;cursor:pointer}
+.nav-links .nl:hover{color:var(--ink);background:rgba(20,28,23,.04)}
+.nav-links .btn{margin-left:8px}
+@media (max-width:760px){.nav-links .nl.opt{display:none}}
+
+/* sections */
+.band{padding:clamp(80px,10vw,128px) 0 0}
+.kicker{font:500 13px var(--body);letter-spacing:.02em;color:var(--green)}
+.h2{font:650 clamp(30px,4vw,44px)/1.08 var(--body);font-weight:650;letter-spacing:-.035em;margin-top:8px;text-wrap:balance}
+.sub{margin-top:14px;font-size:17px;color:var(--ink-2);max-width:52ch}
+.head{margin-bottom:clamp(32px,4vw,48px)}
+.head.center{text-align:center}.head.center .sub{margin-inline:auto}
+
+/* footer */
+footer{margin-top:clamp(64px,8vw,96px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+footer .f-l{display:flex;align-items:center;gap:10px}
+footer .f-l img{width:22px;height:22px;border-radius:6px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer nav a:hover{color:var(--ink)}
+
+/* the status line (B-17): footer item, /welcome and /status; status.js fills it in */
+.st{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+a.st:hover{color:var(--ink)}
+.st-dot{width:8px;height:8px;border-radius:50%;background:#A8A69E;flex:none}
+.st[data-state=ok] .st-dot{background:#3D7154}
+.st[data-state=bad] .st-dot{background:#C27C1A}
+.st[data-state=bad]{color:#8A5A12}
+.st-wrap{display:inline-flex}
+@media (max-width:640px){footer nav .st-wrap{flex-basis:100%}}
