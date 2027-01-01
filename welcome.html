@@ -66,6 +66,7 @@ h1{margin-top:14px;font:700 clamp(40px,7vw,56px)/1.02 var(--body);letter-spacing
 
 @media (max-width:520px){.step{padding:20px}.step .n{position:static;margin-bottom:4px}}
 .st-line{font-size:14px}
+.st-line .st{align-items:flex-start}.st-line .st-dot{margin-top:.5em}
 .small{margin-top:28px;display:grid;gap:4px;font-size:14px;color:var(--mute)}
 
 footer{margin-top:clamp(56px,8vw,88px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -103,7 +104,7 @@ footer nav a:hover{color:var(--ink)}
       <div class="cmd"><code id="install">curl -fsSL https://api.withfocus.io/install.sh | bash</code><button class="copy" type="button" data-copy="install" aria-label="Copy the install command"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
       <p>then <code>focus setup</code>, which walks you through the rest.</p>
       <p>Needs: a Mac, <a class="link" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a>, and your iPhone or Slack.</p>
-      <p class="st-line"><a class="st" href="/status" data-status><i class="st-dot" aria-hidden="true"></i><span data-status-text>Checking status…</span></a></p>
+      <p class="st-line" data-status-problem hidden><a class="st" href="/status" data-status><i class="st-dot" aria-hidden="true"></i><span><span data-status-text>Something's wrong: we're on it</span> · Install anyway: it picks up when we're back.</span></a></p>
     </li>
     <li class="step" data-visual="welcome-2">
       <span class="n">2</span>

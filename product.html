@@ -50,7 +50,7 @@
 .never h3 svg{width:18px;height:18px;color:var(--green)}
 .never ul{list-style:none;display:grid;gap:8px}
 .never li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;font-size:15px;color:var(--ink-2)}
-.never li::before{content:"";width:8px;height:8px;margin-top:8px;border-radius:2px;border:1.25px solid var(--green);opacity:.8}
+.never li::before{content:"\2715";font-size:11px;line-height:23px;color:var(--sage);text-align:center}
 .next{margin-top:16px;font-size:14px;color:var(--mute)}
 
 /* example cards: the homepage's light card */
@@ -147,8 +147,8 @@ code{font:500 .9em var(--mono);background:#F1EEE7;border-radius:6px;padding:1px 
   <p class="problem-1">Messages arrive in Slack and Gmail, and the ones that matter get buried.</p><ol class="steps3"><li><span>Connect Slack and Gmail.</span></li><li><span>Each message goes to the agent that can handle it, or to you.</span></li><li><span>Drafts wait for your OK.</span></li></ol>
   <div class="never"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>What it never does</h3><ul><li><span>Send anything without your OK.</span></li><li><span>Send as you.</span></li></ul></div><p class="next">Next: a daily digest on Home.</p></div>
   <div class="ex"><span class="ex-label">Example</span><ul class="route">
-<li><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>PR 412: can we use the shared retry helper here?</span><span class="to">Payments agent</span></li>
-<li><svg viewBox="0 0 24 24"><use href="#i-gmail"/></svg><span>Your docs still show the old sign-in flow.</span><span class="to">Web app agent</span></li>
+<li><svg viewBox="0 0 24 24"><use href="#i-gmail"/></svg><span>Can you send the signed contract by Friday?</span><span class="to">Drafts a reply</span></li>
+<li><svg viewBox="0 0 24 24"><use href="#i-gmail"/></svg><span>Your order has shipped: track it here</span><span class="to">Filed, no reply needed</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="#E42527"/><path d="M6 9h5l-5 6h5M14 9h4v6h-4z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Can you confirm the renewal date for Acme?</span><span class="to">Drafts a reply</span></li>
 <li><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Can you approve the release?</span><span class="to me">You</span></li></ul></div>
 </div></section>

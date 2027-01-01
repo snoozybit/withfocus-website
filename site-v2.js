@@ -4,6 +4,7 @@
    - the status line (B-17, focus/docs/design/autopilot/status-line): reads api.withfocus.io/healthz
      (CORS *) and /status.json (known issues). Two states: Normal (green) and Problem (amber).
      Problem = healthz failed twice (3 s apart, 5 s timeout each) or an open issue with severity "major".
+     [data-status-problem] shows only in the Problem state.
      Elements: [data-status] (the line: a .st-dot and a [data-status-text]), and on /status the
      #st-head, #st-issues, #st-fixed, #st-checked and #st-again elements. */
 (function () {
@@ -62,6 +63,7 @@
       var t = n.querySelector('[data-status-text]');
       if (t) t.textContent = text + (minor && n.hasAttribute('data-status-count') ? ' · ' + minor + ' known issue' + (minor > 1 ? 's' : '') : '');
     });
+    document.querySelectorAll('[data-status-problem]').forEach(function (n) { n.hidden = good; });
     if (!page) return;
     page.textContent = text;
     var ul = document.getElementById('st-issues'), fx = document.getElementById('st-fixed');
@@ -80,7 +82,7 @@
       if (i.severity === 'major' && i.state !== 'resolved') li.className = 'major';
       b.textContent = i.title + (w ? ' · ' + word + ' ' + w : '');
       li.appendChild(b);
-      if (i.workaround && i.state !== 'resolved') { var p = document.createElement('p'); p.textContent = i.workaround; li.appendChild(p); }
+      if (i.state !== 'resolved') { var p = document.createElement('p'); p.textContent = i.workaround || 'Nothing to do on your side.'; li.appendChild(p); }
       ul.appendChild(li);
     });
   }
