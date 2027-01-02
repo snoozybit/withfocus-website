@@ -1,10 +1,14 @@
 /* site-v2.js: small shared behaviour for every withfocus.io page.
    - the footer year ([data-year]) comes from the clock, so it never goes stale
    - the sticky header gets a hairline once the page scrolls
-   - the status line (B-17, focus/docs/design/autopilot/status-line): reads api.withfocus.io/healthz
-     (CORS *) and /status.json (known issues). Two states: Normal (green) and Problem (amber).
-     Problem = healthz failed twice (3 s apart, 5 s timeout each) or an open issue with severity "major".
-     [data-status-problem] shows only in the Problem state.
+   - the status line (B-17, focus/docs/design/autopilot/status-line; B-54): reads
+     api.withfocus.io/v1/status (CORS *), which follows Focus's own 5xx and AWS alarm alerts and
+     a manual override from God mode: {state: ok|problem, since, note}. Two states: Normal (green)
+     and Problem (amber). When /v1/status answers, its state decides, and its note (if any) is the
+     first known issue on /status. When it doesn't answer, the old rule: Problem = healthz failed
+     twice (3 s apart, 5 s timeout each) or an open issue in /status.json with severity "major".
+     /status.json's known issues are listed either way. [data-status-problem] shows only in the
+     Problem state.
      Elements: [data-status] (the line: a .st-dot and a [data-status-text]), and on /status the
      #st-head, #st-issues, #st-fixed, #st-checked and #st-again elements. */
 (function () {
@@ -18,10 +22,11 @@
   var page = document.getElementById('st-head');
   if (!lines.length && !page) return;
 
-  var HEALTH = 'https://api.withfocus.io/healthz', ISSUES = '/status.json';
-  /* Local testing only: ?status_url= and ?status_json= point the checks elsewhere. Ignored on the live site. */
+  var STATUS = 'https://api.withfocus.io/v1/status', HEALTH = 'https://api.withfocus.io/healthz', ISSUES = '/status.json';
+  /* Local testing only: ?status_api=, ?status_url= and ?status_json= point the checks elsewhere. Ignored on the live site. */
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
     var q = new URLSearchParams(location.search);
+    if (q.get('status_api')) STATUS = q.get('status_api');
     if (q.get('status_url')) HEALTH = q.get('status_url');
     if (q.get('status_json')) ISSUES = q.get('status_json');
   }
@@ -41,7 +46,16 @@
       return ok ? true : new Promise(function (res) { setTimeout(function () { healthOnce().then(res); }, 3000); });
     });
   }
-  /* A missing or broken status file is ignored: the state goes by healthz alone. */
+  /* /v1/status: {api: true, ok, note, since}; unreachable or garbled → null, and the old checks decide. */
+  function live() {
+    return get(STATUS, 5000).then(function (j) {
+      return j && (j.state === 'ok' || j.state === 'problem') ? { api: true, ok: j.state === 'ok', note: String(j.note || ''), since: j.since } : null;
+    }, function () { return null; });
+  }
+  function state() {
+    return live().then(function (l) { return l || health().then(function (ok) { return { api: false, ok: ok }; }); });
+  }
+  /* A missing or broken status file is ignored: the state goes by /v1/status (or healthz) alone. */
   function issues() {
     return get(ISSUES, 5000).then(function (j) { return j && Array.isArray(j.issues) ? j.issues.filter(function (i) { return i && i.title; }) : []; }, function () { return []; });
   }
@@ -52,10 +66,12 @@
     return d.toDateString() === new Date().toDateString() ? clock(d) : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   }
 
-  function paint(ok, list) {
+  function paint(st, list) {
     var open = list.filter(function (i) { return i.state !== 'resolved'; });
     var major = open.some(function (i) { return i.severity === 'major'; });
-    var good = ok && !major;
+    /* /v1/status decides when it answers (its override wins); status.json's majors count only without it. */
+    var good = st.api ? st.ok : st.ok && !major;
+    if (st.api && !st.ok && st.note) open = [{ title: st.note, since: st.since, severity: 'major' }].concat(open);
     var text = good ? NORMAL : PROBLEM;
     var minor = good ? open.length : 0;
     lines.forEach(function (n) {
@@ -89,7 +105,7 @@
 
   function check() {
     if (busy) return; busy = true;
-    Promise.all([health(), issues()]).then(function (r) { last = Date.now(); busy = false; paint(r[0], r[1]); });
+    Promise.all([state(), issues()]).then(function (r) { last = Date.now(); busy = false; paint(r[0], r[1]); });
   }
   check();
   setInterval(function () { if (!document.hidden) check(); }, 60000);
