@@ -35,6 +35,8 @@ main.stp{flex:1;padding:clamp(48px,8vw,96px) 0 0}
 .st-card li{display:grid;gap:3px;padding-left:16px;position:relative}
 .st-card li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--line-2)}
 .st-card li.major::before{background:#C27C1A}
+.st-card li.up::before{background:#3D7154}
+.st-card li.off::before{background:#C9A227}
 .st-card li.st-empty{padding-left:0;color:var(--mute)}.st-card li.st-empty::before{display:none}
 .st-card li b{font-weight:500}
 .st-card li p{font-size:14.5px;color:var(--mute)}
@@ -68,7 +70,11 @@ main.stp{flex:1;padding:clamp(48px,8vw,96px) 0 0}
     <h2 id="st-fixed-h">Fixed recently</h2>
     <ul></ul>
   </section>
-  <p class="st-note">This page checks Focus every minute while it's open. Something not working for you? <a class="link" href="mailto:lit@withfocus.io">Tell us</a>.</p>
+  <section class="st-card" id="st-hosts" aria-labelledby="st-hosts-h" hidden>
+    <h2 id="st-hosts-h">What we check</h2>
+    <ul></ul>
+  </section>
+  <p class="st-note">This page checks Focus every minute while it's open, and Focus checks each of its addresses every 5 minutes. Something not working for you? <a class="link" href="mailto:lit@withfocus.io">Tell us</a>.</p>
 </div></main>
 <footer>
   <div class="wrap">

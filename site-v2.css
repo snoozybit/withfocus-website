@@ -75,6 +75,7 @@ a.st:hover{color:var(--ink)}
 .st-dot{width:8px;height:8px;border-radius:50%;background:#A8A69E;flex:none}
 .st[data-state=ok] .st-dot{background:#3D7154}
 .st[data-state=bad] .st-dot{background:#C27C1A}
+.st[data-state=minor] .st-dot{background:#C9A227}
 .st[data-state=bad]{color:#8A5A12}
 .st-wrap{display:inline-flex}
 @media (max-width:640px){footer nav .st-wrap{flex-basis:100%}}
