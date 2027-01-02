@@ -2,7 +2,7 @@
    Tokens, base, buttons, header, section headings, footer and the status line.
    Every page links this first; page-only styles stay inline after it. */
 :root{
-  --bg:#F7F5F0; --bg-2:#F1EEE6; --surface:#FFFFFF; --ink:#141C17; --ink-2:#3E4A42; --mute:#6A756D;
+  --bg:#F7F5F0; --bg-2:#F1EEE6; --surface:#FFFFFF; --ink:#141C17; --ink-2:#3E4A42; --mute:#5F6A62;
   --line:#E5E1D7; --line-2:#D9D4C8; --green:#3D7154; --green-deep:#2E5A42; --green-tint:#E8F0EA; --green-tint-2:#D7E6DB;
   --sage:#6FA585; --amber:#B7791F; --amber-tint:#FBF1DE; --bad:#B4432F;
   --r-lg:22px; --r-md:14px; --r-sm:10px;
