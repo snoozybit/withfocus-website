@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Focus: text your computer</title>
-<meta name="description" content="Text your computer. Focus does the work on your own Mac, with your own apps and logins, and asks before anything risky. You approve from your phone in one tap.">
+<meta name="description" content="Text your computer. Focus does the work on your own Mac, with your own apps and logins, and asks before it sends, spends, deletes or changes your accounts. You approve from your phone in one tap.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://withfocus.io/">
 <meta property="og:title" content="Text your computer.">
-<meta property="og:description" content="Focus does the work on your own Mac and asks before anything risky. You approve from your phone in one tap.">
+<meta property="og:description" content="Focus does the work on your own Mac and asks before it sends, spends, deletes or changes your accounts. You approve from your phone in one tap.">
 <meta property="og:image" content="https://withfocus.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -393,7 +393,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-h">Text your computer.</h1>
-        <p class="lead">Focus does the work <span data-hosted-line>on your own Mac</span>, with your own apps and logins, and <span data-hosted-asks>asks before anything risky</span>. You approve from your phone in one tap.</p>
+        <p class="lead">Focus does the work <span data-hosted-line>on your own Mac</span>, with your own apps and logins, and asks before it sends, spends, deletes or changes your accounts. You approve from your phone in one tap.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a>
           <a class="btn btn-ghost" href="#how">How it works <span aria-hidden="true">↓</span></a>
@@ -613,7 +613,6 @@
 fetch('https://api.withfocus.io/v1/apps', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
   if (!a || a.hosted !== true) return;
   var el = document.querySelector('[data-hosted-line]'); if (el) el.textContent = 'in the cloud, or on your own Mac';
-  var ak = document.querySelector('[data-hosted-asks]'); if (ak) ak.textContent = 'asks before it sends, spends, deletes or changes your accounts';
   var dr = document.querySelector('[data-hosted-drafted]'); if (dr) dr.textContent = 'Drafted the reply';
 }).catch(function () {});
 </script>
