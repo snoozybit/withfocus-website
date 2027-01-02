@@ -272,6 +272,7 @@ function showPaths(code, em) {
     more.hidden = !open; macCard.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Hide the Mac steps' : 'Show the Mac steps';
+    if (open) seenMac(code);
   });
   var sm = document.querySelector('.small p'); if (sm) sm.textContent = 'Focus asks before it sends, spends, deletes or changes your accounts.';
   wrap.hidden = false;
@@ -281,10 +282,20 @@ function showPaths(code, em) {
   var m = /[?&]invite=([A-Za-z0-9-]{6,24})(?:&|$)/.exec(location.search);
   if (!m) return;
   var em = /[?&]email=([^&#]+)/.exec(location.search);
-  fetch('https://api.withfocus.io/v1/apps', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
-    if (a && a.hosted === true) showPaths(m[1].toUpperCase(), em ? em[1] : '');
+  // B-90: the invite opened (the code and the page only; the server keeps
+  // when, for God mode's setup funnel). With cloud work off, the Mac steps
+  // are the page, so they count as seen now; with it on, when expanded.
+  var code = m[1].toUpperCase();
+  fetch('https://api.withfocus.io/v1/apps?invite=' + encodeURIComponent(code) + '&seen=welcome', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
+    if (a && a.hosted === true) showPaths(code, em ? em[1] : '');
+    else seenMac(code);
   }).catch(function () {});
 })();
+function seenMac(code) {
+  if (seenMac.done) return;
+  seenMac.done = true;
+  fetch('https://api.withfocus.io/v1/apps?invite=' + encodeURIComponent(code) + '&seen=mac', { cache: 'no-store' }).catch(function () {});
+}
 // B-75: the server decides whether the iPhone app can be had (FOCUS_IPHONE_APP_URL).
 // Until it says so, step 2 says the app is coming and to pick Slack DM.
 fetch('https://api.withfocus.io/v1/apps', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
