@@ -121,6 +121,10 @@
     var go = document.getElementById('su-continue'); if (go) go.href = signInURL(em);
     var ask = document.getElementById('su-ask');
     if (ask) ask.hidden = !(askToken && (view === 'confirm' || view === 'queued'));
+    /* Round 43: the "what you'll see" preview only repeats itself once
+       they've signed up, so it goes after submit. */
+    var qt = document.getElementById('qt');
+    if (qt) qt.hidden = view !== 'new';
   }
   if (card) {
     var form = document.getElementById('su'), input = document.getElementById('su-email'), btn = document.getElementById('su-btn');
@@ -161,23 +165,39 @@
       setTimeout(function () { show('queued'); var q = card.querySelector('[data-view="queued"]'); if (q) q.focus(); }, 60);
     });
     document.getElementById('su-reset').addEventListener('click', function () { askToken = ''; clear(); show('new'); input.value = ''; input.focus(); });
-    /* A chip fills once the answer is saved, with "Saved" for 2 s; another
-       chip in the row replaces it. If it isn't saved, nothing changes. */
+    /* A chip fills once the answer is saved, with "Saved" for 2 s. Single
+       rows: another chip replaces it. The coding-agent row (data-multi) is a
+       set: a tap adds or removes, and "None yet" clears the others. If it
+       isn't saved, nothing changes. */
     var askEl = document.getElementById('su-ask');
     if (askEl) askEl.addEventListener('click', function (e) {
       var chip = e.target.closest('.chip');
-      if (!chip || !askToken || chip.getAttribute('aria-busy') === 'true') return;
+      if (!chip || !askToken) return;
       var row = chip.closest('.ask-q'), note = row.querySelector('legend em');
-      chip.setAttribute('aria-busy', 'true');
+      if (row.getAttribute('aria-busy') === 'true') return;
+      var chips = Array.prototype.slice.call(row.querySelectorAll('.chip')), want;
+      if (row.hasAttribute('data-multi')) {
+        var on = chip.getAttribute('aria-pressed') !== 'true', v = chip.dataset.value;
+        want = chips.filter(function (c) {
+          if (c === chip) return on;
+          if (!on || c.getAttribute('aria-pressed') !== 'true') return false;
+          return v !== 'none' && c.dataset.value !== 'none';
+        });
+      } else {
+        want = [chip];
+      }
+      var value = want.map(function (c) { return c.dataset.value; }).join(',');
+      row.setAttribute('aria-busy', 'true'); chip.setAttribute('aria-busy', 'true');
+      var done = function () { row.removeAttribute('aria-busy'); chip.removeAttribute('aria-busy'); };
       fetch(ANSWER, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ token: askToken, field: chip.dataset.field, value: chip.dataset.value }) })
+        body: JSON.stringify({ token: askToken, field: chip.dataset.field, value: value }) })
         .then(function (r) {
-          chip.removeAttribute('aria-busy');
+          done();
           if (!r.ok) return;
-          row.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', want.indexOf(c) >= 0 ? 'true' : 'false'); });
           if (note) { note.textContent = 'Saved'; note.classList.add('on'); clearTimeout(note._t); note._t = setTimeout(function () { note.classList.remove('on'); }, 2000); }
         })
-        .catch(function () { chip.removeAttribute('aria-busy'); });
+        .catch(done);
     });
   }
 
