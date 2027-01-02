@@ -328,6 +328,19 @@
 .su-links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
 .su-btnlink{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .alt{font-size:14px;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
+.ask{display:grid;gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ask-h{font:600 15.5px var(--body);letter-spacing:-.01em;color:var(--ink)}
+.ask-h span{font-weight:400;color:var(--mute)}
+.ask-q{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.ask-q legend{padding:0;font-size:14px;color:var(--ink-2)}
+.ask-q legend em{font-style:normal;margin-left:8px;font-size:13px;color:var(--green);opacity:0;transition:opacity .2s var(--ease)}
+.ask-q legend em.on{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2);font:500 15px var(--body);color:var(--ink);cursor:pointer;transition:background .15s var(--ease),box-shadow .15s var(--ease)}
+.chip:hover{box-shadow:inset 0 0 0 1px #BDB7A9}
+.chip[aria-pressed=true]{background:var(--green-tint);box-shadow:inset 0 0 0 1.5px var(--green);color:var(--green-deep)}
+.chip[aria-pressed=true]::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.chip[aria-busy=true]{opacity:.6}
 .pull{display:inline-flex;gap:3px;margin-left:4px}.pull i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:pull 1s infinite}.pull i:nth-child(2){animation-delay:.15s}.pull i:nth-child(3){animation-delay:.3s}
 @keyframes pull{0%,100%{opacity:.3}50%{opacity:1}}
 
@@ -554,6 +567,23 @@
           <b>Welcome back.</b>
           <p>Your Focus workspace is ready.</p>
           <div><a class="btn btn-primary" href="https://api.withfocus.io/" data-open-focus>Open Focus</a></div>
+        </div>
+        <div class="ask" id="su-ask" hidden>
+          <p class="ask-h">Help us pick who goes first <span>(optional)</span></p>
+          <fieldset class="ask-q"><legend>What do you do?<em aria-live="polite"></em></legend><div class="chips">
+            <button type="button" class="chip" data-field="role" data-value="founder" aria-pressed="false">Founder</button>
+            <button type="button" class="chip" data-field="role" data-value="engineer" aria-pressed="false">Engineer</button>
+            <button type="button" class="chip" data-field="role" data-value="other" aria-pressed="false">Something else</button></div></fieldset>
+          <fieldset class="ask-q"><legend>How big is your team?<em aria-live="polite"></em></legend><div class="chips">
+            <button type="button" class="chip" data-field="size" data-value="1" aria-pressed="false">Just me</button>
+            <button type="button" class="chip" data-field="size" data-value="2-10" aria-pressed="false">2–10</button>
+            <button type="button" class="chip" data-field="size" data-value="11-50" aria-pressed="false">11–50</button>
+            <button type="button" class="chip" data-field="size" data-value="more" aria-pressed="false">More</button></div></fieldset>
+          <fieldset class="ask-q"><legend>Which coding agent do you use?<em aria-live="polite"></em></legend><div class="chips">
+            <button type="button" class="chip" data-field="agents" data-value="claude-code" aria-pressed="false">Claude Code</button>
+            <button type="button" class="chip" data-field="agents" data-value="codex" aria-pressed="false">Codex</button>
+            <button type="button" class="chip" data-field="agents" data-value="cursor" aria-pressed="false">Cursor</button>
+            <button type="button" class="chip" data-field="agents" data-value="none" aria-pressed="false">None yet</button></div></fieldset>
         </div>
         <p class="alt">Already using Focus? <a class="link" href="https://api.withfocus.io/" data-open-focus>Open Focus</a></p>
       </div>

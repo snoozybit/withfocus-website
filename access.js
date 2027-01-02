@@ -8,6 +8,10 @@
 (function () {
   var APP = 'https://api.withfocus.io/';
   var JOIN = 'https://api.withfocus.io/v1/beta/waitlist';
+  var ANSWER = 'https://api.withfocus.io/v1/waitlist/answers';
+  /* B-84: the submit's 24 h answer token, kept in this page only. The three
+     optional questions show while it's there; each chip saves on tap. */
+  var askToken = '';
   var MAC_SCHEME = 'focus://home';
   var MAC_DOWNLOAD = 'https://api.withfocus.io/download/mac';   /* not served yet: see signup-queue.md */
   var KEY = 'focus.access', MAC_KEY = 'focus.macApp';
@@ -115,6 +119,8 @@
     card.querySelectorAll('[data-view]').forEach(function (n) { n.hidden = n.getAttribute('data-view') !== view; });
     var fin = document.getElementById('su-finish'); if (fin) fin.href = signInURL(em);
     var go = document.getElementById('su-continue'); if (go) go.href = signInURL(em);
+    var ask = document.getElementById('su-ask');
+    if (ask) ask.hidden = !(askToken && (view === 'confirm' || view === 'queued'));
   }
   if (card) {
     var form = document.getElementById('su'), input = document.getElementById('su-email'), btn = document.getElementById('su-btn');
@@ -135,8 +141,9 @@
       btn.disabled = true; btn.innerHTML = 'Getting started<span class="pull" aria-hidden="true"><i></i><i></i><i></i></span>';
       var body = { email: v, agree: agree ? agree.value : undefined, _gotcha: form.elements._gotcha.value };
       fetch(JOIN, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var er = new Error(d.error || ''); er.status = r.status; throw er; } }); })
-        .then(function () {
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var er = new Error(d.error || ''); er.status = r.status; throw er; } return d; }); })
+        .then(function (d) {
+          askToken = (d && typeof d.answer_token === 'string') ? d.answer_token : '';
           write({ state: 'new', email: v });
           btn.disabled = false; btn.textContent = 'Get started';
           show('confirm'); var c = document.getElementById('su-continue'); if (c) c.focus();
@@ -153,7 +160,25 @@
       var cur = read(); write({ state: 'queued', email: cur.email || '' });
       setTimeout(function () { show('queued'); var q = card.querySelector('[data-view="queued"]'); if (q) q.focus(); }, 60);
     });
-    document.getElementById('su-reset').addEventListener('click', function () { clear(); show('new'); input.value = ''; input.focus(); });
+    document.getElementById('su-reset').addEventListener('click', function () { askToken = ''; clear(); show('new'); input.value = ''; input.focus(); });
+    /* A chip fills once the answer is saved, with "Saved" for 2 s; another
+       chip in the row replaces it. If it isn't saved, nothing changes. */
+    var askEl = document.getElementById('su-ask');
+    if (askEl) askEl.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (!chip || !askToken || chip.getAttribute('aria-busy') === 'true') return;
+      var row = chip.closest('.ask-q'), note = row.querySelector('legend em');
+      chip.setAttribute('aria-busy', 'true');
+      fetch(ANSWER, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ token: askToken, field: chip.dataset.field, value: chip.dataset.value }) })
+        .then(function (r) {
+          chip.removeAttribute('aria-busy');
+          if (!r.ok) return;
+          row.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+          if (note) { note.textContent = 'Saved'; note.classList.add('on'); clearTimeout(note._t); note._t = setTimeout(function () { note.classList.remove('on'); }, 2000); }
+        })
+        .catch(function () { chip.removeAttribute('aria-busy'); });
+    });
   }
 
   paint();
