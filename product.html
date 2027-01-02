@@ -116,6 +116,9 @@ code{font:500 .9em var(--mono);background:#F1EEE7;border-radius:6px;padding:1px 
 .cta{margin:clamp(48px,7vw,88px) auto 0}
 .cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding:clamp(28px,5vw,56px);border-radius:28px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-lg)}
 .cta-box .btn{min-height:48px;padding:0 24px;font-size:16px}
+/* B-85: the soft axes of Fraunces. The font shorthand resets font-variation-settings, so every display selector is listed here, after the shorthands (scripts/check-fonts-soft.py --fix). */
+.page-hero h1,
+.feat-name h2 { font-variation-settings: "SOFT" 100, "WONK" 0; }
 </style>
 </head>
 <body>

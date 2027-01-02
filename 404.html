@@ -31,6 +31,8 @@ main.nf + footer{margin-top:0}
 .nf-in p{max-width:44ch;font-size:clamp(17px,1.6vw,19px);color:var(--ink-2)}
 .nf-in .btn{margin-top:8px;min-height:48px;padding:0 24px;font-size:16px}
 @media (prefers-reduced-motion:no-preference){.nf-in img{animation:breathe 2s ease-in-out infinite alternate;transform-origin:50% 90%}@keyframes breathe{to{transform:scale(1.02)}}}
+/* B-85: the soft axes of Fraunces. The font shorthand resets font-variation-settings, so every display selector is listed here, after the shorthands (scripts/check-fonts-soft.py --fix). */
+.nf-in h1 { font-variation-settings: "SOFT" 100, "WONK" 0; }
 </style>
 </head>
 <body>

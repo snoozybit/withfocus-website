@@ -42,7 +42,7 @@
   var css = '.of-dlg{margin:auto;border:0;padding:0;border-radius:20px;background:#22332A;color:#F0F4EF;width:min(380px,calc(100vw - 32px));box-shadow:0 0 0 1px rgba(240,244,239,.12),0 30px 60px -20px rgba(0,0,0,.6);font:400 15px/1.5 Figtree,system-ui,sans-serif}' +
     '.of-dlg::backdrop{background:rgba(10,16,12,.55);backdrop-filter:blur(2px)}' +
     '.of-in{display:grid;gap:14px;padding:22px}' +
-    '.of-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.of-hd b{font:560 19px Fraunces,Georgia,serif;letter-spacing:0}' +
+    '.of-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.of-hd b{font:560 19px Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:0}' +
     '.of-x{background:none;border:0;color:inherit;opacity:.7;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;border-radius:8px}.of-x:hover{opacity:1}' +
     '.of-list{display:grid;gap:8px}' +
     '.of-opt{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:0;cursor:pointer;background:rgba(240,244,239,.06);box-shadow:inset 0 0 0 1px rgba(240,244,239,.12);color:inherit;font:inherit;text-decoration:none}' +

@@ -29,6 +29,8 @@ main.ty{flex:1;padding:clamp(48px,8vw,96px) 0 0}
 .ty-card img{width:96px;height:96px}
 .ty-card h1{font:var(--display-wght) clamp(34px,6vw,48px)/1.05 var(--font-display);letter-spacing:-.02em}
 .ty-card p{font-size:17px;color:var(--ink-2)}
+/* B-85: the soft axes of Fraunces. The font shorthand resets font-variation-settings, so every display selector is listed here, after the shorthands (scripts/check-fonts-soft.py --fix). */
+.ty-card h1 { font-variation-settings: "SOFT" 100, "WONK" 0; }
 </style>
 </head>
 <body>

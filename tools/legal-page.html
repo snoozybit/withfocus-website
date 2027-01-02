@@ -76,6 +76,11 @@ footer .f-l{display:flex;align-items:center;gap:10px}
 footer .f-l img{width:22px;height:22px;border-radius:6px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer nav a:hover{color:var(--ink)}
+/* B-85: the soft axes of Fraunces. The font shorthand resets font-variation-settings, so every display selector is listed here, after the shorthands (scripts/check-fonts-soft.py --fix). */
+.logo,
+h1,
+.card h2,
+.card h3 { font-variation-settings: "SOFT" 100, "WONK" 0; }
 </style>
 </head>
 <body>

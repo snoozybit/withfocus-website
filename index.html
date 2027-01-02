@@ -45,7 +45,7 @@
 .ph-head img{border-radius:6px}
 .ph-head span{margin-left:auto;font:500 12px var(--body);color:#8A5A12;background:var(--amber-tint);border-radius:999px;padding:3px 9px}
 .phone .queue{display:grid;grid-template-columns:1fr;gap:10px;padding:0 4px}
-.phone .item b{font-size:16px}
+.phone .item b{font:var(--display-wght) 18px/1.25 var(--font-display);letter-spacing:0}
 .phone .item p{font-size:13.5px}
 .phone .item .row{flex-wrap:wrap}
 .phone .item .row button.go{min-height:38px;padding:0 14px;font-size:13.5px}
@@ -345,7 +345,14 @@
 .chip[aria-busy=true]{opacity:.6}
 .pull{display:inline-flex;gap:3px;margin-left:4px}.pull i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:pull 1s infinite}.pull i:nth-child(2){animation-delay:.15s}.pull i:nth-child(3){animation-delay:.3s}
 @keyframes pull{0%,100%{opacity:.3}50%{opacity:1}}
-
+/* B-85: the soft axes of Fraunces. The font shorthand resets font-variation-settings, so every display selector is listed here, after the shorthands (scripts/check-fonts-soft.py --fix). */
+.hero h1,
+.phone .item b,
+.step h3,
+.main-h h3,
+.feat h3,
+.su-step b,
+.done b { font-variation-settings: "SOFT" 100, "WONK" 0; }
 </style>
 </head>
 <body>

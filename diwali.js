@@ -9,7 +9,7 @@
   var css = [
     '.dw{position:relative;z-index:30;overflow:hidden;background:#152017;color:#F0F4EF;border-bottom:1px solid rgba(245,184,61,.22);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}',
     '.dw-msg{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:0;padding:11px 48px 4px;font-size:15px;line-height:22px;text-align:center}',
-    '.dw-msg b{font:600 17px/22px "Fraunces",Georgia,serif,sans-serif;letter-spacing:-.01em;color:#F5C65B}',
+    '.dw-msg b{font:560 18px/22px "Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:0;color:#F5C65B}',
     '.dw-from{display:inline-flex;align-items:center;gap:5px;color:#AFC0AE}',
     '.dw-from strong{font-weight:600;color:#F0F4EF}',
     '.dw-from img{display:block}',
