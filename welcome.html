@@ -152,7 +152,7 @@ h1,
       <section class="card" data-card-mac>
         <span class="ic" aria-hidden="true"><svg><use href="#i-laptop"/></svg></span>
         <h2 data-mac-title>Set up on your Mac</h2>
-        <p class="meta">About 5 minutes</p>
+        <p class="meta">About 15 minutes</p>
         <p data-mac-blurb>Everything the phone path does, plus files and apps on your Mac.</p>
         <button class="go sec" type="button" data-mac-toggle aria-expanded="false">Show the Mac steps</button>
         <div class="mac-more" data-mac-more hidden>
@@ -168,7 +168,7 @@ h1,
   <ol class="steps" data-steps>
     <li class="step" data-visual="welcome-1">
       <span class="n">1</span>
-      <h2>Install <small>(about 5 minutes)</small></h2>
+      <h2>Install <small>(about 15 minutes)</small></h2>
       <p>Run this in Terminal on your Mac:</p>
       <div class="cmd"><code id="install">curl -fsSL https://api.withfocus.io/install.sh | bash</code><button class="copy" type="button" data-copy="install" aria-label="Copy the install command"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
       <p>It installs Focus and walks you through the rest.</p>
@@ -223,7 +223,9 @@ h1,
   document.querySelector('[data-invited]').hidden = false;
   document.title = "You're in · Focus";
   var code = m[1].toUpperCase();
-  document.getElementById('install').textContent = 'curl -fsSL "https://api.withfocus.io/install.sh?invite=' + code + '" | bash';
+  // B-119: the one install line (Focus's internal/installline), the code
+  // in FOCUS_INVITE; /v1/apps below replaces it with the server's copy.
+  document.getElementById('install').textContent = 'curl -fsSL https://api.withfocus.io/install.sh | FOCUS_INVITE=' + code + ' bash';
   document.querySelector('[data-invite-code]').textContent = code;
   document.querySelector('[data-invite-note]').hidden = false;
   // B-48: invite links land here now; the web sign-in keeps the code (and
@@ -253,7 +255,7 @@ function showPaths(code, em) {
   if (win) {
     document.querySelector('[data-mac-title]').textContent = 'Set up on your PC';
     document.querySelector('[data-mac-blurb]').textContent = 'Everything the phone path does, plus files and apps on your PC.';
-    document.getElementById('install').textContent = 'irm https://api.withfocus.io/install.ps1 | iex; focus setup';
+    document.getElementById('install').textContent = (window.focusInstall && window.focusInstall.powershell) || 'irm https://api.withfocus.io/install.ps1 | iex';
     var s1 = document.querySelector('[data-visual="welcome-1"] p'); if (s1) s1.textContent = 'Run this in PowerShell on your PC:';
     var note = document.querySelector('[data-invite-note]'); if (note) note.innerHTML = 'Setup asks for your invite code: <b>' + code + '</b>.';
   }
@@ -287,6 +289,8 @@ function showPaths(code, em) {
   // are the page, so they count as seen now; with it on, when expanded.
   var code = m[1].toUpperCase();
   fetch('https://api.withfocus.io/v1/apps?invite=' + encodeURIComponent(code) + '&seen=welcome', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
+    // B-119: the server's install lines, the same as the email and Today.
+    if (a && a.install && a.install.bash) { window.focusInstall = a.install; document.getElementById('install').textContent = a.install.bash; }
     if (a && a.hosted === true) showPaths(code, em ? em[1] : '');
     else seenMac(code);
   }).catch(function () {});
