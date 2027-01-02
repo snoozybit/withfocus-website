@@ -65,6 +65,9 @@
 .step .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green-tint);color:var(--green-deep);font:600 15px var(--body);margin-bottom:6px}
 .step h3{font:var(--display-wght) 22px/1.2 var(--font-display);letter-spacing:0}
 .step p{color:var(--ink-2);font-size:15.5px}
+/* pain strip under the hero: the step cards, without the number */
+.pains{list-style:none}
+#why{padding-top:clamp(56px,7vw,88px)}
 .step p.say{justify-self:start;margin-top:4px;padding:10px 13px;border-radius:14px;border-bottom-right-radius:5px;background:var(--green);color:#fff;font-size:15px;line-height:1.45}
 
 /* proof */
@@ -392,8 +395,8 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-h">Text your computer.</h1>
-        <p class="lead">Focus does the work <span data-hosted-line>on your own Mac</span>, with your own apps and logins, and asks before it sends, spends, deletes or changes your accounts. You approve from your phone in one tap.</p>
+        <h1 id="hero-h">Hand off the busywork. Keep the final say.</h1>
+        <p class="lead">Replies, follow-ups, invoices and scheduling eat your day. Focus does them <span data-hosted-line>on your own computer</span>, with your own accounts, and asks before it sends, spends, deletes or changes them. You approve from your phone in one tap.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a>
           <a class="btn btn-ghost" href="#how">How it works <span aria-hidden="true">↓</span></a>
@@ -442,11 +445,22 @@
     </div>
   </section>
 
+  <section class="band" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="why-h">What Focus takes off your plate</h2>
+      <ul class="steps pains">
+        <li class="step"><h3>The inbox that never ends.</h3><p>Focus reads, sorts and drafts the replies. You approve the ones that go.</p></li>
+        <li class="step"><h3>The follow-ups you forget.</h3><p>Focus chases invoices, intros and “just checking in”, and tells you when someone answers.</p></li>
+        <li class="step"><h3>AI that writes but can’t do.</h3><p>Chat tools hand you text to paste. Focus opens Gmail, Slack and your files and does the work, and asks first.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="head center">
         <p class="kicker">How it works</p>
-        <h2 class="h2" id="how-h">You text. It works. You approve.</h2>
+        <h2 class="h2" id="how-h">Text your computer. It works. You approve.</h2>
       </div>
       <ol class="steps">
         <li class="step" data-visual="how-1"><span class="n">1</span><h3>Text it</h3><p class="say">“Chase the Acme invoice and draft a polite reminder.”</p></li>
