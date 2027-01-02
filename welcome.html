@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..600,0..100,0..1&family=Figtree:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site-v2.css">
 <style>
 /* B-23: the beta welcome page, linked from the invite email. Same tokens as the home page (direction B).
@@ -22,7 +22,7 @@
   --line:#E5E1D7; --line-2:#D9D4C8; --green:#3D7154; --green-deep:#2E5A42; --green-tint:#E8F0EA; --green-tint-2:#D7E6DB;
   --r-lg:22px; --r-md:14px;
   --shadow:0 1px 0 rgba(20,28,23,.04),0 12px 32px -18px rgba(20,28,23,.22);
-  --body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --body:var(--font-sans); --mono:var(--font-mono);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -38,18 +38,18 @@ button{font:inherit;color:inherit}
 code{font:500 .92em var(--mono);background:var(--bg-2);border-radius:6px;padding:1px 6px;white-space:nowrap}
 
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:inline-flex;align-items:center;gap:10px;font:600 19px var(--body);letter-spacing:-.02em}
+.logo{display:inline-flex;align-items:center;gap:10px;font:var(--display-wght) 19px var(--font-display);letter-spacing:0}
 .logo img{width:30px;height:30px;border-radius:8px}
 
 main{padding:clamp(28px,6vw,56px) 0 0}
 .peep{width:96px;height:96px}
-h1{margin-top:14px;font:700 clamp(40px,7vw,56px)/1.02 var(--body);letter-spacing:-.045em}
+h1{margin-top:14px;font:var(--display-wght) clamp(40px,7vw,56px)/1.02 var(--font-display);letter-spacing:-.02em}
 .lead{margin-top:16px;font-size:clamp(17px,2vw,19px);color:var(--ink-2);text-wrap:pretty}
 
 .steps{list-style:none;display:grid;gap:16px;margin-top:36px}
 .step{position:relative;display:grid;gap:4px;padding:24px 24px 24px 74px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
 .step .n{position:absolute;left:24px;top:24px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green-tint);color:var(--green-deep);font:600 15px var(--body)}
-.step h2{font:600 20px/1.3 var(--body);letter-spacing:-.02em;padding-top:4px}
+.step h2{font:var(--display-wght) 20px/1.3 var(--font-display);letter-spacing:0;padding-top:4px}
 .step h2 small{font:400 15px var(--body);color:var(--mute);letter-spacing:0}
 .step p,.step li{color:var(--ink-2);font-size:15.5px}
 .step > * + *:not(h2){margin-top:6px}

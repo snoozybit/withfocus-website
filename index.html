@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..600,0..100,0..1&family=Figtree:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site-v2.css">
 <style>
 /* Direction B (Google Flow board, picked 29 Dec 2026): product-led, calm, Focus green on warm off-white.
@@ -28,7 +28,7 @@
 .hero{padding:clamp(40px,7vw,88px) 0 0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}}
-.hero h1{font:700 clamp(44px,6.6vw,80px)/1 var(--body);letter-spacing:-.045em;text-wrap:balance}
+.hero h1{font:var(--display-wght) clamp(44px,6.6vw,80px)/1 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
 .hero .lead{margin-top:22px;max-width:40ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hero .actions .btn{min-height:48px;padding:0 24px;font-size:16px}
@@ -63,7 +63,7 @@
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
 .step{display:grid;gap:8px;align-content:start;padding:28px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
 .step .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green-tint);color:var(--green-deep);font:600 15px var(--body);margin-bottom:6px}
-.step h3{font:600 22px/1.2 var(--body);letter-spacing:-.02em}
+.step h3{font:var(--display-wght) 22px/1.2 var(--font-display);letter-spacing:0}
 .step p{color:var(--ink-2);font-size:15.5px}
 .step p.say{justify-self:start;margin-top:4px;padding:10px 13px;border-radius:14px;border-bottom-right-radius:5px;background:var(--green);color:#fff;font-size:15px;line-height:1.45}
 
@@ -106,7 +106,7 @@
 .side .count{margin-left:auto;font:500 11.5px var(--mono);background:var(--green);color:#fff;border-radius:999px;padding:1px 7px}
 .main{padding:22px 24px 18px;min-width:0}
 .main-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
-.main-h h3{font:600 18px var(--body);letter-spacing:-.01em}
+.main-h h3{font:var(--display-wght) 18px var(--font-display);letter-spacing:0}
 .main-h span{font-size:13px;color:var(--mute)}
 .queue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .item{display:grid;gap:8px;align-content:start;padding:14px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(20,28,23,.04)}
@@ -224,7 +224,7 @@
 .feat{display:grid;gap:6px;align-content:start;padding:28px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
 .feat .kicker{display:flex;align-items:center;gap:8px}
 .feat .kicker svg{width:18px;height:18px}
-.feat h3{font:600 24px/1.2 var(--body);letter-spacing:-.025em}
+.feat h3{font:var(--display-wght) 24px/1.2 var(--font-display);letter-spacing:0}
 .feat p{color:var(--ink-2);font-size:15.5px;max-width:46ch}
 .feat .more{margin-top:6px;font-size:14.5px;font-weight:500;color:var(--green-deep)}
 .feat .more:hover{text-decoration:underline;text-underline-offset:.2em}
@@ -318,13 +318,13 @@
 .consent-body b{color:var(--ink);font-weight:600}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
 .su-step{display:grid;gap:6px}
-.su-step b{font:600 19px var(--body);letter-spacing:-.015em}
+.su-step b{font:var(--display-wght) 19px var(--font-display);letter-spacing:0}
 .su-step p{color:var(--ink-2);font-size:15px}
 .su-step div{margin-top:8px}
 .su-step:focus,.done:focus{outline:none}
 .done{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center;padding:16px;border-radius:14px;background:var(--green-tint);box-shadow:inset 0 0 0 1px var(--green-tint-2)}
 .done svg{grid-row:span 2;width:40px;height:auto}
-.done b{font:600 18px var(--body);letter-spacing:-.015em}
+.done b{font:var(--display-wght) 18px var(--font-display);letter-spacing:0}
 .done p{font-size:14.5px;color:var(--ink-2)}
 .su-links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
 .su-btnlink{background:none;border:0;padding:0;font:inherit;cursor:pointer}

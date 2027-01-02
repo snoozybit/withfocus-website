@@ -228,7 +228,7 @@ export function setPicked(dot, state) {
 function textCanvas(text, { bg = '#F0F4EF', fg = '#1C2B1E', w = 512, h = 128, radius = 48, size = 60 } = {}) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d');
   x.fillStyle = bg; x.beginPath(); x.roundRect ? x.roundRect(4, 4, w - 8, h - 8, radius) : x.rect(4, 4, w - 8, h - 8); x.fill();
-  x.fillStyle = fg; x.font = `600 ${size}px Geist, Inter, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 2);
+  x.fillStyle = fg; x.font = `600 ${size}px Figtree, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 2);
   return new THREE.CanvasTexture(cv);
 }
 export function textSprite(text, o = {}) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas(text, o), transparent: true, depthWrite: false })); s.scale.set(4.4, 1.1, 1); return s; }
