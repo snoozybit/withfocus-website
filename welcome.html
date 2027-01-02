@@ -72,6 +72,24 @@ h1{margin-top:14px;font:var(--display-wght) clamp(40px,7vw,56px)/1.02 var(--font
 .btn-join:hover{background:var(--green)}
 .small{margin-top:28px;display:grid;gap:4px;font-size:14px;color:var(--mute)}
 
+/* B-71: two ways in (hosted on). Phone first; the Mac card first on a Mac browser. */
+.paths{display:grid;gap:16px;margin-top:28px}
+@media (min-width:900px){.paths-wide{width:min(880px,100vw - 40px);margin-left:50%;transform:translateX(-50%)}.paths{grid-template-columns:1fr 1fr;align-items:start}.paths .card.open{grid-column:1 / -1}}
+.card{display:grid;gap:8px;min-width:0;padding:24px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.card.rec{box-shadow:inset 0 0 0 1.5px var(--green),var(--shadow)}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--green-tint);color:var(--green-deep)}
+.card .ic svg{width:22px;height:22px}
+.card h2{font:600 22px/1.25 var(--body);letter-spacing:-.02em}
+.card .meta{font-size:14px;color:var(--mute)}
+.card p{color:var(--ink-2);font-size:15.5px}
+.card .go{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:8px;border-radius:12px;font:600 16px var(--body);border:0;cursor:pointer;width:100%}
+.card .go.pri{background:var(--green-deep);color:#fff}.card .go.pri:hover{background:var(--green)}
+.card .go.sec{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}.card .go.sec:hover{background:var(--bg-2)}
+.card .mac-more{margin-top:8px;min-width:0}
+.card .step{box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.card .mac-more .steps{margin-top:12px}
+.card .phone-first{display:grid;gap:10px;justify-items:start;margin-top:6px}
+.lead2{margin-top:8px;font-size:16px;color:var(--ink-2)}
 footer{margin-top:clamp(56px,8vw,88px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
@@ -82,6 +100,8 @@ footer nav a:hover{color:var(--ink)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/></g></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -111,7 +131,36 @@ footer nav a:hover{color:var(--ink)}
   <h1>You're in.</h1>
   <p class="lead">Focus is a helper you text from your phone. It works on your Mac and asks before anything risky. Here's how to start.</p>
 
-  <ol class="steps">
+  <!-- B-71: with cloud work on, the script builds two cards here and moves
+       the steps below into the Mac card (Show the Mac steps). Off, the page
+       stays exactly as it was. -->
+  <p class="lead2" data-paths-lead hidden>Pick how to start. You can do the other one later.</p>
+  <div class="paths-wide" data-paths-wrap hidden>
+    <div class="paths" data-paths>
+      <section class="card rec" data-card-cloud>
+        <span class="ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+        <h2>Start on your phone or the web</h2>
+        <p class="meta">About 2 minutes</p>
+        <p>Peep works with your email, calendar and Slack. Add your Mac later for files and apps.</p>
+        <a class="go pri" data-start-now href="https://api.withfocus.io/start">Start now</a>
+      </section>
+      <section class="card" data-card-mac>
+        <span class="ic" aria-hidden="true"><svg><use href="#i-laptop"/></svg></span>
+        <h2 data-mac-title>Set up on your Mac</h2>
+        <p class="meta">About 5 minutes</p>
+        <p data-mac-blurb>Everything the phone path does, plus files and apps on your Mac.</p>
+        <button class="go sec" type="button" data-mac-toggle aria-expanded="false">Show the Mac steps</button>
+        <div class="mac-more" data-mac-more hidden>
+          <div class="phone-first" data-mac-phone hidden>
+            <p>Open this page on your Mac to copy the line.</p>
+            <a class="link" data-mail-page href="mailto:">Email me this page</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <ol class="steps" data-steps>
     <li class="step" data-visual="welcome-1">
       <span class="n">1</span>
       <h2>Install <small>(about 15 minutes)</small></h2>
@@ -178,6 +227,56 @@ footer nav a:hover{color:var(--ink)}
   var web = 'https://api.withfocus.io/?beta=' + encodeURIComponent(code) + (em ? '&email=' + em[1] : '');
   document.querySelector('[data-invite-web-link]').href = web;
   document.querySelector('[data-invite-web]').hidden = false;
+})();
+// B-71: with cloud work on (/v1/apps "hosted"), two ways in: the phone or
+// web path first (Start now opens api.withfocus.io/start with the code),
+// and the Mac card, whose Show the Mac steps expands today's steps in
+// place. A Mac browser gets the Mac card first and primary; Windows reads
+// "your PC" with the install.ps1 line. Off: nothing here runs.
+function showPaths(code, em) {
+  var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
+  var phone = /iPhone|iPad|iPod|Android|Mobile/.test(ua) || (/Macintosh/.test(ua) && touch) || innerWidth < 600;
+  var win = /Windows/.test(ua), mac = /Macintosh|Mac OS X/.test(ua) && !phone;
+  var wrap = document.querySelector('[data-paths-wrap]'), paths = document.querySelector('[data-paths]');
+  var cloud = document.querySelector('[data-card-cloud]'), macCard = document.querySelector('[data-card-mac]');
+  var more = document.querySelector('[data-mac-more]'), toggle = document.querySelector('[data-mac-toggle]');
+  var start = document.querySelector('[data-start-now]');
+  start.href = 'https://api.withfocus.io/start?invite=' + encodeURIComponent(code) + (em ? '&email=' + em : '') + '&path=cloud';
+  document.querySelector('[data-invited] .lead').textContent = 'Focus is a helper you text from your phone. It works with your email, calendar and Slack, and on your Mac if you add it. It asks before it sends, spends, deletes or changes your accounts.';
+  if (win) {
+    document.querySelector('[data-mac-title]').textContent = 'Set up on your PC';
+    document.querySelector('[data-mac-blurb]').textContent = 'Everything the phone path does, plus files and apps on your PC.';
+    document.getElementById('install').textContent = 'irm https://api.withfocus.io/install.ps1 | iex; focus setup';
+    var s1 = document.querySelector('[data-visual="welcome-1"] p'); if (s1) s1.textContent = 'Run this in PowerShell on your PC:';
+    var note = document.querySelector('[data-invite-note]'); if (note) note.innerHTML = 'Setup asks for your invite code: <b>' + code + '</b>.';
+  }
+  if (mac) {
+    paths.insertBefore(macCard, cloud);
+    toggle.className = 'go pri'; start.className = 'go sec';
+    macCard.classList.add('rec'); cloud.classList.remove('rec');
+  }
+  if (phone) {
+    document.querySelector('[data-mac-phone]').hidden = false;
+    document.querySelector('[data-mail-page]').href = 'mailto:?subject=' + encodeURIComponent('Set up Focus on your Mac') + '&body=' + encodeURIComponent(location.href);
+  }
+  more.appendChild(document.querySelector('[data-steps]'));
+  toggle.addEventListener('click', function () {
+    var open = more.hidden;
+    more.hidden = !open; macCard.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Hide the Mac steps' : 'Show the Mac steps';
+  });
+  var sm = document.querySelector('.small p'); if (sm) sm.textContent = 'Focus asks before it sends, spends, deletes or changes your accounts.';
+  wrap.hidden = false;
+  document.querySelector('[data-paths-lead]').hidden = false;
+}
+(function () {
+  var m = /[?&]invite=([A-Za-z0-9-]{6,24})(?:&|$)/.exec(location.search);
+  if (!m) return;
+  var em = /[?&]email=([^&#]+)/.exec(location.search);
+  fetch('https://api.withfocus.io/v1/apps', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
+    if (a && a.hosted === true) showPaths(m[1].toUpperCase(), em ? em[1] : '');
+  }).catch(function () {});
 })();
 // B-75: the server decides whether the iPhone app can be had (FOCUS_IPHONE_APP_URL).
 // Until it says so, step 2 says the app is coming and to pick Slack DM.
