@@ -1,7 +1,8 @@
 /* Sign-up and "Open Focus" for withfocus.io.
    - New visitors: work email → interest recorded (POST /v1/beta/waitlist) → the Focus web sign-in confirms the email
      with a code → "You're in" (queued).
-   - Registered people: "Open Focus" → the Mac app (focus://) when it's there, the web app, or Download for Mac.
+   - Registered people: "Open Focus" → the web app. With MAC_APP on (B-41: a signed download is served), also the Mac app
+     (focus://) when it's there, and Download for Mac.
    The site can't see the Focus session (it lives on api.withfocus.io), so it keeps its own small note in localStorage:
    focus.access = {state: 'queued' | 'ready', email}. The Focus app can also send people back with #in=queued or #in=ready
    (see focus/docs/design/signup-queue.md); both set the note. No cookies. */
@@ -13,7 +14,10 @@
      optional questions show while it's there; each chip saves on tap. */
   var askToken = '';
   var MAC_SCHEME = 'focus://home';
-  var MAC_DOWNLOAD = 'https://api.withfocus.io/download/mac';   /* not served yet: see signup-queue.md */
+  var MAC_DOWNLOAD = 'https://api.withfocus.io/download/mac';   /* not served yet: see signup-queue.md. sweep: skip while MAC_APP is off */
+  /* B-88: off until B-41 serves a signed Mac download. Off, the chooser offers only the browser on every platform,
+     and nothing links to MAC_DOWNLOAD or the focus:// scheme. */
+  var MAC_APP = false;
   var KEY = 'focus.access', MAC_KEY = 'focus.macApp';
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
@@ -35,7 +39,7 @@
   fromHash();
 
   /* ── the Open Focus chooser ── */
-  var css = '.of-dlg{border:0;padding:0;border-radius:20px;background:#22332A;color:#F0F4EF;width:min(380px,calc(100vw - 32px));box-shadow:0 0 0 1px rgba(240,244,239,.12),0 30px 60px -20px rgba(0,0,0,.6);font:400 15px/1.5 Figtree,system-ui,sans-serif}' +
+  var css = '.of-dlg{margin:auto;border:0;padding:0;border-radius:20px;background:#22332A;color:#F0F4EF;width:min(380px,calc(100vw - 32px));box-shadow:0 0 0 1px rgba(240,244,239,.12),0 30px 60px -20px rgba(0,0,0,.6);font:400 15px/1.5 Figtree,system-ui,sans-serif}' +
     '.of-dlg::backdrop{background:rgba(10,16,12,.55);backdrop-filter:blur(2px)}' +
     '.of-in{display:grid;gap:14px;padding:22px}' +
     '.of-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.of-hd b{font:560 19px Fraunces,Georgia,serif;letter-spacing:0}' +
@@ -52,10 +56,10 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     dlg = document.createElement('dialog'); dlg.className = 'of-dlg'; dlg.setAttribute('aria-labelledby', 'of-title');
     var mac = '<button type="button" class="of-opt" data-of="mac">' + icon('<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>') + '<b>Open in the Mac app</b><small>Focus for Mac</small></button>';
-    var web = '<a class="of-opt" data-of="web" href="' + APP + '" target="_blank" rel="noopener">' + icon('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5S9.6 6.1 12 3.5z"/>') + '<b>Open in your browser</b><small>api.withfocus.io</small></a>';
+    var web = '<a class="of-opt" data-of="web" href="' + APP + '" target="_blank" rel="noopener">' + icon('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5S9.6 6.1 12 3.5z"/>') + '<b>' + (MAC_APP ? 'Open in your browser' : 'Open Focus in your browser') + '</b><small>api.withfocus.io</small></a>';
     var dl = '<a class="of-opt" data-of="dl" href="' + MAC_DOWNLOAD + '">' + icon('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>') + '<b>Download for Mac</b><small>macOS 13 or later</small></a>';
     dlg.innerHTML = '<div class="of-in"><div class="of-hd"><b id="of-title">Open Focus</b><button type="button" class="of-x" aria-label="Close">×</button></div>' +
-      '<div class="of-list">' + (isMac ? mac + web + dl : web + dl) + '</div><p class="of-note" role="status" hidden></p></div>';
+      '<div class="of-list">' + (!MAC_APP ? web : isMac ? mac + web + dl : web + dl) + '</div><p class="of-note" role="status" hidden></p></div>';
     document.body.appendChild(dlg);
     note = dlg.querySelector('.of-note');
     dlg.querySelector('.of-x').addEventListener('click', function () { dlg.close(); });
@@ -83,6 +87,7 @@
       removeEventListener('blur', gone); document.removeEventListener('visibilitychange', gone);
       if (left) { try { localStorage.setItem(MAC_KEY, '1'); } catch (e) {} note.hidden = true; dlg.close(); return; }
       try { localStorage.setItem(MAC_KEY, '0'); } catch (e) {}
+      if (!MAC_APP) { note.textContent = 'Open Focus in your browser.'; order(); return; }
       note.innerHTML = "It didn't open, so the Mac app may not be installed yet. <a href=\"" + MAC_DOWNLOAD + '">Download for Mac</a> or open Focus in your browser.';
       order();
     }, 2200);
