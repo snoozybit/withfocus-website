@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>You're in · Focus</title>
+<title>Welcome · Focus</title>
 <meta name="description" content="Welcome to Focus early access: install it on your Mac, connect your phone, and try your first asks.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/focus-app-icon-64.png" type="image/png" sizes="64x64">
@@ -67,6 +67,9 @@ h1{margin-top:14px;font:700 clamp(40px,7vw,56px)/1.02 var(--body);letter-spacing
 @media (max-width:520px){.step{padding:20px}.step .n{position:static;margin-bottom:4px}}
 .st-line{font-size:14px}
 .st-line .st{align-items:flex-start}.st-line .st-dot{margin-top:.5em}
+.ask{display:grid;gap:14px;justify-items:start;margin-top:28px;color:var(--ink-2);font-size:15.5px}
+.btn-join{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--green-deep);color:#fff;font:600 16px var(--body)}
+.btn-join:hover{background:var(--green)}
 .small{margin-top:28px;display:grid;gap:4px;font-size:14px;color:var(--mute)}
 
 footer{margin-top:clamp(56px,8vw,88px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -93,6 +96,18 @@ footer nav a:hover{color:var(--ink)}
     <source srcset="/assets/peep/peep-waiting-192.webp 2x" type="image/webp">
     <img class="peep" src="/assets/peep/peep-waiting-192.png" width="96" height="96" alt="Peep, the Focus assistant, waiting on you">
   </picture>
+  <!-- B-75: without ?invite= the page says Focus is invite-only and points to the waitlist.
+       The script below swaps in the invited welcome when the link carries a code. -->
+  <section data-uninvited>
+    <h1>We're not open yet.</h1>
+    <p class="lead">Focus is invite-only while we test it with a small group. Join the waitlist and we'll write to you when there's a spot.</p>
+    <div class="ask">
+      <a class="btn-join" href="/#waitlist">Join the waitlist</a>
+      <p>Have an invite link? Open it from your email.</p>
+    </div>
+  </section>
+
+  <div data-invited hidden>
   <h1>You're in.</h1>
   <p class="lead">Focus is a helper you text from your phone. It works on your Mac and asks before anything risky. Here's how to start.</p>
 
@@ -104,14 +119,15 @@ footer nav a:hover{color:var(--ink)}
       <div class="cmd"><code id="install">curl -fsSL https://api.withfocus.io/install.sh | bash</code><button class="copy" type="button" data-copy="install" aria-label="Copy the install command"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
       <p>It installs Focus and walks you through the rest.</p>
       <p data-invite-note hidden>Your invite code <b data-invite-code></b> is already in the line, so there's nothing to type.</p>
-      <p>Needs: a Mac, a paid Claude plan (setup installs Claude Code if it's missing), and Slack (the iPhone app is coming).</p>
+      <p>Needs: a Mac, a paid Claude plan (setup installs Claude Code if it's missing), and Slack<span data-iphone-needs> (the iPhone app is coming)</span>.</p>
       <p data-invite-web hidden>No Mac yet? <a class="link" data-invite-web-link href="https://api.withfocus.io/">Sign in on the web</a> to look around and get your workspace ready. Agents need a Mac to run tasks.</p>
       <p class="st-line" data-status-problem hidden><a class="st" href="/status" data-status><i class="st-dot" aria-hidden="true"></i><span><span data-status-text>Something's wrong: we're on it</span> · Install anyway: it picks up when we're back.</span></a></p>
     </li>
     <li class="step" data-visual="welcome-2">
       <span class="n">2</span>
       <h2>Connect your phone</h2>
-      <p>Setup asks where you want to answer: Slack DM, or the <a class="link" href="https://api.withfocus.io/v1/apps/iphone">iPhone app</a> once its TestFlight invite reaches your email.</p>
+      <p data-iphone-soon>The iPhone app is coming. For now, pick Slack DM during setup.</p>
+      <p data-iphone-ready hidden>Setup asks where you want to answer: Slack DM, or the <a class="link" href="https://api.withfocus.io/v1/apps/iphone">iPhone app</a> once its TestFlight invite reaches your email.</p>
     </li>
     <li class="step" data-visual="welcome-3">
       <span class="n">3</span>
@@ -128,6 +144,7 @@ footer nav a:hover{color:var(--ink)}
       <p>Run <code>focus feedback "what happened"</code> in Terminal, or start a message to Peep in Slack with <code>feedback:</code>. It reaches us with your Focus version, never your messages. We read every one.</p>
     </li>
   </ol>
+  </div>
 
   <div class="small">
     <p>Focus is in early access. Things will break; we'll fix them fast.</p>
@@ -147,6 +164,10 @@ footer nav a:hover{color:var(--ink)}
 (function () {
   var m = /[?&]invite=([A-Za-z0-9-]{6,24})(?:&|$)/.exec(location.search);
   if (!m) return;
+  // B-75: only an invite link gets "You're in." and the install steps.
+  document.querySelector('[data-uninvited]').hidden = true;
+  document.querySelector('[data-invited]').hidden = false;
+  document.title = "You're in · Focus";
   var code = m[1].toUpperCase();
   document.getElementById('install').textContent = 'curl -fsSL "https://api.withfocus.io/install.sh?invite=' + code + '" | bash';
   document.querySelector('[data-invite-code]').textContent = code;
@@ -158,6 +179,14 @@ footer nav a:hover{color:var(--ink)}
   document.querySelector('[data-invite-web-link]').href = web;
   document.querySelector('[data-invite-web]').hidden = false;
 })();
+// B-75: the server decides whether the iPhone app can be had (FOCUS_IPHONE_APP_URL).
+// Until it says so, step 2 says the app is coming and to pick Slack DM.
+fetch('https://api.withfocus.io/v1/apps', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
+  if (!a || a.iphone_app !== true) return;
+  document.querySelector('[data-iphone-soon]').hidden = true;
+  document.querySelector('[data-iphone-ready]').hidden = false;
+  var n = document.querySelector('[data-iphone-needs]'); if (n) n.textContent = ' or the iPhone app';
+}).catch(function () {});
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   var label = b.querySelector('span');
   b.addEventListener('click', function () {
