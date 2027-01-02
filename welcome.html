@@ -168,7 +168,7 @@ h1,
   <ol class="steps" data-steps>
     <li class="step" data-visual="welcome-1">
       <span class="n">1</span>
-      <h2>Install <small>(about 15 minutes)</small></h2>
+      <h2>Install <small>(about 5 minutes)</small></h2>
       <p>Run this in Terminal on your Mac:</p>
       <div class="cmd"><code id="install">curl -fsSL https://api.withfocus.io/install.sh | bash</code><button class="copy" type="button" data-copy="install" aria-label="Copy the install command"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
       <p>It installs Focus and walks you through the rest.</p>
@@ -239,6 +239,8 @@ h1,
 // place. A Mac browser gets the Mac card first and primary; Windows reads
 // "your PC" with the install.ps1 line. Off: nothing here runs.
 function showPaths(code, em) {
+  // Round 49 W2: the phone card answers "No Mac yet?", so the Mac steps drop it.
+  var nm = document.querySelector('[data-invite-web]'); if (nm) { nm.hidden = true; nm.setAttribute('data-hosted-off', ''); }
   var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
   var phone = /iPhone|iPad|iPod|Android|Mobile/.test(ua) || (/Macintosh/.test(ua) && touch) || innerWidth < 600;
   var win = /Windows/.test(ua), mac = /Macintosh|Mac OS X/.test(ua) && !phone;

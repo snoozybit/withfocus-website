@@ -393,7 +393,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-h">Text your computer.</h1>
-        <p class="lead">Focus does the work <span data-hosted-line>on your own Mac</span>, with your own apps and logins, and asks before anything risky. You approve from your phone in one tap.</p>
+        <p class="lead">Focus does the work <span data-hosted-line>on your own Mac</span>, with your own apps and logins, and <span data-hosted-asks>asks before anything risky</span>. You approve from your phone in one tap.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#get-started" data-access-cta>Get started</a>
           <a class="btn btn-ghost" href="#how">How it works <span aria-hidden="true">↓</span></a>
@@ -417,7 +417,7 @@
           </div>
           <div class="ph-rest" aria-hidden="true">
             <div class="ph-line"><svg><use href="#i-check"/></svg><span>Found the Acme thread in Gmail</span></div>
-            <div class="ph-line"><svg><use href="#i-check"/></svg><span>Drafted the reply on your Mac</span></div>
+            <div class="ph-line"><svg><use href="#i-check"/></svg><span data-hosted-drafted>Drafted the reply on your Mac</span></div>
             <div class="ph-line"><svg><use href="#i-check"/></svg><span>Nothing goes out without your OK</span></div>
           </div>
           <div class="pk" id="pk" role="dialog" aria-modal="false" aria-labelledby="pk-h" hidden>
@@ -613,6 +613,8 @@
 fetch('https://api.withfocus.io/v1/apps', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (a) {
   if (!a || a.hosted !== true) return;
   var el = document.querySelector('[data-hosted-line]'); if (el) el.textContent = 'in the cloud, or on your own Mac';
+  var ak = document.querySelector('[data-hosted-asks]'); if (ak) ak.textContent = 'asks before it sends, spends, deletes or changes your accounts';
+  var dr = document.querySelector('[data-hosted-drafted]'); if (dr) dr.textContent = 'Drafted the reply';
 }).catch(function () {});
 </script>
 <script src="/site-v2.js" defer></script>
