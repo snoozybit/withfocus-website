@@ -18,6 +18,7 @@
   /* B-88: off until B-41 serves a signed Mac download. Off, the chooser offers only the browser on every platform,
      and nothing links to MAC_DOWNLOAD or the focus:// scheme. */
   var MAC_APP = false;
+  /* Round 50: with one choice there's no chooser. Off, "Open Focus" is a plain same-tab link to the web app. */
   var KEY = 'focus.access', MAC_KEY = 'focus.macApp';
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
@@ -39,17 +40,18 @@
   fromHash();
 
   /* ── the Open Focus chooser ── */
-  var css = '.of-dlg{margin:auto;border:0;padding:0;border-radius:20px;background:#22332A;color:#F0F4EF;width:min(380px,calc(100vw - 32px));box-shadow:0 0 0 1px rgba(240,244,239,.12),0 30px 60px -20px rgba(0,0,0,.6);font:400 15px/1.5 Figtree,system-ui,sans-serif}' +
-    '.of-dlg::backdrop{background:rgba(10,16,12,.55);backdrop-filter:blur(2px)}' +
+  /* The chooser (MAC_APP on): the site's light card, --ink text, 1px line; a ring only for keyboard focus. */
+  var css = '.of-dlg{margin:auto;border:0;padding:0;border-radius:20px;background:var(--surface,#fff);color:var(--ink,#141C17);width:min(380px,calc(100vw - 32px));box-shadow:0 0 0 1px var(--line,#E5E1D7),var(--shadow-lg,0 40px 80px -40px rgba(20,28,23,.35));font:400 15px/1.5 Figtree,system-ui,sans-serif}' +
+    '.of-dlg::backdrop{background:rgba(20,28,23,.32);backdrop-filter:blur(2px)}' +
     '.of-in{display:grid;gap:14px;padding:22px}' +
-    '.of-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.of-hd b{font:560 19px Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:0}' +
-    '.of-x{background:none;border:0;color:inherit;opacity:.7;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;border-radius:8px}.of-x:hover{opacity:1}' +
+    '.of-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.of-hd b{font:560 19px Fraunces,Georgia,serif;letter-spacing:0}' +
+    '.of-x{background:none;border:0;color:var(--mute,#6A756D);cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;border-radius:8px}.of-x:hover{color:var(--ink,#141C17)}' +
     '.of-list{display:grid;gap:8px}' +
-    '.of-opt{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:0;cursor:pointer;background:rgba(240,244,239,.06);box-shadow:inset 0 0 0 1px rgba(240,244,239,.12);color:inherit;font:inherit;text-decoration:none}' +
-    '.of-opt:hover{background:rgba(240,244,239,.1)}.of-opt:focus-visible{outline:2px solid #C8D9C4;outline-offset:2px}' +
-    '.of-opt svg{grid-row:span 2;width:22px;height:22px;color:#C8D9C4}.of-opt b{font-weight:600}.of-opt small{font-size:13px;color:rgba(240,244,239,.62)}' +
-    '.of-opt.first{background:#C8D9C4;color:#152017;box-shadow:none}.of-opt.first svg{color:#152017}.of-opt.first small{color:rgba(21,32,23,.7)}.of-opt.first:hover{background:#D9E6D6}' +
-    '.of-note{font-size:14px;color:rgba(240,244,239,.72);margin:0}.of-note a{color:#C8D9C4}';
+    '.of-opt{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:0;cursor:pointer;background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--line,#E5E1D7);color:inherit;font:inherit;text-decoration:none;outline:none}' +
+    '.of-opt:hover{background:var(--bg,#F7F5F0)}.of-opt:focus-visible{outline:2px solid var(--green,#3D7154);outline-offset:2px}' +
+    '.of-opt svg{grid-row:span 2;width:22px;height:22px;color:var(--green,#3D7154)}.of-opt b{font-weight:600}.of-opt small{font-size:13px;color:var(--mute,#6A756D)}' +
+    '.of-opt.first{background:var(--green-tint,#E8F0EA);box-shadow:inset 0 0 0 1px var(--green-tint-2,#D7E6DB)}.of-opt.first:hover{background:var(--green-tint-2,#D7E6DB)}' +
+    '.of-note{font-size:14px;color:var(--ink-2,#3E4A42);margin:0}.of-note a{color:var(--green,#3D7154)}';
   var dlg = null, note = null;
   function icon(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
   function build() {
@@ -99,15 +101,17 @@
     if (dlg.showModal) dlg.showModal(); else location.href = APP;
     var f = dlg.querySelector('.of-opt.first'); if (f) f.focus();
   }
-  document.addEventListener('click', function (e) { var t = e.target.closest('[data-open-focus]'); if (t) openFocus(e); });
+  /* Off: no handler, so the link's own href (the web app, same tab) does it. */
+  document.addEventListener('click', function (e) { var t = MAC_APP && e.target.closest('[data-open-focus]'); if (t) openFocus(e); });
 
   /* ── the calls to action: "Get started" for new visitors, "Open Focus" once registered ── */
   function paint() {
     var s = read().state;
     document.querySelectorAll('[data-access-cta]').forEach(function (a) {
       if (!a.dataset.label) a.dataset.label = a.textContent;
-      if (s === 'ready') { a.textContent = 'Open Focus'; a.setAttribute('data-open-focus', ''); a.removeAttribute('aria-label'); }
-      else { a.textContent = a.dataset.label; a.removeAttribute('data-open-focus'); }
+      if (!a.dataset.href) a.dataset.href = a.getAttribute('href') || '';
+      if (s === 'ready') { a.textContent = 'Open Focus'; a.setAttribute('data-open-focus', ''); a.removeAttribute('aria-label'); if (!MAC_APP) a.setAttribute('href', APP); }
+      else { a.textContent = a.dataset.label; a.removeAttribute('data-open-focus'); a.setAttribute('href', a.dataset.href); }
     });
     document.querySelectorAll('[data-access-quiet]').forEach(function (a) { a.hidden = s === 'ready'; });
     var card = document.getElementById('access');
