@@ -133,7 +133,7 @@ h1,
   </section>
 
   <div data-invited hidden>
-  <h1>You're in.</h1>
+  <h1>You’re in.</h1>
   <p class="lead">Focus is a helper you text from your phone. It works on your Mac and asks before anything risky. Here's how to start.</p>
 
   <!-- B-71: with cloud work on, the script builds two cards here and moves
@@ -218,7 +218,7 @@ h1,
 (function () {
   var m = /[?&]invite=([A-Za-z0-9-]{6,24})(?:&|$)/.exec(location.search);
   if (!m) return;
-  // B-75: only an invite link gets "You're in." and the install steps.
+  // B-75: only an invite link gets "You’re in." and the install steps.
   document.querySelector('[data-uninvited]').hidden = true;
   document.querySelector('[data-invited]').hidden = false;
   document.title = "You're in · Focus";
